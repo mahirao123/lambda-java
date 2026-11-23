@@ -1,1 +1,449 @@
-admin dashboard
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Gen-Z CM</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+		<link rel="stylesheet" data-th-href="@{/css/admin/dashboard.css}">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+	
+		<!---   Admin Slider Fragment -->
+		<div th:replace="~{fragments/admin/adminSideBar :: adminBar}"></div>
+			
+<div class="flex min-h-screen">
+
+
+	
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-content min-w-0 flex-1 ">
+
+        <!-- TOP NAVBAR -->
+        <header class="sticky top-0 z-30 flex items-center justify-between
+                       border-b border-gray-200 bg-white px-4 py-4
+                       md:px-8">
+
+            <div class="flex min-w-0 items-center gap-4">
+
+                <button type="button"
+                        onclick="toggleSidebar()"
+                        class="text-gray-700 hover:text-red-600 md:hidden"
+                        aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <div class="min-w-0">
+                    <h2 class="text-xl font-bold text-gray-900 md:text-2xl">
+                        Admin Dashboard
+                    </h2>
+                    <p class="hidden text-sm text-gray-500 sm:block">
+                        Manage your Gen-Z Media platform
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <a th:href="@{/}"
+                   class="hidden items-center gap-2 rounded-lg border
+                          border-gray-200 px-3 py-2 text-sm font-medium
+                          text-gray-700 hover:bg-gray-50 sm:flex">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Website
+                </a>
+
+                <div class="flex h-10 w-10 items-center justify-center
+                            rounded-full bg-red-100 text-red-700">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="space-y-8 p-4 md:p-8">
+
+            <!-- WELCOME -->
+            <section class="flex flex-col justify-between gap-4 rounded-2xl
+                            bg-gradient-to-r from-gray-900 to-gray-700
+                            p-6 text-white md:flex-row md:items-center md:p-8">
+
+                <div>
+                    <p class="mb-2 text-sm text-gray-300">
+                        Welcome back,
+                    </p>
+
+                    <h3 class="text-2xl font-bold md:text-3xl"
+                        th:text="${adminName ?: 'Administrator'}">
+                        Administrator
+                    </h3>
+
+                    <p class="mt-2 text-sm text-gray-300">
+                        Here is an overview of your media platform.
+                    </p>
+                </div>
+
+                <a th:href="@{/admin/employees}"
+                   class="inline-flex w-fit items-center gap-2 rounded-lg
+                          bg-red-600 px-5 py-3 text-sm font-semibold
+                          text-white hover:bg-red-700">
+                    <i class="fa-solid fa-users"></i>
+                    Manage Employees
+                </a>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section>
+                <div class="mb-5 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-gray-900">
+                        Platform Overview
+                    </h3>
+                    <span class="text-sm text-gray-500">
+                        Current totals
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2
+                            xl:grid-cols-4">
+
+                    <!-- EMPLOYEES -->
+                    <a th:href="@{/admin/employees}"
+                       class="stat-card block no-underline text-gray-900
+                              transition hover:-translate-y-1">
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">
+                                    Total Employees
+                                </p>
+								<h4 class="mt-2 text-3xl font-bold"
+								    th:text="${employee != null ? #lists.size(employee) : 0}">
+								    0
+								</h4>
+                            </div>
+
+                            <div th:href="@{/hr/employeeList}"
+							class="stat-icon bg-blue-100 text-blue-600">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm text-blue-600">
+                            Manage team
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </p>
+                    </a>
+
+                    <!-- ARTICLES -->
+                    <a th:href="@{/admin/articles}"
+                       class="stat-card block no-underline text-gray-900
+                              transition hover:-translate-y-1">
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">
+                                    Total Articles
+                                </p>
+                                <h4 class="mt-2 text-3xl font-bold"
+                                    th:text="${articleCount ?: 0}">
+                                    0
+                                </h4>
+                            </div>
+
+                            <div class="stat-icon bg-green-100 text-green-600">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm text-green-600">
+                            Manage articles
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </p>
+                    </a>
+
+                    <!-- EPAPER -->
+                    <a th:href="@{/admin/epaper}"
+                       class="stat-card block no-underline text-gray-900
+                              transition hover:-translate-y-1">
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">
+                                    ePaper Editions
+                                </p>
+                                <h4 class="mt-2 text-3xl font-bold"
+                                    th:text="${epaperCount ?: 0}">
+                                    0
+                                </h4>
+                            </div>
+
+                            <div class="stat-icon bg-purple-100 text-purple-600">
+                                <i class="fa-regular fa-file-pdf"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm text-purple-600">
+                            Manage editions
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </p>
+                    </a>
+
+                    <!-- ADVERTISEMENTS -->
+                    <a th:href="@{/admin/advertisements}"
+                       class="stat-card block no-underline text-gray-900
+                              transition hover:-translate-y-1">
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">
+                                    Advertisements
+                                </p>
+                                <h4 class="mt-2 text-3xl font-bold"
+                                    th:text="${advertisementCount ?: 0}">
+                                    0
+                                </h4>
+                            </div>
+
+                            <div class="stat-icon bg-orange-100 text-orange-600">
+                                <i class="fa-solid fa-rectangle-ad"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm text-orange-600">
+                            Manage promotions
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </p>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section>
+                <h3 class="mb-5 text-lg font-bold text-gray-900">
+                    Quick Actions
+                </h3>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2
+                            xl:grid-cols-3">
+
+                    <a th:href="@{/admin/employees}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Employees</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                View and manage employee accounts
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                    <a th:href="@{/admin/articles}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Articles</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Review and manage news content
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                    <a th:href="@{/admin/epaper}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">ePaper</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Manage newspaper editions
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                    <a th:href="@{/admin/advertisements}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Advertisements</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Manage promotional media
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                    <a th:href="@{/admin/sliders}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-photo-film"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Sliders & Media</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Manage banners, images and videos
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                    <a th:href="@{/admin/podcasts}"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Podcasts</h4>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Manage podcast episodes
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ml-auto
+                                  text-sm text-gray-400"></i>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- RECENT ARTICLES -->
+            <section class="overflow-hidden rounded-2xl border
+                            border-gray-200 bg-white">
+
+                <div class="flex flex-col justify-between gap-3
+                            border-b border-gray-200 p-5 sm:flex-row
+                            sm:items-center">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">
+                            Recent Articles
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Latest articles available in the system
+                        </p>
+                    </div>
+
+                    <a th:href="@{/admin/articles}"
+                       class="text-sm font-semibold text-red-600
+                              hover:text-red-700">
+                        View All
+                        <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="w-full text-left text-sm text-gray-600">
+
+                        <thead class="bg-gray-50 text-xs uppercase
+                                      text-gray-500">
+                        <tr>
+                            <th class="px-5 py-4">Article</th>
+                            <th class="px-5 py-4">Author</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Published</th>
+                        </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-gray-100">
+
+                        <tr th:if="${recentArticles == null
+                                    or #lists.isEmpty(recentArticles)}">
+                            <td colspan="4"
+                                class="px-5 py-10 text-center text-gray-500">
+                                <i class="fa-regular fa-newspaper mb-2
+                                          block text-2xl text-gray-300"></i>
+                                No recent articles found.
+                            </td>
+                        </tr>
+
+                        <tr th:each="article : ${recentArticles}"
+                            class="hover:bg-gray-50">
+
+                            <td class="max-w-xs px-5 py-4">
+                                <p class="truncate font-semibold text-gray-900"
+                                   th:text="${article.title}">
+                                    Article title
+                                </p>
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4"
+                                th:text="${article.author != null
+                                    ? article.author.name : 'N/A'}">
+                                Author
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4">
+                                <span th:text="${article.status}"
+                                      th:classappend="${article.status != null
+                                          and article.status.name() == 'PUBLISHED'}
+                                          ? ' bg-green-100 text-green-700'
+                                          : (${article.status != null
+                                              and article.status.name() == 'DRAFT'}
+                                              ? ' bg-yellow-100 text-yellow-700'
+                                              : ' bg-gray-100 text-gray-700')"
+                                      class="rounded-full px-3 py-1 text-xs
+                                             font-semibold">
+                                    DRAFT
+                                </span>
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4"
+                                th:text="${article.publishedAt != null
+                                    ? #temporals.format(article.publishedAt,
+                                      'dd MMM yyyy') : 'Not published'}">
+                                Not published
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="border-t border-gray-200 py-5 text-center
+                           text-sm text-gray-500">
+                © <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">
+                    2026
+                </span>
+                Gen-Z Media. All rights reserved.
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin/dashboard.js}"></script>
+
+</body>
+</html>

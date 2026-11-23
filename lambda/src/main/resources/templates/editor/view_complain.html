@@ -14,8 +14,15 @@ lang="en">
 
 <body>
 
-    <div id="content" class="min-h-screen flex flex-col flex-1 px-4 sm:ml-64">
+    <div id="content" class="min-h-screen flex flex-col flex-1 px-4 sm:ml-4">
 
+		
+		<button type="button"
+		        class="action-btn back-btn"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>
+		    Back
+		</button>
 		<div 		data-th-each="obj : ${complainPage}"
 				   data-th-object="${obj}"
 				   class="my-5 mx-2 inline-block"

@@ -1,0 +1,15 @@
+/* Main content when sidebar is present */
+.common-main-content {
+    margin-left: 0;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Sidebar visible on tablet and desktop */  
+@media (min-width: 640px) {
+    .common-main-content {
+        margin-left: 256px;
+        width: calc(100% - 256px);
+    }
+}

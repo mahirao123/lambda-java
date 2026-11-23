@@ -8,9 +8,8 @@
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<title
-		data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | updateMainSlide' : 'updateMainSlide'}">
-		updateMainSlide
+	<title data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | MainSlide' : 'SliderForm'}">
+		MainSlide
 	</title>
 
 </head>
@@ -19,11 +18,19 @@
 
 	<div id="content" class="min-h-screen flex flex-col">
 
-		<!-- Main Content -->
-		<main class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+		<main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
+			
 			<div class="container mx-auto px-4 py-8">
 
+				
+				<button type="button"
+				        class="action-btn back-btn"
+				        onclick="history.back()">
+				<i class="fa-solid fa-arrow-left mr-1"></i>
+				    Back
+				</button>
+				
 				<div class="max-w-xl mx-auto">
 
 					<div class="bg-white rounded-xl shadow-lg">
@@ -32,22 +39,23 @@
 						<div class="border-b px-6 py-4">
 
 							<h2 class="text-2xl font-bold text-gray-800">
-								Update Main Slide
+								Create Main Slide
 							</h2>
 
 							<p class="text-gray-500 mt-1">
-								Update the slide details below.
+								Fill the details below to create a new Slide.
 							</p>
 
 						</div>
+
 
 						<!-- Message -->
 						<div data-th-replace="~{message::messagebox}"></div>
 
 
 						<!-- Form -->
-						<form th:action="@{'/editor/slider/do-update/' + ${sliderId}}" method="post"
-							th:object="${sliderForm}" enctype="multipart/form-data" class="p-6">
+						<form th:action="@{/editor/advertisement/save}" method="post" th:object="${advertisementsForm}"
+							enctype="multipart/form-data" class="p-6">
 
 							<!-- Slider Type -->
 							<div class="mb-5">
@@ -58,8 +66,8 @@
 
 								</label>
 
-								<select id="slideType" data-th-field="*{sliderType}" class="w-full border border-gray-300 rounded-lg p-2.5
-                                       focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+								<select id="slideType" th:field="*{advertisementsType}"
+									class="w-full border border-gray-300 rounded-lg p-2.5">
 
 									<option value="">
 										-- Select Slide Type --
@@ -75,8 +83,8 @@
 
 								</select>
 
-								<p class="mt-1 text-sm text-red-600" th:if="${#fields.hasErrors('sliderType')}"
-									th:errors="*{sliderType}">
+								<p class="mt-1 text-sm text-red-600" th:if="${#fields.hasErrors('advertisementsType')}"
+									th:errors="*{advertisementsType}">
 								</p>
 
 							</div>
@@ -91,8 +99,8 @@
 
 								</label>
 
-								<input id="about" data-th-field="*{about}" type="text" class="w-full border border-gray-300 rounded-lg p-2.5
-                                       focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+								<input id="about" th:field="*{about}" type="text"
+									class="w-full border border-gray-300 rounded-lg p-2.5">
 
 								<p class="mt-1 text-sm text-red-600" th:if="${#fields.hasErrors('about')}"
 									th:errors="*{about}">
@@ -110,8 +118,8 @@
 
 								</label>
 
-								<input id="bannerText" data-th-field="*{bannerText}" type="text" class="w-full border border-gray-300 rounded-lg p-2.5
-                                       focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+								<input id="bannerText" th:field="*{bannerText}" type="text"
+									class="w-full border border-gray-300 rounded-lg p-2.5">
 
 								<p class="mt-1 text-sm text-red-600" th:if="${#fields.hasErrors('bannerText')}"
 									th:errors="*{bannerText}">
@@ -120,7 +128,7 @@
 							</div>
 
 
-							<!-- Upload -->
+							<!-- File -->
 							<!-- Upload Image / Video -->
 							<div class="mb-4">
 
@@ -188,10 +196,9 @@
                                    text-white
                                    font-medium
                                    px-4 py-2.5
-                                   rounded-lg
-                                   transition">
+                                   rounded-lg">
 
-								Update Slider
+								Save Slider
 
 							</button>
 
@@ -208,9 +215,9 @@
 	</div>
 
 
-	<!-- ================================= -->
-	<!-- JAVASCRIPT -->
-	<!-- ================================= -->
+	<!-- ========================================= -->
+	<!-- SAME SCRIPT FOR ADD + UPDATE -->
+	<!-- ========================================= -->
 
 	<script>
 

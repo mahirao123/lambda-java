@@ -22,6 +22,15 @@ lang="en">
         <main
             class="flex-1 px-4 sm:ml-64 transition-all duration-300">
 			
+			<!-- BACK BUTTON -->
+
+			<button type="button"
+			        class="action-btn back-btn  font-semibold  "
+			        onclick="history.back()">
+			<i class="fa-solid fa-arrow-left mr-1"></i>		
+			    Back
+			</button>
+			
 			<div class="container mx-auto px-4 py-8">
 
 			    <div class="max-w-xl mx-auto">
@@ -135,7 +144,14 @@ lang="en">
 			                            class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-3">
 			                        Save Opening
 			                    </button>
+								<!-- BACK BUTTON -->
 
+								<button type="button"
+								        class="text-white bg-gray-700 hover:bg-gray-800 font-medium rounded-lg text-sm px-5 py-3 "
+								        onclick="history.back()">
+									
+								   X Cancel
+								</button>
 			                </div>
 
 			            </form>

@@ -178,7 +178,7 @@ public class SecurityConfig {
                         successHandler);
 
                 login.failureUrl(
-                        "/employee/login?error=true");
+                        "/employee/login?error=true");  
 
                 login.usernameParameter(
                         "email");
@@ -205,6 +205,7 @@ public class SecurityConfig {
     // ==============================
     //  EDITORS SECURITY
     // ==============================
+     
     @Bean
     @Order(3)
     SecurityFilterChain editorSecurity(
@@ -489,6 +490,7 @@ public class SecurityConfig {
                 auth.anyRequest()
                         .hasAnyRole(
                                 
+                        		"ADMIN",
                                 "HR",
                                 "PODCASTER",
                                 "SOCIAL_MEDIA",

@@ -31,6 +31,9 @@ public interface EmployeeService {
 	
 	Page<EmployeeDetails> getAll(int size,int page,String sortBy, String direction);
 	
+	List<EmployeeDetails> getAll();
+	
+	
 	
 	boolean isEmployeeExist(String Id);
 	

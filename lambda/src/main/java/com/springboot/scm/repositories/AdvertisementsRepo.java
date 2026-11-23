@@ -5,10 +5,10 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.springboot.scm.entities.Slider;
+import com.springboot.scm.entities.Advertisements;
 
 @Repository
-public interface SliderRepo extends JpaRepository<Slider,String>{
-	List<Slider> findByActiveTrue();
+public interface AdvertisementsRepo extends JpaRepository<Advertisements,String>{
+	List<Advertisements> findByActiveTrue();
 
 }

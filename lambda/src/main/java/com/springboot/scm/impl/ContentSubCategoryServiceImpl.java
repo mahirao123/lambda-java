@@ -33,9 +33,10 @@ public class ContentSubCategoryServiceImpl implements ContentSubCategoryService{
 		return contentSubCategoryRepo.findByCategoryId(categoryId) ;
 	}
 	@Override
-	public Optional<ContentSubCategory> getById(Long id) {
+	public ContentSubCategory getById(Long id) {
 		
-		return contentSubCategoryRepo.findById(id);
+		return contentSubCategoryRepo.findById(id).orElseThrow(() ->
+        new RuntimeException("SubCategory not found"));
 	}
 	@Override
 	public List<ContentSubCategory> searchByNameIgnoreCaseOrderByNameAsc(String name) {

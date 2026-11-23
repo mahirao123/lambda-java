@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Advertisement' : 'Advertisement'}">
+		Advertisement
+	</title>
+</head>
+
+<body>
+
+	<div id="content" class="min-h-screen flex flex-col">
+
+		<!-- Main Content -->
+
+		<main class=" px-4 sm:ml-4 transition-all duration-300">
+			
+
+
+			<!-- BACK BUTTON -->
+			<a th:href="@{/editor/dashboard}"
+			    class="action-btn back-btn font-semibold px-4 sm:ml-4">
+			    <i class="fa-solid fa-arrow-left mr-1"></i>
+			    Back
+			</a>
+
+						
+			<h2 class="text-2xl font-bold mb-4 text-center">All Main Slide</h2>
+
+						<h3 class="text-blue-500 text-2xl font-bold">
+			<a data-th-href="@{'/editor/advertisement/add'}" class="">
+				Add Slide
+			</a>
+				</h3>
+
+			<div data-th-replace="~{message :: messagebox}"></div>
+
+			
+
+<!-- ADVERTISEMENT SEARCH FILTERS -->
+<div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border
+            border-gray-200 dark:border-gray-700 my-5">
+
+    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">
+        <i class="fa-solid fa-filter mr-2 text-blue-600"></i>
+        Search Advertisements
+    </h3>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- DATE SEARCH -->
+        <div class="flex flex-col gap-2">
+
+            <label for="advertisementDate"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Register Date
+            </label>
+
+            <input type="date"
+                   id="advertisementDate"
+                   class="w-full border border-gray-300 rounded-lg
+                          px-4 py-2.5 bg-white dark:bg-gray-700
+                          dark:text-white focus:ring-2
+                          focus:ring-blue-500 outline-none">
+
+        </div>
+
+        <!-- ADVERTISEMENT TYPE -->
+        <div class="flex flex-col gap-2">
+
+            <label for="advertisementType"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Advertisement Type
+            </label>
+
+            <select id="advertisementType"
+                    class="w-full border border-gray-300 rounded-lg
+                           px-4 py-2.5 bg-white dark:bg-gray-700
+                           dark:text-white focus:ring-2
+                           focus:ring-blue-500 outline-none">
+
+                <option value="">All Advertisement Types</option>
+
+                <!-- Add your actual enum/type values here -->
+                <option value="MAIN">Main Slide</option>
+                <option value="OTHER">Other</option>
+                <option value="BANNER">Banner</option>
+
+            </select>
+
+        </div>
+
+        <!-- STATUS -->
+        <div class="flex flex-col gap-2">
+
+            <label for="advertisementStatus"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Advertisement Status
+            </label>
+
+            <select id="advertisementStatus"
+                    class="w-full border border-gray-300 rounded-lg
+                           px-4 py-2.5 bg-white dark:bg-gray-700
+                           dark:text-white focus:ring-2
+                           focus:ring-blue-500 outline-none">
+
+                <option value="">All Status</option>
+
+                <option value="true">Active</option>
+
+                <option value="false">Inactive</option>
+
+            </select>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="flex items-end gap-2">
+
+            <button type="button"
+                    onclick="searchAdvertisements()"
+                    class="flex-1 px-4 py-2.5 bg-blue-600
+                           hover:bg-blue-700 text-white
+                           rounded-lg font-semibold">
+
+                <i class="fa-solid fa-search mr-1"></i>
+                Search
+
+            </button>
+
+            <button type="button"
+                    onclick="resetAdvertisementSearch()"
+                    class="px-4 py-2.5 bg-gray-500
+                           hover:bg-gray-600 text-white
+                           rounded-lg font-semibold">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH RESULT -->
+    <p id="searchResult"
+       class="mt-4 text-sm font-medium text-gray-500 dark:text-gray-300">
+
+        Showing all advertisements.
+
+    </p>
+
+</div>
+		
+			<!-- Horizontal Scroll Container -->
+			<div class="overflow-x-auto rounded-lg shadow border">
+
+				<table id="advertisementTable"
+				th:style="${advertisements.empty} ? 'display:none' : ''"
+				class="min-w-[900px] w-full bg-white">
+
+
+<thead>
+    <tr class="text-sm bg-gray-100 border-b">
+
+        <th class="p-3 text-left">Register Date</th>
+
+        <th class="p-3 text-left">Advertisement Type</th>
+
+        <th class="p-3 text-left">About</th>
+
+        <th class="p-3 text-left">Slide</th>
+
+        <th class="p-3 text-center">Advertisement Link</th>
+
+        <th class="p-3 text-center">Status</th>
+
+        <th class="p-3 text-center">Action</th>
+
+    </tr>
+</thead>
+
+					<tbody>
+						
+						
+						<tr data-th-each="obj : ${advertisements}"
+						data-th-object="${obj}"
+						th:attr="
+						    data-date=${#temporals.format(obj.signInDate, 'yyyy-MM-dd')},
+						    data-type=${obj.advertisementsType},
+						    data-status=${obj.active}"
+						class="advertisement-row border-b hover:bg-gray-50 text-sm">
+
+    <!-- REGISTER DATE -->
+    <td class="p-3" data-th-text="*{signInDate}"></td>
+
+    <!-- ADVERTISEMENT TYPE -->
+    <td class="p-3" data-th-text="*{advertisementsType}"></td>
+
+    <!-- ABOUT -->
+    <td class="p-3" data-th-text="*{about}"></td>
+
+    <!-- SLIDE PREVIEW -->
+    <td class="p-3">
+
+        <a th:href="${obj.mediaUrl}" target="_blank">
+
+            <div class="relative w-48 h-28 border border-gray-300
+                        rounded-lg bg-gray-100 overflow-hidden
+                        flex items-center justify-center">
+
+                <img th:if="${obj.mediaType == 'IMAGE'}"
+                     th:src="${obj.mediaUrl}"
+                     alt="Advertisement Image"
+                     class="block w-full h-full object-cover rounded-lg">
+
+                <video th:if="${obj.mediaType == 'VIDEO'}"
+                       th:src="${obj.mediaUrl}"
+                       class="block !w-full !h-full object-cover rounded-lg"
+                       autoplay muted loop playsinline
+                       onmouseenter="this.pause()"
+                       onmouseleave="this.play()">
+                </video>
+
+            </div>
+
+        </a>
+
+    </td>
+
+    <!-- ADVERTISEMENT LINK + COPY -->
+    <td class="p-3 text-center">
+
+        <div class="flex items-center justify-center gap-2">
+
+            <a th:href="${obj.mediaUrl}"
+               target="_blank"
+               class="text-blue-600 hover:underline truncate max-w-32"
+               title="Open Advertisement Link">
+
+                View Link
+
+            </a>
+
+            <button type="button"
+                    th:attr="data-url=${obj.mediaUrl}"
+                    onclick="copyAdvertisementLink(this)"
+                    title="Copy Advertisement Link"
+                    class="bg-blue-100 hover:bg-blue-200
+                           text-blue-700 p-2 rounded-lg">
+
+                <i class="fa-regular fa-copy"></i>
+
+            </button>
+
+        </div>
+
+    </td>
+
+    <!-- STATUS -->
+    <td class="p-3 text-center">
+
+        <span th:if="${obj.active}"
+              class="inline-flex items-center gap-1 px-3 py-1
+                     rounded-full text-xs font-semibold
+                     bg-green-100 text-green-700">
+
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            Active
+
+        </span>
+
+        <span th:unless="${obj.active}"
+              class="inline-flex items-center gap-1 px-3 py-1
+                     rounded-full text-xs font-semibold
+                     bg-red-100 text-red-700">
+
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            Inactive
+
+        </span>
+
+    </td>
+
+    <!-- ACTIONS -->
+    <td class="p-3">
+
+        <div class="flex flex-wrap gap-2 justify-center">
+
+            <a th:href="@{/editor/advertisement/update/{id}(id=${obj.advertisementId})}"
+               class="bg-gray-600 hover:bg-gray-700
+                      text-white px-3 py-2 rounded text-xs sm:text-sm">
+
+                Update
+
+            </a>
+
+            <button type="button"
+                    th:onclick="deleteAdvertisement([[${obj.advertisementId}]])"
+                    class="bg-red-500 hover:bg-red-600
+                           text-white px-3 py-2 rounded
+                           cursor-pointer text-xs sm:text-sm">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </td>
+
+</tr>
+
+					</tbody>
+
+				</table>
+
+			</div>
+
+			<!-- NO ADVERTISEMENT MESSAGE -->
+			<div id="noAdvertisementMessage"
+			     class="text-center text-2xl sm:text-4xl
+			            bg-white dark:bg-gray-800
+			            text-gray-600 dark:text-gray-300
+			            p-6 mt-4 rounded-xl"
+			     th:if="${advertisements.empty}">
+
+			    No advertisement present.
+
+			</div>
+
+			<!-- DATE SEARCH EMPTY RESULT -->
+			<div id="dateSearchEmpty"
+			     class="hidden text-center text-2xl sm:text-4xl
+			            bg-white dark:bg-gray-800
+			            text-gray-600 dark:text-gray-300
+			            p-6 mt-4 rounded-xl">
+
+			    No advertisement present.
+
+			</div>
+
+		</main>
+
+	</div>
+
+	<script>
+
+	</script>
+
+</body>
+
+</html>

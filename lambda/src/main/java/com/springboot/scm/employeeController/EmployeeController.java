@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.springboot.scm.employeeEntities.EmployeeDetails;
 import com.springboot.scm.employeeServices.EmployeeService;
@@ -552,172 +554,189 @@ try{
 			model.addAttribute("employeeProfile", null);
 		}
 
-		return "hr/profile";
+		return "employeeFile/profile";
 	}
     
-@RequestMapping("/password/reset/{employeeId}")
-public String updateEmployeePassword(
-        @PathVariable String employeeId,
-        Model model) {
-
-    EmployeeDetails employeeDetails =
-            employeeService
-                    .getByEmployeeId(employeeId)
-                    .orElseThrow(() ->
-                            new RuntimeException("Employee Not Found"));
-
-    PasswordResetForm passwordResetForm = new PasswordResetForm();
-
-    passwordResetForm.setEmail(employeeDetails.getEmail());
-
-    model.addAttribute("passwordResetForm", passwordResetForm);
-    model.addAttribute("employeeId", employeeId);
-
-    return "employeeFile/passwordReset";
-}
-
-@RequestMapping(value = "/password/do-reset/{employeeId}", method = RequestMethod.POST)
-public String processPasswordReset(
-
-		@Validated(UpdateGroup.class) @ModelAttribute("passwordResetForm") PasswordResetForm passwordResetForm,
-
-		BindingResult bindingResult,
-
-		@PathVariable("employeeId") String employeeId,
-
-		HttpSession session,
-
-		Model model) {
-
-	// =========================
-	// Validation
-	// =========================
-
-	if (bindingResult.hasErrors()) {
-
-		session.setAttribute("message",
-				Message.builder().content("Please correct the following errors").type(MessageType.red).build());
-
-		model.addAttribute("employeeId", employeeId);
-
-		return "employeeFile/passwordReset";
+	@RequestMapping("/password/reset/{employeeId}")
+	public String updateEmployeePassword(
+	        @PathVariable String employeeId,
+	        Model model) {
+	
+	    EmployeeDetails employeeDetails =
+	            employeeService
+	                    .getByEmployeeId(employeeId)
+	                    .orElseThrow(() ->
+	                            new RuntimeException("Employee Not Found"));
+	
+	    PasswordResetForm passwordResetForm = new PasswordResetForm();
+	
+	    passwordResetForm.setEmail(employeeDetails.getEmail());
+	
+	    model.addAttribute("passwordResetForm", passwordResetForm);
+	    model.addAttribute("employeeId", employeeId);
+	
+	    return "employeeFile/passwordReset";
+	}
+	
+	@RequestMapping(value = "/password/do-reset/{employeeId}", method = RequestMethod.POST)
+	public String processPasswordReset(
+	
+			@Validated(UpdateGroup.class) @ModelAttribute("passwordResetForm") PasswordResetForm passwordResetForm,
+	
+			BindingResult bindingResult,
+	
+			@PathVariable("employeeId") String employeeId,
+	
+			HttpSession session,
+	
+			Model model) {
+	
+		// =========================
+		// Validation
+		// =========================
+	
+		if (bindingResult.hasErrors()) {
+	
+			session.setAttribute("message",
+					Message.builder().content("Please correct the following errors").type(MessageType.red).build());
+	
+			model.addAttribute("employeeId", employeeId);
+	
+			return "employeeFile/passwordReset";
+		}
+	
+		try {
+	
+			// =========================
+			// Find Employee
+			// =========================
+	
+			EmployeeDetails employeeDetails = employeeService.getByEmployeeId(employeeId)
+					.orElseThrow(() -> new RuntimeException("Employee Not Found"));
+	
+			// =========================
+			// Get Form Values
+			// =========================
+	
+			String email = passwordResetForm.getEmail();
+			String password = passwordResetForm.getPassword();
+			String confirmPassword = passwordResetForm.getConfirmPassword();
+	
+			// =========================
+			// Check Email
+			// =========================
+	
+			if (email == null || email.isBlank()) {
+	
+				model.addAttribute("error", "Email is required.");
+	
+				model.addAttribute("employeeId", employeeId);
+	
+				return "employeeFile/passwordReset";
+			}
+	
+			if (!employeeDetails.getEmail().equalsIgnoreCase(email.trim())) {
+	
+				model.addAttribute("error", "Email does not match the employee record.");
+	
+				model.addAttribute("employeeId", employeeId);
+	
+				return "employeeFile/passwordReset";
+			}
+	
+			// =========================
+			// Check Password
+			// =========================
+	
+			if (password == null || password.isBlank()) {
+	
+				model.addAttribute("error", "Password is required.");
+	
+				model.addAttribute("employeeId", employeeId);
+	
+				return "employeeFile/passwordReset";
+			}
+	
+			// =========================
+			// Check Confirm Password
+			// =========================
+	
+			if (confirmPassword == null || confirmPassword.isBlank()) {
+	
+				model.addAttribute("error", "Confirm password is required.");
+	
+				model.addAttribute("employeeId", employeeId);
+	
+				return "employeeFile/passwordReset";
+			}
+	
+			// =========================
+			// Compare Password
+			// =========================
+	
+			if (!password.equals(confirmPassword)) {
+	
+				model.addAttribute("error", "Password and confirm password do not match.");
+	
+				model.addAttribute("employeeId", employeeId);
+	
+				return "employeeFile/passwordReset";
+			}
+	
+			// =========================
+			// Password Matched
+			// =========================
+	
+	
+	
+			employeeDetails.setPassword(passwordEncoder.encode(password));
+	
+			employeeService.updateEmployeeDetails(employeeDetails);
+	
+			// =========================
+			// Success Message
+			// =========================
+	
+			Message message = Message.builder().content("Password updated successfully").type(MessageType.green).build();
+	
+			session.setAttribute("message", message);
+	
+			// =========================
+			// Redirect
+			// =========================
+	
+			return "redirect:/employee/password/reset/" + employeeId;
+	
+		} catch (Exception e) {
+	
+			e.printStackTrace();
+	
+			model.addAttribute("error", e.getMessage());
+	
+			model.addAttribute("passwordResetForm", passwordResetForm);
+	
+			model.addAttribute("employeeId", employeeId);
+	
+			return "employeeFile/passwordReset";
+		}
 	}
 
-	try {
+	   // Employee views their own ID card
+    @GetMapping("/id-card/{employeeId}")
+    public String viewMyIdCard(@PathVariable("employeeId") String employeeId,
+            Authentication authentication,
+            Model model) {
 
-		// =========================
-		// Find Employee
-		// =========================
+ 
+        EmployeeDetails employee = employeeService.getByEmployeeId(employeeId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Employee not found"));
 
-		EmployeeDetails employeeDetails = employeeService.getByEmployeeId(employeeId)
-				.orElseThrow(() -> new RuntimeException("Employee Not Found"));
+        model.addAttribute("employee", employee);
 
-		// =========================
-		// Get Form Values
-		// =========================
-
-		String email = passwordResetForm.getEmail();
-		String password = passwordResetForm.getPassword();
-		String confirmPassword = passwordResetForm.getConfirmPassword();
-
-		// =========================
-		// Check Email
-		// =========================
-
-		if (email == null || email.isBlank()) {
-
-			model.addAttribute("error", "Email is required.");
-
-			model.addAttribute("employeeId", employeeId);
-
-			return "employeeFile/passwordReset";
-		}
-
-		if (!employeeDetails.getEmail().equalsIgnoreCase(email.trim())) {
-
-			model.addAttribute("error", "Email does not match the employee record.");
-
-			model.addAttribute("employeeId", employeeId);
-
-			return "employeeFile/passwordReset";
-		}
-
-		// =========================
-		// Check Password
-		// =========================
-
-		if (password == null || password.isBlank()) {
-
-			model.addAttribute("error", "Password is required.");
-
-			model.addAttribute("employeeId", employeeId);
-
-			return "employeeFile/passwordReset";
-		}
-
-		// =========================
-		// Check Confirm Password
-		// =========================
-
-		if (confirmPassword == null || confirmPassword.isBlank()) {
-
-			model.addAttribute("error", "Confirm password is required.");
-
-			model.addAttribute("employeeId", employeeId);
-
-			return "employeeFile/passwordReset";
-		}
-
-		// =========================
-		// Compare Password
-		// =========================
-
-		if (!password.equals(confirmPassword)) {
-
-			model.addAttribute("error", "Password and confirm password do not match.");
-
-			model.addAttribute("employeeId", employeeId);
-
-			return "employeeFile/passwordReset";
-		}
-
-		// =========================
-		// Password Matched
-		// =========================
-
-
-
-		employeeDetails.setPassword(passwordEncoder.encode(password));
-
-		employeeService.updateEmployeeDetails(employeeDetails);
-
-		// =========================
-		// Success Message
-		// =========================
-
-		Message message = Message.builder().content("Password updated successfully").type(MessageType.green).build();
-
-		session.setAttribute("message", message);
-
-		// =========================
-		// Redirect
-		// =========================
-
-		return "redirect:/employee/password/reset/" + employeeId;
-
-	} catch (Exception e) {
-
-		e.printStackTrace();
-
-		model.addAttribute("error", e.getMessage());
-
-		model.addAttribute("passwordResetForm", passwordResetForm);
-
-		model.addAttribute("employeeId", employeeId);
-
-		return "employeeFile/passwordReset";
-	}
-}
-
-
+        return "employeeFile/employee-id-card";
+    }
+	
+	
 } 

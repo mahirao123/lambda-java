@@ -8,7 +8,7 @@
 <div th:fragment="otherSlider"
      class="other-slider-section">
 
-    <div th:if="${sliders != null and !#lists.isEmpty(sliders)}"
+    <div th:if="${advertisements != null and !#lists.isEmpty(advertisements)}"
          id="otherSlider"
          class="other-slider">
 		 
@@ -37,8 +37,8 @@
                      EACH OTHER SLIDE
                      ================================================= -->
 
-                <div th:each="obj, stat : ${sliders}"
-				th:if="${obj.sliderType=='OTHER'}"
+                <div th:each="obj, stat : ${advertisements}"
+				th:if="${obj.advertisementsType=='OTHER'}"
                      class="other-slide">
 
 
@@ -51,8 +51,8 @@
 
                         <!-- ================= IMAGE ================= -->
 
-                        <img th:if="${obj.mediaType != null and
-                                     obj.mediaType.equalsIgnoreCase('IMAGE')}"
+                        <img th:if="${obj.advertisementsType != null and
+                                     obj.advertisementsType.equalsIgnoreCase('IMAGE')}"
                              th:src="${obj.mediaUrl}"
                              class="other-media"
                              alt="Other Slide Image">
@@ -60,8 +60,8 @@
 
                         <!-- ================= VIDEO ================= -->
 
-                        <video th:if="${obj.mediaType != null and
-                                       obj.mediaType.equalsIgnoreCase('VIDEO')}"
+                        <video th:if="${obj.advertisementsType != null and
+                                       obj.advertisementsType.equalsIgnoreCase('VIDEO')}"
                                class="other-media other-slide-video"
                                muted
                                loop
@@ -76,8 +76,8 @@
 
                         <!-- ================= MUTE BUTTON ================= -->
 
-                        <button th:if="${obj.mediaType != null and
-                                        obj.mediaType.equalsIgnoreCase('VIDEO')}"
+                        <button th:if="${obj.advertisementsType != null and
+                                        obj.advertisementsType.equalsIgnoreCase('VIDEO')}"
                                 type="button"
                                 class="other-video-mute">
 

@@ -62,7 +62,11 @@
 
     <main th:if="${category != null}"
           class="relative">
-
+		  
+		 		  <!-- For Calendar Use --> 
+		  <div id="calendarCommon"
+		       th:attr="data-url-prefix=@{/public/epaper/}">
+		  </div>
 
         <!-- ================================================= -->
         <!-- SLIDER -->

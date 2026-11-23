@@ -16,13 +16,26 @@
    ACTIVE SECTION
    ========================================================= */
 
-.active-section {
+   /* Default category button */
+   #sectionNavigation .section-btn {
+       color: #374151;
+       background-color: transparent;
+       border-bottom-color: transparent;
+       cursor: pointer;
+   }
 
-    color: #dc2626 !important;
+   /* Hover effect */
+   #sectionNavigation .section-btn:hover {
+       color: red;
+       border-bottom-color: #93c5fd;
+   }
 
-    border-bottom-color: #dc2626 !important;
-
-}
+   /* Selected category: blue */
+   #sectionNavigation .section-btn.active-section {
+       color: #2563eb;
+       
+       border-bottom-color: #2563eb;
+   }
 
 
 /* =========================================================

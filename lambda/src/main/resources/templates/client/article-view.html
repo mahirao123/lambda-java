@@ -132,28 +132,14 @@
                        text-sm text-gray-500">
 
 <li>
-	        <div 
-			
-			id="sectionNavigation"
-	             class="flex overflow-x-auto whitespace-nowrap scrollbar-hide ">
+		<!-- BACK BUTTON -->
 
-		<a th:href="@{'/public/epaper/'+${article.subCategory.category.id}+'/'+${article.subCategory.id}}"
-		   
-		   class="section-btn inline-block
-		          px-8 py-4
-		          text-sm font-semibold
-		          border-b-4 border-transparent
-		          hover:text-red-600
-		          hover:border-red-600
-		          transition"
-		
-		   >
-		
+		<button type="button"
+		        class="action-btn back-btn  mx-2"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>
 		    Back
-		
-		</a>
-
-	        </div>
+		</button>
 </li>
 
 							<li>/</li>

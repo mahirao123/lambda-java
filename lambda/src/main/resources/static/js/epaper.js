@@ -1,42 +1,64 @@
 
+
 /* =========================================================
    EPAPER NAVIGATION
-   Works with <a class="section-btn"> links
+   Works with <button class="section-btn">
+   First subcategory selected by default
    ========================================================= */
-
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const pages = Array.from(document.querySelectorAll(".epaper-page"));
-    const buttons = Array.from(
-        document.querySelectorAll("#sectionNavigation .section-btn")
+    const pages = Array.from(
+        document.querySelectorAll(".epaper-page")
     );
 
-    const previousButton = document.getElementById("previousPage");
-    const nextButton = document.getElementById("nextPage");
-    const pageNumber = document.getElementById("pageNumber");
+    const buttons = Array.from(
+        document.querySelectorAll(
+            "#sectionNavigation .section-btn"
+        )
+    );
 
-    // Determine selected subcategory from the current URL.
-    const pathParts = window.location.pathname.split("/").filter(Boolean);
-    const currentSubCategoryId = pathParts[pathParts.length - 1];
+    const previousButton =
+        document.getElementById("previousPage");
 
-    // Match the active link by its URL, not by index.
-    buttons.forEach(button => {
-        const linkParts = new URL(button.href, window.location.origin)
-            .pathname.split("/")
-            .filter(Boolean);
+    const nextButton =
+        document.getElementById("nextPage");
 
-        const linkSubCategoryId = linkParts[linkParts.length - 1];
+    const pageNumber =
+        document.getElementById("pageNumber");
 
-        button.classList.toggle(
-            "active-section",
-            linkSubCategoryId === currentSubCategoryId
-        );
-    });
+    if (!buttons.length) {
+        console.warn("No subcategory buttons found.");
+        return;
+    }
 
-    // Match the selected page using its subcategory ID.
-    let currentPage = pages.findIndex(page =>
-        page.dataset.subcategoryId === currentSubCategoryId
+    // =====================================================
+    // FIND THE FIRST SUBCATEGORY ID
+    // =====================================================
+
+    const firstSubCategoryId =
+        buttons[0].dataset.subcategoryId;
+
+    // =====================================================
+    // DETERMINE CURRENT PAGE
+    // Prefer the server-selected subcategory.
+    // Otherwise, select the first subcategory.
+    // =====================================================
+
+    let currentPage = -1;
+
+    const serverSelectedButton = buttons.find(button =>
+        button.classList.contains("active-section")
+    );
+
+    const selectedSubCategoryId = serverSelectedButton
+        ? serverSelectedButton.dataset.subcategoryId
+        : firstSubCategoryId;
+
+    // Select the corresponding ePaper page by subcategory ID.
+    currentPage = pages.findIndex(page =>
+        String(page.dataset.subcategoryId) ===
+        String(selectedSubCategoryId)
     );
 
     // Fall back to the server-rendered active page.
@@ -46,44 +68,152 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    if (currentPage < 0) currentPage = 0;
+    // Final fallback: first page.
+    if (currentPage < 0) {
+        currentPage = 0;
+    }
+
+    // =====================================================
+    // SHOW PAGE AND UPDATE BUTTON COLORS
+    // =====================================================
 
     function showPage(index) {
-        if (!pages.length) return;
 
-        currentPage = (index + pages.length) % pages.length;
+        if (!pages.length) {
+            return;
+        }
 
-        pages.forEach((page, i) => {
-            page.classList.toggle("hidden", i !== currentPage);
-            page.classList.toggle("active-page", i === currentPage);
+        currentPage =
+            (index + pages.length) % pages.length;
+
+        const currentPageElement = pages[currentPage];
+
+        const currentSubCategoryId =
+            currentPageElement.dataset.subcategoryId;
+
+        // Show only the selected page.
+        pages.forEach(function (page, i) {
+
+            const isActive = i === currentPage;
+
+            page.classList.toggle("hidden", !isActive);
+            page.classList.toggle("active-page", isActive);
         });
 
+        // Update the selected category button.
+        let matchingButton = buttons.find(button =>
+            String(button.dataset.subcategoryId) ===
+            String(currentSubCategoryId)
+        );
+
+        // If no page ID matches, use the first button.
+        if (!matchingButton) {
+            matchingButton = buttons[0];
+        }
+
+        buttons.forEach(function (button) {
+
+            button.classList.toggle(
+                "active-section",
+                button === matchingButton
+            );
+        });
+
+        // Update page number.
         if (pageNumber) {
-            pageNumber.textContent = `${currentPage + 1} / ${pages.length}`;
+            pageNumber.textContent =
+                `${currentPage + 1} / ${pages.length}`;
         }
     }
 
-    if (nextButton) {
-        nextButton.addEventListener("click", () => showPage(currentPage + 1));
-    }
+    // =====================================================
+    // CATEGORY BUTTON CLICK
+    // =====================================================
 
-    if (previousButton) {
-        previousButton.addEventListener("click", () => showPage(currentPage - 1));
-    }
+    buttons.forEach(function (button, index) {
 
-    document.addEventListener("keydown", function (event) {
-        if (
-            ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName) ||
-            event.target.isContentEditable
-        ) return;
+        button.addEventListener("click", function () {
 
-        if (event.key === "ArrowRight") showPage(currentPage + 1);
-        if (event.key === "ArrowLeft") showPage(currentPage - 1);
+            const subCategoryId =
+                this.dataset.subcategoryId;
+
+            // Find page using subcategory ID.
+            const pageIndex = pages.findIndex(page =>
+                String(page.dataset.subcategoryId) ===
+                String(subCategoryId)
+            );
+
+            if (pageIndex >= 0) {
+                showPage(pageIndex);
+            } else {
+                // Still highlight the clicked button if
+                // no corresponding page exists.
+                buttons.forEach(function (item) {
+                    item.classList.toggle(
+                        "active-section",
+                        item === button
+                    );
+                });
+
+                console.warn(
+                    "No ePaper page found for subcategory:",
+                    subCategoryId
+                );
+            }
+        });
     });
 
-    if (pages.length) showPage(currentPage);
-});
+    // =====================================================
+    // NEXT PAGE
+    // =====================================================
 
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            showPage(currentPage + 1);
+        });
+    }
+
+    // =====================================================
+    // PREVIOUS PAGE
+    // =====================================================
+
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            showPage(currentPage - 1);
+        });
+    }
+
+    // =====================================================
+    // KEYBOARD NAVIGATION
+    // =====================================================
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            ["INPUT", "TEXTAREA", "SELECT"].includes(
+                event.target.tagName
+            ) ||
+            event.target.isContentEditable
+        ) {
+            return;
+        }
+
+        if (event.key === "ArrowRight") {
+            showPage(currentPage + 1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            showPage(currentPage - 1);
+        }
+    });
+
+    // =====================================================
+    // INITIALIZE FIRST OR SERVER-SELECTED SUBCATEGORY
+    // =====================================================
+
+    showPage(currentPage);
+
+});
 
 /* =========================================================
    ADVERTISEMENT VIDEO SOUND

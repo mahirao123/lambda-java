@@ -16,7 +16,10 @@
     <link rel="stylesheet" data-th-href="@{/css/epaper.css}">
     <link rel="stylesheet" data-th-href="@{/css/epaperCalendar.css}">
     <link rel="stylesheet" data-th-href="@{/css/language.css}">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" data-th-href="@{/css/admin/employeeList.css}">
+		<link rel="stylesheet" data-th-href="@{/css/admin/dashboard.css}">
+    <link rel="stylesheet" data-th-href="@{/css/employee/common.css}">
+	<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	
 </head>
 
@@ -29,15 +32,11 @@
 	<!-- Sidebar + Navbar -->
 	<div th:if="${loggedInEmployee != null}">
 
-	    <!-- Only For Hr Login -->
+	    <!-- Only For Hr Login    <div th:replace="~{hr/sidebar :: hrsidebar}"></div> -->
 		<div th:if="${loggedInEmployee.role=='ROLE_HR'}">
-	    <div th:replace="~{hr/sidebar :: hrsidebar}"></div>
+	  
 		</div>
-		
-	    <!-- Only For Editor Login -->
-		<div th:if="${loggedInEmployee.role=='ROLE_EDITOR'}">
-	     <div th:replace="~{editor/sidebar :: editorSidebar}"></div>
-		</div>
+
 		
 	    <!-- Navbar -->
 	    <div th:replace="~{employeeFile/navbar :: commonEmployeeNavbar}"></div>
@@ -67,6 +66,12 @@
 		th:replace="~{fragments/footer :: footer}"></div> -->
 		
 	
+		<script th:src="@{/js/employee/common.js}"></script>
+		
+		<script th:src="@{/js/employee/advertisementCalendar.js}"></script>
+		
+	
+		<script th:src="@{/js/admin/employeeList.js}"></script>
 		<script th:src="@{/js/language.js}"></script>
 		<script th:src="@{/js/epaperCalendar.js}"></script>
 		<script th:src="@{/js/epaper.js}"></script>
@@ -79,10 +84,13 @@
 		<script th:src="@{/js/otherSlider.js}"></script>
 		<script th:src="@{/js/script.js}"></script>
 		<script th:src="@{/js/delete.js}"></script>
-		<script th:src="@{/js/emergencyVideo.js}"></script>
+		<script th:src="@{/js/emergencyVideo.js}"></script>   
+		<script th:src="@{/js/employee/hr/podcast.js}"></script>   
+		<script th:src="@{/js/employee/editor/emergencyVideo.js}"></script>   
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	<script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+		<script src="https://cdn.tailwindcss.com"></script>
 	<!-- <th:block data-th-replace="${script}"></th:block> -->
 </body>
 

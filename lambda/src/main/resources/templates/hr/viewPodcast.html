@@ -21,10 +21,21 @@ lang="en">
 
         <!-- Main Content -->
 		
-<main class=" px-4 sm:ml-64 transition-all duration-300">
+<main class=" px-4 transition-all duration-300">
 
+	
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+	        class="action-btn back-btn  font-semibold  "
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+		
     <h2 class="text-2xl font-bold my-2  text-center">View Podcast Details</h2>
 
+	
 	<h3>
 	    <a
 	        data-th-href="@{'/hr/podcast/save'}"
@@ -36,6 +47,93 @@ lang="en">
 	
     <div data-th-replace="~{message :: messagebox}"></div>
 
+	<!-- VIDEO SEARCH FILTERS -->
+	<div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border
+	            border-gray-200 dark:border-gray-700 my-5">
+
+	    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">
+	        <i class="fa-solid fa-filter mr-2 text-blue-600"></i>
+	        Search Podcast
+	    </h3>
+
+	    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+	        <!-- REGISTER DATE -->
+	        <div class="flex flex-col gap-2">
+	            <label for="postedDate"
+	                   class="font-semibold text-gray-700 dark:text-gray-200">
+	                Register Date
+	            </label>
+
+	            <input type="date"
+	                   id="postedDate"
+	                   class="w-full border border-gray-300 rounded-lg
+	                          px-4 py-2.5 bg-white dark:bg-gray-700
+	                          dark:text-white">
+	        </div>
+
+	        <!-- VIDEO STATUS -->
+	        <div class="flex flex-col gap-2">
+	            <label for="podcastStatus"
+	                   class="font-semibold text-gray-700 dark:text-gray-200">
+	                 Status
+	            </label>
+
+<select id="podcastStatus"
+        class="w-full border border-gray-300 rounded-lg
+               px-4 py-2.5 bg-white dark:bg-gray-700
+               dark:text-white">
+
+    <option value="">All Status</option>
+    <option value="expired">Expired</option>
+    <option value="running">Running</option>
+    <option value="upcoming">Upcoming</option>
+
+</select>
+	        </div>
+
+	        <!-- BUTTONS -->
+	        <div class="flex items-end gap-2">
+
+<button type="button"
+        onclick="searchPodcasts()"
+        class="flex-1 px-4 py-2.5 bg-blue-600 hover:bg-blue-700
+               text-white rounded-lg font-semibold">
+
+    <i class="fa-solid fa-search mr-1"></i>
+    Search
+</button>
+
+<button type="button"
+        onclick="resetPodcastSearch()"
+        class="px-4 py-2.5 bg-gray-500 hover:bg-gray-600
+               text-white rounded-lg font-semibold">
+
+    <i class="fa-solid fa-rotate-left"></i>
+    Reset
+</button>
+	        </div>
+
+	    </div>
+
+	    <!-- SEARCH RESULT -->
+	    <p id="searchResult"
+	       class="mt-4 text-sm font-medium text-gray-500 dark:text-gray-300">
+
+	        Showing all Podcast.
+
+	    </p>
+
+	    <!-- NO FILTER RESULTS -->
+	    <p id="filterNoResults"
+	       class="hidden mt-4 text-center text-red-500 font-semibold">
+
+	        No podcast match your search criteria.
+
+	    </p>
+
+	</div>
+	
     <!-- Horizontal Scroll Container -->
 <div data-th-unless="${podcast.empty}"
      class="relative overflow-x-auto shadow-md sm:rounded-lg">
@@ -90,8 +188,9 @@ lang="en">
 
         <tbody>
 
-            <tr th:each="podcast, status : ${podcast}"
-                class="bg-white border-b hover:bg-gray-50">
+			<tr th:each="podcast, status : ${podcast}"
+			class="podcast-row bg-white border-b hover:bg-gray-50"
+			th:attr="data-podcast-date=${podcast.date != null ? #dates.format(podcast.date, 'yyyy-MM-dd') : ''}">
 
                 <!-- # -->
                 <td class="px-8 py-5 font-medium text-gray-900">
@@ -155,30 +254,19 @@ lang="en">
                 </td>
 
                 <!-- Status -->
-                <td class="px-8 py-5">
+<!-- AUTOMATIC PODCAST STATUS -->
+<td class="px-8 py-5">
 
-                    <span th:if="${podcast.enable=='Upcoming'}"
-                          class="px-3 py-1.5 text-xs font-medium
-                                 text-green-800 bg-green-100 rounded-full
-                                 whitespace-nowrap">
-                        Upcoming
-                    </span>
+    <span class="podcast-status-badge
+                 px-3 py-1.5 text-xs font-semibold
+                 rounded-full whitespace-nowrap"
+          data-status="">
 
-                    <span th:if="${podcast.enable=='End'}"
-                          class="px-3 py-1.5 text-xs font-medium
-                                 text-red-800 bg-red-100 rounded-full
-                                 whitespace-nowrap">
-                        End
-                    </span>
-					
-                    <span th:if="${podcast.enable=='Running'}"
-                          class="px-3 py-1.5 text-xs font-medium
-                                 text-blue-800 bg-blue-100 rounded-full
-                                 whitespace-nowrap">
-                        Running
-                    </span>
+        Calculating...
 
-                </td>
+    </span>
+
+</td>
 
                 <!-- Actions -->
                 <td class="px-8 py-5">
@@ -263,15 +351,19 @@ lang="en">
  
 <h1 class=" text-5xl my-3" >No result found</h1>
 
-<a data-th-href="@{'/hr/podcast/view'}"
-class="bg-blue-600 text-white px-6 py-2 rounded-lg cursor-pointer">
- Go Back</a>
+
+<button type="button"
+        class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-3"
+        onclick="history.back()">
+<i class="fa-solid fa-arrow-left mr-1"></i>
+    Back
+</button>	
  
 </div>
     </div>
 
     <script>
-        console.log("HR Dashboard Loaded");
+
     </script>
 
 </body>

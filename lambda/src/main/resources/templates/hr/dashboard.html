@@ -17,13 +17,28 @@ lang="en">
 
     <div id="content" class="min-h-screen flex flex-col">
 
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_HR'}"> 
+		<div th:replace="~{hr/sidebar :: hrSidebar}"></div>
+		</div>    
 
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_HR'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
 
         <!-- Main Content -->
         <main
-            class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+            class="flex-1 px-4 md:ml-64 transition-all duration-300">
 
-			<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+			<div class="grid grid-cols-1  lg:grid-cols-4 gap-6">
 
 			    <a 
 				data-th-href="@{'/hr/employeeList'}"

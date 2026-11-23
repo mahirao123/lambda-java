@@ -11,7 +11,7 @@ public interface ContentSubCategoryService {
 	
 	ContentSubCategory updateSubCategory(ContentSubCategory subCategory);
 	
-	Optional<ContentSubCategory> getById(Long id);
+	ContentSubCategory getById(Long id);
 	
 List<ContentSubCategory>	getByCategoryId(Long categoryId);
 List<ContentSubCategory>	getAll();

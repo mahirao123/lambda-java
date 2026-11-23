@@ -9,108 +9,27 @@
 
 <body>
 
-<div id="content" class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+<div id="content" class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+	<button type="button"
+	        class="action-btn back-btn"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>
+	    Back
+	</button>
+	
+    <h1 class="text-2xl text-center font-bold text-gray-900 dark:text-white mb-6">
         Add Article
     </h1>
 
     <!-- Message -->
     <div data-th-replace="~{message::messagebox}"></div>
 
-    <form th:action="@{/editor/article/save}"
+    <form th:action="@{'/editor/article/save/'+${subCategoryId}}"
           th:object="${articleForm}"
           method="post"
           enctype="multipart/form-data"
           class="space-y-6">
-
-
-        <!-- =================================================
-             CATEGORY / SUBCATEGORY INFORMATION
-             ================================================= -->
-
-        <div class="p-6 bg-white rounded-lg shadow dark:bg-gray-800">
-
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-                Category/SubCategory Information
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-
-                <!-- CATEGORY -->
-
-                <div>
-
-                    <label for="categoryId"
-                           class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-
-                        Category <span class="text-red-500">*</span>
-
-                    </label>
-
-                    <select id="categoryId"
-                            th:field="*{categoryId}"
-                            class="w-full p-2.5 border rounded-lg">
-
-                        <option value="">
-                            Select Category
-                        </option>
-
-                        <option th:each="category : ${categories}"
-                                th:value="${category.id}"
-                                th:text="${category.date + ' - ' + category.day}">
-
-                            Category
-
-                        </option>
-
-                    </select>
-
-                    <p th:if="${#fields.hasErrors('categoryId')}"
-                       th:errors="*{categoryId}"
-                       class="text-red-500 text-sm mt-1">
-
-                        Category is required
-
-                    </p>
-
-                </div>
-
-
-                <!-- SUBCATEGORY -->
-
-                <div>
-
-                    <label for="subCategoryId"
-                           class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-
-                        Sub Category <span class="text-red-500">*</span>
-
-                    </label>
-
-                    <select id="subCategoryId"
-                            th:field="*{subCategoryId}"
-                            required
-                            class="w-full p-2.5 border rounded-lg">
-
-                        <option value="">
-                            Select Sub Category
-                        </option>
-
-                    </select>
-
-                    <p th:if="${#fields.hasErrors('subCategoryId')}"
-                       th:errors="*{subCategoryId}"
-                       class="mt-1 text-sm text-red-600">
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
 
 
         <!-- =================================================

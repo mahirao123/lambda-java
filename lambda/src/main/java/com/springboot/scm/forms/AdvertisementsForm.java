@@ -16,10 +16,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SliderForm {
+public class AdvertisementsForm {
 	
     @NotBlank(message="sliderType is required",groups = {CreateGroup.class, UpdateGroup.class})
-    private String sliderType;
+    private String advertisementsType;
     
     @NotBlank(message="about is required",groups = {CreateGroup.class, UpdateGroup.class})
     private String about;

@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.springboot.scm.entities.Live;
-import com.springboot.scm.entities.Slider;
+import com.springboot.scm.entities.Advertisements;
 import com.springboot.scm.entities.SlidingText;
 import com.springboot.scm.entities.SocialMediaUrls;
 import com.springboot.scm.entities.User;
@@ -26,7 +26,7 @@ import com.springboot.scm.helpers.MessageType;
 import com.springboot.scm.helpers.UserAlreadyExistsException;
 import com.springboot.scm.services.LiveService;
 import com.springboot.scm.services.OpeningService;
-import com.springboot.scm.services.SliderService;
+import com.springboot.scm.services.AdvertisementsService;
 import com.springboot.scm.services.SlidingTextService;
 import com.springboot.scm.services.SocialMediaUrlsService;
 import com.springboot.scm.services.UserService;
@@ -45,7 +45,7 @@ public class PageController {
 	private OpeningService openingService;
 	
 	@Autowired
-	private SliderService sliderService;
+	private AdvertisementsService advertisementsService;
 	
 	@Autowired
 	private SocialMediaUrlsService  socialMediaUrlsService;
@@ -59,7 +59,7 @@ public class PageController {
 	@GetMapping("/")
 	public String index() {
 		
-		return "redirect:/public/home";
+		return "redirect:/home";
 		
 	}
 	
@@ -71,8 +71,8 @@ public String homePage(
 						@RequestParam(value="sortBy",defaultValue="dateTime") String sortBy,
 						@RequestParam(value="direction",defaultValue="desc") String direction,
 						Model model) {
-	// main slider
-	List<Slider> sliders=sliderService.getAllSlider();
+	//  Advertisements
+	List<Advertisements> advertise=advertisementsService.getAllAdvertisements();
 	
 	//Live Url
     List<Live>live=	liveService.getLiveUrl();
@@ -90,16 +90,16 @@ public String homePage(
 	        page = 0;
 	    }
 	 
-	 List<Slider> mainSliders = sliders.stream()
-		        .filter(slider ->
-		                slider.getSliderType() != null &&
-		                slider.getSliderType().equalsIgnoreCase("MAIN"))
+	 List<Advertisements> mainSliders = advertise.stream()
+		        .filter(adds ->
+		                adds.getAdvertisementsType() != null &&
+		                adds.getAdvertisementsType().equalsIgnoreCase("MAIN"))
 		        .toList();
 
-		List<Slider> otherSliders = sliders.stream()
-		        .filter(slider ->
-		                slider.getSliderType() != null &&
-		                slider.getSliderType().equalsIgnoreCase("OTHER"))
+		List<Advertisements> otherSliders = advertise.stream()
+		        .filter(adds ->
+		                adds.getAdvertisementsType() != null &&
+		                adds.getAdvertisementsType().equalsIgnoreCase("OTHER"))
 		        .toList();
 
 	
@@ -107,7 +107,7 @@ public String homePage(
 		model.addAttribute("otherSliders", otherSliders);
 	model.addAttribute("socialMediaPage",socialMediaPages);
 	model.addAttribute("pageSize",AppConstants.PAGE_SIZE);
-	model.addAttribute("sliders",sliders);
+	model.addAttribute("advertisements",advertise);
 	model.addAttribute("slidingTexts",slidingTexts);
 	model.addAttribute("live",live);
 	
@@ -131,7 +131,7 @@ public String servicePage() {
 public String contactPage() {
 	
 	
-	return"contact";
+	return"contact";    
 }
 
 @GetMapping("/login")

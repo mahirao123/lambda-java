@@ -1,195 +1,124 @@
-<aside
-    data-th-fragment="hrsidebar"
-    id="logo-sidebar"
-    class="fixed top-0 left-0 z-60
-           w-64 h-screen
-           transition-transform
-           -translate-x-full
-           sm:translate-x-0"
-    aria-label="Sidebar">
+<div th:fragment="hrSidebar">
 
-    <div class="h-full px-3 py-4 overflow-y-auto
-                bg-gray-50 dark:bg-gray-800">
+<!-- Overlay -->
+<div id="hrSidebarOverlay"
+     class="fixed inset-0 z-[55] hidden bg-black/50 md:hidden"
+     onclick="toggleSidebar()">
+</div>
 
-        <a href="#"
-           class="flex items-center ps-2.5 mb-5">
+<!-- Sidebar -->
+<aside id="hrSidebar"
+       class="fixed top-0 left-0 z-[60]
+              h-screen w-[260px]
+              overflow-y-auto p-5
+              bg-gray-900
+              transform -translate-x-full
+              transition-transform duration-300 ease-in-out
+              md:translate-x-0">
 
-            <img
-                src="https://flowbite.com/docs/images/logo.svg"
-                class="h-6 me-3 sm:h-7"
-                alt="Flowbite Logo">
+    <div class="flex items-center justify-between mb-9">
+        <a data-th-href="@{'/hr/dashboard'}"
+           class="flex items-center gap-3 text-white no-underline">
 
-            <span class="self-center text-xl font-semibold
-                         whitespace-nowrap dark:text-white">
-                Flowbite
-            </span>
+            <div class="flex h-11 w-11 items-center justify-center
+                        rounded-xl bg-red-600 text-xl font-bold">
+                <img class="brand-logo"
+				th:src="@{/images/raj.jpeg}">
+            </div>
 
+            <div>
+                <h1 class="text-lg font-bold leading-tight">Gen-Z CM</h1>
+				<p class="text-xs text-gray-400">Hr Management</p>
+            </div>
         </a>
 
-        <ul class="space-y-2 font-medium">
-
-            <!-- Dashboard -->
-            <li>
-                <a
-                    data-th-href="@{'/hr/dashboard'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700
-                           group">
-
-                    <svg class="w-5 h-5 text-gray-500"
-                         fill="currentColor"
-                         viewBox="0 0 22 21">
-
-                        <path d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998
-                                 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z"/>
-
-                        <path d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0
-                                 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188
-                                 .028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z"/>
-
-                    </svg>
-
-                    <span class="ms-3">
-                        Dashboard
-                    </span>
-                </a>
-            </li>
-
-            <!-- Profile -->
-            <li>
-                <a
-                    data-th-href="@{'/employee/profile'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <svg class="shrink-0 w-5 h-5 text-gray-500"
-                         fill="currentColor"
-                         viewBox="0 0 18 18">
-
-                        <path d="M6.143 0H1.857A1.857 1.857 0 0 0 0
-                                 1.857v4.286C0 7.169.831 8 1.857 8h4.286A1.857
-                                 1.857 0 0 0 8 6.143V1.857A1.857 1.857 0
-                                 0 0 6.143 0Z"/>
-
-                    </svg>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Profile
-                    </span>
-
-                    <span class="inline-flex items-center
-                                 justify-center px-2 ms-3
-                                 text-sm font-medium
-                                 text-green-800
-                                 bg-gray-100 rounded-full">
-                        Manage
-                    </span>
-
-                </a>
-            </li>
-
-            <!-- Employees -->
-            <li>
-                <a
-                    data-th-href="@{'/hr/employeeList'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <i class="fa-solid fa-users w-5 h-5"></i>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Employees
-                    </span>
-
-                </a>
-            </li>
-
-            <!-- Register Employee -->
-            <li>
-                <a
-                    data-th-href="@{'/employee/signup'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <i class="fa-solid fa-address-book"></i>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Register New Employee
-                    </span>
-
-                </a>
-            </li>
-
-            <!-- Complain -->
-            <li>
-                <a
-                    data-th-href="@{'/hr/complainLinks/save'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <i class="fa-solid fa-comment"></i>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Add Complain Form
-                    </span>
-
-                </a>
-            </li>
-
-            <!-- Logout -->
-            <li>
-                <a
-                    data-th-href="@{'/employee/logout'}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <i class="fa-solid fa-right-from-bracket"></i>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Logout
-                    </span>
-
-                </a>
-            </li>
-            <!--Reset Password -->
-            <li>
-                <a
-                    data-th-href="@{'/employee/password/reset/'+${loggedInEmployee.employeeId}}"
-                    class="flex items-center p-2
-                           text-gray-900 rounded-lg
-                           dark:text-white
-                           hover:bg-gray-100
-                           dark:hover:bg-gray-700">
-
-                    <i class="fa-solid fa-right-from-bracket"></i>
-
-                    <span class="flex-1 ms-3 whitespace-nowrap">
-                        Reset Password
-                    </span>
-
-                </a>
-            </li>
-
-        </ul>
-
+        <button type="button"
+                onclick="toggleSidebar()"
+                class="md:hidden text-gray-300"
+                aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
     </div>
 
+    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider
+              text-gray-500">
+        Main Menu
+    </p>
+
+    <nav class="space-y-2">
+
+        <a th:href="@{/hr/dashboard}"
+           class="sidebar-link active">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a data-th-href="@{'/employee/profile'}" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Profile</span>
+        </a>
+
+        <a data-th-href="@{'/employee/signup'}" class="sidebar-link">
+           <i class="fa-solid fa-address-book"></i>
+            <span>Register Employee</span>
+        </a>
+        <a data-th-href="@{'/hr/complainLinks/save'}" class="sidebar-link">
+		 <i class="fa-solid fa-comment"></i>
+            <span>Add Complain Form</span>
+        </a>
+        <a  data-th-href="@{'/hr/employeeList'}" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Employees</span>
+        </a>
+        <a th:href="@{'/employee/id-card/'+${loggedInEmployee.employeeId}}" class="sidebar-link">
+            <i class="fa-solid fa-newspaper"></i>
+            <span>ID Card</span>
+        </a>
+
+    </nav>
+
+    <p class="mb-3 mt-9 px-3 text-xs font-semibold uppercase
+              tracking-wider text-gray-500">
+        Account
+    </p>
+
+    <nav class="space-y-2">
+
+
+        <a th:href="@{/}" class="sidebar-link">
+            <i class="fa-solid fa-globe"></i>
+            <span>Visit Website</span>
+        </a>
+
+		
+		<a
+		    data-th-href="@{'/employee/password/reset/'+${loggedInEmployee.employeeId}}"
+		    class="sidebar-link flex items-center p-2
+		           text-gray-900 rounded-lg
+		           text-white
+		           hover:bg-red-700
+		           dark:hover:bg-gray-700">
+
+		    <i class="fa-solid fa-right-from-bracket"></i>
+
+		    <span class="flex-1 ms-3 whitespace-nowrap">
+		        Reset Password
+		    </span>
+
+		</a>
+		
+		<a
+		    data-th-href="@{'/employee/logout'}"
+			class="sidebar-link w-full border-0 bg-transparent
+			           text-left cursor-pointer">
+			<i class="fa-solid fa-right-from-bracket"></i>
+			<span>Logout</span>
+
+		</a>
+
+    </nav>
+
 </aside>
+
+
+</div>

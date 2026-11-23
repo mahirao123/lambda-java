@@ -1,0 +1,150 @@
+<div th:fragment="adminBar">
+	
+	<!-- SIDEBAR OVERLAY -->
+	<div id="sidebarOverlay"
+	     class=" sidebar-overlay hidden fixed inset-0 z-40 bg-black/50"
+	     onclick="toggleSidebar()">
+	</div>
+
+	<!-- SIDEBAR -->
+	<aside id="adminSidebar"  class="sidebar fixed left-0 top-0 z-50
+	h-screen w-[260px] overflow-y-auto
+	flex-shrink-0 p-5">
+
+	    <div class="flex items-center justify-between mb-9">
+	        <a th:href="@{/admin/dashboard}"
+	           class="flex items-center gap-3 text-white no-underline">
+
+	            <div class="flex h-11 w-11 items-center justify-center
+	                        rounded-xl bg-red-600 text-xl font-bold">
+	                <img class="brand-logo"
+					th:src="@{/images/raj.jpeg}">
+	            </div>
+
+	            <div>
+	                <h1 class="text-lg font-bold leading-tight">Gen-Z CM</h1>
+	                <p class="text-xs text-gray-400">Administration</p>
+	            </div>
+	        </a>
+
+	        <button type="button"
+	                onclick="toggleSidebar()"
+	                class="md:hidden text-gray-300"
+	                aria-label="Close sidebar">
+	            <i class="fa-solid fa-xmark text-xl"></i>
+	        </button>
+	    </div>
+
+	    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider
+	              text-gray-500">
+	        Main Menu
+	    </p>
+
+	    <nav class="space-y-2">
+
+	        <a th:href="@{/admin/dashboard}"
+	           class="sidebar-link active">
+	            <i class="fa-solid fa-gauge-high"></i>
+	            <span>Dashboard</span>
+	        </a>
+
+	        <a th:href="@{/admin/employees}" class="sidebar-link">
+	            <i class="fa-solid fa-users"></i>
+	            <span>Employees</span>
+	        </a>
+
+	        <a th:href="@{/admin/articles}" class="sidebar-link">
+	            <i class="fa-solid fa-newspaper"></i>
+	            <span>Articles</span>
+	        </a>
+
+	        <a th:href="@{/admin/epaper}" class="sidebar-link">
+	            <i class="fa-regular fa-file-pdf"></i>
+	            <span>ePaper Editions</span>
+	        </a>
+
+	        <a th:href="@{/admin/advertisements}" class="sidebar-link">
+	            <i class="fa-solid fa-rectangle-ad"></i>
+	            <span>Advertisements</span>
+	        </a>
+
+	        <a th:href="@{/admin/sliders}" class="sidebar-link">
+	            <i class="fa-solid fa-images"></i>
+	            <span>Sliders & Media</span>
+	        </a>
+
+	        <a th:href="@{/admin/podcasts}" class="sidebar-link">
+	            <i class="fa-solid fa-podcast"></i>
+	            <span>Podcasts</span>
+	        </a>
+
+	        <a th:href="@{/admin/social-media}" class="sidebar-link">
+	            <i class="fa-solid fa-share-nodes"></i>
+	            <span>Social Media</span>
+	        </a>
+
+	    </nav>
+
+	    <p class="mb-3 mt-9 px-3 text-xs font-semibold uppercase
+	              tracking-wider text-gray-500">
+	        Account
+	    </p>
+
+	    <nav class="space-y-2">
+
+
+	        <a th:href="@{/}" class="sidebar-link">
+	            <i class="fa-solid fa-globe"></i>
+	            <span>Visit Website</span>
+	        </a>
+
+			
+			<a
+			    data-th-href="@{'/employee/password/reset/'+${loggedInEmployee.employeeId}}"
+			    class="sidebar-link flex items-center p-2
+			           text-gray-900 rounded-lg
+			           text-white
+			           hover:bg-red-700
+			           dark:hover:bg-gray-700">
+
+			    <i class="fa-solid fa-right-from-bracket"></i>
+
+			    <span class="flex-1 ms-3 whitespace-nowrap">
+			        Reset Password
+			    </span>
+
+			</a>
+			
+			<a
+			    data-th-href="@{'/admin/logout'}"
+				class="sidebar-link w-full border-0 bg-transparent
+				           text-left cursor-pointer">
+				<i class="fa-solid fa-right-from-bracket"></i>
+				<span>Logout</span>
+
+			</a>
+
+	    </nav>
+
+	    <div class="mt-10 rounded-xl border border-gray-700 bg-gray-800 p-4">
+	        <div class="flex items-center gap-3">
+	            <div class="flex h-10 w-10 items-center justify-center
+	                        rounded-full bg-red-600 text-white">
+	                <i class="fa-solid fa-user-shield"></i>
+	            </div>
+
+	            <div class="min-w-0">
+	                <p class="truncate text-sm font-semibold text-white"
+	                   th:text="${adminName ?: 'Administrator'}">
+	                    Administrator
+	                </p>
+	                <p class="text-xs text-gray-400">Admin Account</p>
+	            </div>
+	        </div>
+	    </div>
+
+	</aside>
+
+		<script th:src="@{/js/admin/employeeList.js}"></script>
+	
+</div>

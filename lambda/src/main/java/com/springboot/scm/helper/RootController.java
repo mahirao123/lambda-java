@@ -18,6 +18,7 @@ public class RootController {
     @Autowired
     private EmployeeRepo employeeRepo;
 
+    
     @ModelAttribute("loggedInUser")
     public User loggedInUser(Authentication authentication) {
 

@@ -29,10 +29,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 	@Override
 	public EmployeeDetails saveEmployeeDetails(EmployeeDetails employeeDetails) {
 //Set EmployeeId
-		String employeeId = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMMdd")).toUpperCase()
+	
+		String newEmployeeId = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMMdd")).toUpperCase()
 				+ new Random().ints(4, 'A', 'Z' + 1)
 						.collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
-		employeeDetails.setEmployeeId(employeeId);
+		employeeDetails.setEmployeeId(newEmployeeId);
 		
 		// Encode password
 		employeeDetails.setPassword(passwordEncoder.encode(employeeDetails.getPassword()));
@@ -116,6 +117,12 @@ public class EmployeeServiceImpl implements EmployeeService {
 	public Optional getByPhoneNumber(String phoneNumber) {
 		// TODO Auto-generated method stub
 		return employeeRepo.findByPhoneNumber(phoneNumber);
+	}
+
+	@Override
+	public List getAll() {
+		
+		return employeeRepo.findAll() ;
 	}
 
 

@@ -1,5 +1,7 @@
 package com.springboot.scm.entities;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,14 +17,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "sliders")
-public class Slider {
+
+public class Advertisements {
 
     @Id
 //    @GeneratedValue(strategy = GenerationType.UUID)
-    private String sliderId;
-
-    private String sliderType;
+    private String advertisementId;
+    
+    private String advertisementsType;
+    
+    private LocalDate signInDate;
+    
+    private LocalDate signOutDate;
     
     private String about;
 

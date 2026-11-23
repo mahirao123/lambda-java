@@ -10,8 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 import com.springboot.scm.entities.Article;
 
-public interface ArticleRepository
-        extends JpaRepository<Article, Long> {
+public interface ArticleRepository extends JpaRepository<Article, Long> {
 
 
     // =========================================================

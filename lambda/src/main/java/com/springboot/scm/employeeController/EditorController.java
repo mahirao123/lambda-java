@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,13 +35,13 @@ import com.springboot.scm.entities.Complain;
 import com.springboot.scm.entities.ContentCategory;
 import com.springboot.scm.entities.ContentSubCategory;
 import com.springboot.scm.entities.Live;
-import com.springboot.scm.entities.Slider;
+import com.springboot.scm.entities.Advertisements;
 import com.springboot.scm.entities.SlidingText;
 import com.springboot.scm.entities.SocialMediaUrls;
 import com.springboot.scm.forms.ArticleForm;
 import com.springboot.scm.forms.LiveForm;
 import com.springboot.scm.forms.OpeningForm;
-import com.springboot.scm.forms.SliderForm;
+import com.springboot.scm.forms.AdvertisementsForm;
 import com.springboot.scm.forms.SlidingTextForm;
 import com.springboot.scm.forms.SocialMediaUrlsForm;
 import com.springboot.scm.forms.SubCategoryAdvertisementForm;
@@ -55,7 +56,7 @@ import com.springboot.scm.services.ContentCategoryService;
 import com.springboot.scm.services.ContentSubCategoryService;
 import com.springboot.scm.services.ImageService;
 import com.springboot.scm.services.LiveService;
-import com.springboot.scm.services.SliderService;
+import com.springboot.scm.services.AdvertisementsService;
 import com.springboot.scm.services.SlidingTextService;
 import com.springboot.scm.services.SocialMediaUrlsService;
 import com.springboot.scm.util.SocialMediaUrlUtil;
@@ -71,7 +72,7 @@ import jakarta.validation.Valid;
 public class EditorController<subCategoryService> {
 	
 	@Autowired
-	private SliderService sliderService;
+	private AdvertisementsService advertisementsService;
 	
 	@Autowired
 	private ComplainService complainService;
@@ -106,18 +107,18 @@ public class EditorController<subCategoryService> {
 		return "editor/dashboard";
 	}
 	
-	@RequestMapping("/slider/add")
-	public String mainSliderSave(Model model) {
+	@RequestMapping("/advertisement/add")
+	public String advertisementsSave(Model model) {
 		
-		SliderForm sliderForm=new SliderForm();
-		model.addAttribute("sliderForm",sliderForm);
+		AdvertisementsForm advertisementsForm=new AdvertisementsForm();
+		model.addAttribute("advertisementsForm",advertisementsForm);
 	
-	return "editor/add_slider";
+	return "editor/add_advertisement";
 	}
 	
-	@RequestMapping(value="/slider/save",method=RequestMethod.POST)
-	public String processMainSlider(@Validated(CreateGroup.class)
-									@ModelAttribute SliderForm sliderForm,
+	@RequestMapping(value="/advertisement/save",method=RequestMethod.POST)
+	public String processAdvertisements(@Validated(CreateGroup.class)
+									@ModelAttribute AdvertisementsForm advertisementsForm,
 							        BindingResult bindingResult,
 							        HttpSession session,
 							        Model model) {
@@ -128,31 +129,32 @@ public class EditorController<subCategoryService> {
 	.content("Correct folowing errors")
 			.type(MessageType.red)
 			.build());
-	return "editor/add_slider";
+	return "editor/add_advertisement";
 	}
 	
-	Slider slider=new Slider();
+	Advertisements advertise=new Advertisements();
 	
 	String filename=UUID.randomUUID().toString();
 	
 	
 	try {
-	String fileUrl=cloudinaryService.uploadFile(sliderForm.getFile(), filename);
+	String fileUrl=cloudinaryService.uploadFile(advertisementsForm.getFile(), filename);
 	
-	slider.setSliderType(sliderForm.getSliderType());
-	slider.setAbout(sliderForm.getAbout());
-	slider.setMediaUrl(fileUrl);
-	slider.setCloudinaryId(filename);
+	advertise.setSignInDate(LocalDate.now());
+	advertise.setAdvertisementsType(advertisementsForm.getAdvertisementsType());
+	advertise.setAbout(advertisementsForm.getAbout());
+	advertise.setMediaUrl(fileUrl);
+	advertise.setCloudinaryId(filename);
 	
-	String contentType=sliderForm.getFile().getContentType();
+	String contentType=advertisementsForm.getFile().getContentType();
 	if(contentType.startsWith("video")) {
-	slider.setMediaType("VIDEO");
+	advertise.setMediaType("VIDEO");
 	}else {
-		slider.setMediaType("IMAGE");
-	}
+		advertise.setMediaType("IMAGE");
+	}    
 	
 	
-	sliderService.saveMainSlider(slider);
+	advertisementsService.saveAdvertisements(advertise);
 	
 	Message message=Message.builder()
 			.content("Slide submited successfully")
@@ -161,15 +163,15 @@ public class EditorController<subCategoryService> {
 	
 	session.setAttribute("message",message);
 	
-	return "redirect:/editor/slider/viewSlide";	
+	return "redirect:/editor/advertisement/viewAdvertisement";	
 	}
 	
 	catch(ResourceNotFoundException e) {
 		
 		model.addAttribute("error",e.getMessage());
-	model.addAttribute("sliderForm",sliderForm);
+	model.addAttribute("advertisementsForm",advertisementsForm);
 	
-	return "editor/add_slider";
+	return "editor/add_advertisement";
 			
 		}
 	
@@ -177,34 +179,34 @@ public class EditorController<subCategoryService> {
 	}
 	
 	//Main slide
-	@RequestMapping("/slider/viewSlide")
-	public String viewMainSlideTable(Model model) {
-		List<Slider> slider=sliderService.getAllSlider();
-		model.addAttribute("slider",slider);
+	@RequestMapping("/advertisement/viewAdvertisement")
+	public String viewAdvertisementsTable(Model model) {
+		List<Advertisements> advertisements=advertisementsService.getAllAdvertisements();
+		model.addAttribute("advertisements",advertisements);
 	
-	return "editor/view_slide";
+	return "editor/view_advertisement";
 	}
 	
 	
-	@RequestMapping("/slider/update/{sliderId}")
-	public String updateMainSlide(@PathVariable String sliderId,
+	@RequestMapping("/advertisement/update/{advertisementId}")
+	public String updateAdvertisement(@PathVariable String advertisementId,
 									Model model) {
-		SliderForm sliderForm =new SliderForm();
-     Slider slider= sliderService.getBySliderId(sliderId).orElseThrow(()-> new RuntimeException("Not Found"));
+		AdvertisementsForm advertisementsForm =new AdvertisementsForm();
+     Advertisements advertise= advertisementsService.getByAdvertisementId(advertisementId).orElseThrow(()-> new RuntimeException("Not Found"));
 	
-	 sliderForm.setSliderType(slider.getSliderType());
-	 sliderForm.setAbout(slider.getAbout());
-	 sliderForm.setMediaUrl(slider.getMediaUrl());
-	 model.addAttribute("sliderForm",sliderForm);
-	 model.addAttribute("sliderId",sliderId);
+     advertisementsForm.setAdvertisementsType(advertise.getAdvertisementsType());
+     advertisementsForm.setAbout(advertise.getAbout());
+     advertisementsForm.setMediaUrl(advertise.getMediaUrl());
+	 model.addAttribute("advertisementsForm",advertisementsForm);
+	 model.addAttribute("advertisementId",advertisementId);
 	
-	 return "editor/update_slider";
+	 return "editor/update_advertisement";
 	}
 	
-	@RequestMapping ("/slider/do-update/{sliderId}")
-	public String updateMainSlide(@Validated(UpdateGroup.class)
-								  @ModelAttribute SliderForm sliderForm,
-								  @PathVariable String sliderId,
+	@RequestMapping ("/advertisement/do-update/{advertisementId}")
+	public String updateAdvertisement(@Validated(UpdateGroup.class)
+								  @ModelAttribute AdvertisementsForm advertisementsForm,
+								  @PathVariable String advertisementId,
 								  BindingResult bindingResult,
 			                      HttpSession session,Model model) {
 	if(bindingResult.hasErrors()) {
@@ -213,19 +215,19 @@ public class EditorController<subCategoryService> {
 	.content("Correct folowing errors")
 			.type(MessageType.red)
 			.build());
-	return "editor/update_slider";
+	return "editor/update_advertisement";
 	}
 	
-			Slider slider= sliderService.getBySliderId(sliderId).orElseThrow(()-> new RuntimeException("Not Found"));
+			Advertisements advertise= advertisementsService.getByAdvertisementId(advertisementId).orElseThrow(()-> new RuntimeException("Not Found"));
 	
 	
 	try {
 	        	
-	       if(sliderForm.getFile()!=null && !sliderForm.getFile().isEmpty()) {
+	       if(advertisementsForm.getFile()!=null && !advertisementsForm.getFile().isEmpty()) {
 	    	   
 	    	 //delete old cloudinary file
-	String type=slider.getMediaType();
-	String cloudinaryId=slider.getCloudinaryId();
+	String type=advertise.getMediaType();
+	String cloudinaryId=advertise.getCloudinaryId();
 	
 	
 	cloudinaryService.deleteCloudinaryFile(cloudinaryId, type);
@@ -233,23 +235,24 @@ public class EditorController<subCategoryService> {
 	//set new cloudinary file
 	String filename=UUID.randomUUID().toString();
 	
-	String mediaUrl= cloudinaryService.uploadFile(sliderForm.getFile(), filename);
-	slider.setCloudinaryId(filename);
-	slider.setMediaUrl(mediaUrl);
+	String mediaUrl= cloudinaryService.uploadFile(advertisementsForm.getFile(), filename);
+	advertise.setCloudinaryId(filename);
+	advertise.setMediaUrl(mediaUrl);
 	
-	String contentType=sliderForm.getFile().getContentType();
+	String contentType=advertisementsForm.getFile().getContentType();
 	if(contentType.startsWith("video")) {
-	slider.setMediaType("VIDEO");
+		advertise.setMediaType("VIDEO");
 	}else {
-		slider.setMediaType("IMAGE");
+		advertise.setMediaType("IMAGE");
 	    	}
 	   }
 	   
-	   
-	       slider.setSliderType(sliderForm.getSliderType());
-	       slider.setAbout(sliderForm.getAbout());
-	       slider.setBannerText(sliderForm.getBannerText());
-	   sliderService.updateMainSlider(slider);
+	       
+	       advertise.setAdvertisementsType(advertisementsForm.getAdvertisementsType());
+	       advertise.setAbout(advertisementsForm.getAbout());
+	       advertise.setBannerText(advertisementsForm.getBannerText());
+	       
+	   advertisementsService.updateAdvertisements(advertise);
 	   
 	Message message=Message.builder()
 			.content("Slide Updated successfully")
@@ -258,27 +261,27 @@ public class EditorController<subCategoryService> {
 	
 	session.setAttribute("message",message);
 	
-	return "redirect:/editor/slider/viewSlide";	
+	return "redirect:/editor/advertisement/viewAdvertisement";	
 	}catch(Exception e) {
 		e.getMessage();
-		return "editor/update_slider";
+		return "editor/update_advertisement";
 	        }
 	}
 	
-	@RequestMapping("/slider/delete/{sliderId}")
-	public String deleteMainSlide(@PathVariable String sliderId,HttpSession session,
+	@RequestMapping("/advertisement/delete/{advertisementId}")
+	public String deleteAdvertisement(@PathVariable String advertisementId,HttpSession session,
 		
 			Model model) {
 		
 		
 		
-		Slider slider=sliderService.getBySliderId(sliderId).orElseThrow(()->new RuntimeException("SliderId Not Found"));
+		Advertisements advertise=advertisementsService.getByAdvertisementId(advertisementId).orElseThrow(()->new RuntimeException("SliderId Not Found"));
 	 //delete old cloudinary file
-	String cloudinaryId=slider.getCloudinaryId();
-	String type=slider.getMediaType();
+	String cloudinaryId=advertise.getCloudinaryId();
+	String type=advertise.getMediaType();
 	
 	try {
-		sliderService.deleteMainSlider(sliderId);
+		advertisementsService.deleteAdvertisements(advertisementId);
 		cloudinaryService.deleteCloudinaryFile(cloudinaryId,type);
 	} catch (IOException e) {
 		
@@ -287,12 +290,14 @@ public class EditorController<subCategoryService> {
 	
 	
 	session.setAttribute("message", Message.builder()
-	.content("Slide Deleted Successfully")
+	.content("Advertisement Deleted Successfully")
 		    .type(MessageType.green)
 		    .build());
 	
-	return"redirect:/editor/slider/viewSlide";
+	return"redirect:/editor/advertisement/viewAdvertisement";
 	}
+	
+	
 	
 	@RequestMapping("/complainsResult")
 	public String complainResultPostByPublic(Model model) {
@@ -302,7 +307,9 @@ public class EditorController<subCategoryService> {
 		return "editor/view_complain";
 	}
 	
-	@RequestMapping("/addSocialUrlLinks")
+	
+	
+	@RequestMapping("/socialUrls/add")
 	public String saveSocialMediaUrl(Model model) {
 		
 		SocialMediaUrlsForm socialUrlsForm=new SocialMediaUrlsForm();
@@ -361,7 +368,7 @@ public class EditorController<subCategoryService> {
 	}
 	
 	media.setId(mediaId);
-	
+	media.setRegisterDate(LocalDate.now());
 	media.setDateTime(LocalDateTime.now());
 	media.setSubject(socialMediaUrlsForm.getSubject());
 	media.setAddress(socialMediaUrlsForm.getAddress());
@@ -382,7 +389,7 @@ public class EditorController<subCategoryService> {
 		        .build();
 		
 		session.setAttribute("message", message);
-		return "redirect:/editor/addSocialUrlLinks";
+		return "redirect:/editor/socialUrls/add";
 	}
 	catch(Exception e) {
 		
@@ -395,175 +402,177 @@ public class EditorController<subCategoryService> {
 	}
 	
 	// View And search Method For Videos and Links
-@RequestMapping("/viewAllVideos")
-public String moreVideos(
-		@RequestParam(defaultValue="") String keyword,
-		@RequestParam(value="page",defaultValue="0") int page,
-		@RequestParam(value="size",defaultValue=AppConstants.PAGE_SIZE) int size,
-		@RequestParam(value="sortBy",defaultValue="dateTime") String sortBy,
-		@RequestParam(value="direction",defaultValue="desc") String direction,
-		Model model) {
-	
-	//All Social Media Videos
-	Page<SocialMediaUrls>socialMediaPage=socialMedia.getAll(size,page,sortBy,direction);
-	
-	Page<SocialMediaUrls>socialMediaSearchPage;
-	socialMediaSearchPage=socialMedia.searchBySubjectOrAddress(keyword, keyword, page, size, sortBy, direction);
-	
-	
-	String search = keyword == null ? "" : keyword.trim().toLowerCase();
-
-	if (search.startsWith("latest") || search.startsWith("today")) {
-
-		socialMediaSearchPage=socialMedia.searchByDateTime(LocalDateTime.now(), page, size, sortBy, direction);
-
-	}
-	
-	if(socialMediaPage==null) {
-		socialMediaPage=Page.empty();
-	}
-	
-	if(socialMediaSearchPage==null) {
-		socialMediaSearchPage=Page.empty();
-	}
-	 if (page < 0) {
-	        page = 0;
-	    }
-	if(keyword==null || keyword.isBlank()) {
+	@RequestMapping("/viewAllVideos")
+	public String moreVideos(
+			@RequestParam(defaultValue="") String keyword,
+			@RequestParam(value="page",defaultValue="0") int page,
+			@RequestParam(value="size",defaultValue=AppConstants.PAGE_SIZE) int size,
+			@RequestParam(value="sortBy",defaultValue="dateTime") String sortBy,
+			@RequestParam(value="direction",defaultValue="desc") String direction,
+			Model model) {
 		
-		model.addAttribute("socialMediaPage",socialMediaPage);
-	}
-	else {
-		model.addAttribute("socialMediaPage",socialMediaSearchPage);
+		//All Social Media Videos
+		Page<SocialMediaUrls>socialMediaPage=socialMedia.getAll(size,page,sortBy,direction);
 		
-	}
-	model.addAttribute("pageSize",AppConstants.PAGE_SIZE);
-	return"editor/complainVideos";
-}
-	
-//Delete Method
-	
-@RequestMapping("deleteVideoOneByOne/{id}")
-public String deleteVideoOneByone(@PathVariable String id,HttpSession session,Model model) {
-
-	SocialMediaUrls newUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
-	
-	//Delete clodinary Video
-	String mediaType=newUrl.getMediaType();
-	
-
-	
-	
-	
-	try {
+		Page<SocialMediaUrls>socialMediaSearchPage;
+		socialMediaSearchPage=socialMedia.searchBySubjectOrAddress(keyword, keyword, page, size, sortBy, direction);
 		
-		if(mediaType!=null && !mediaType.isEmpty()) {
-			cloudinaryService.deleteCloudinaryFile(id, mediaType);
+		
+		String search = keyword == null ? "" : keyword.trim().toLowerCase();
+	
+		if (search.startsWith("latest") || search.startsWith("today")) {
+	
+			socialMediaSearchPage=socialMedia.searchByDateTime(LocalDateTime.now(), page, size, sortBy, direction);
+	
+		}
+		
+		if(socialMediaPage==null) {
+			socialMediaPage=Page.empty();
+		}
+		
+		if(socialMediaSearchPage==null) {
+			socialMediaSearchPage=Page.empty();
+		}
+		 if (page < 0) {
+		        page = 0;
+		    }
+		if(keyword==null || keyword.isBlank()) {
 			
-			}
-		
-		socialMedia.deletSocilaMediaUrlsLink(id);
-	}catch(Exception e) {
-		model.addAttribute("message",e.getMessage());
-	}
-	
-	session.setAttribute("message", Message.builder()
-			.content("Videos  Deleted Successfully")
-				    .type(MessageType.green)
-				    .build());
-	
-	return"redirect:/editor/viewAllVideos";
-	
-}
-
-@GetMapping("/updateAllVideos/{id}")
-public String updateVideos(@PathVariable String id, Model model) {
-	
-	SocialMediaUrlsForm socialUrlsForm=new SocialMediaUrlsForm();
-	
-		SocialMediaUrls oldUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
-		socialUrlsForm.setSubject(oldUrl.getSubject());
-		socialUrlsForm.setAddress(oldUrl.getAddress());
-		socialUrlsForm.setYoutubeLink(oldUrl.getYoutubeLink());
-		socialUrlsForm.setYoutubeSortLink(oldUrl.getYoutubeSortLink());
-		socialUrlsForm.setInstagramSortLink(oldUrl.getInstagramSortLink());
-		socialUrlsForm.setFacebookSortLink(oldUrl.getFacebookSortLink());
-		
-	model.addAttribute("socialUrlsForm",socialUrlsForm);
-	model.addAttribute("id",id);
-	return"editor/update_socialMediaUrls";
-}
-
-@RequestMapping(value="/socialMediaUrls/update/{id}",method=RequestMethod.POST)
-public String socialMediaUrlsUpdateProcessing(@Valid 
-												@ModelAttribute SocialMediaUrlsForm socialUrlsForm,
-												BindingResult bindingResult,HttpSession session,
-												@PathVariable String id,
-												Model model) {
-	
-	if(bindingResult.hasErrors()) {
-		session.setAttribute("message", Message.builder()
-				.content("Please correct the following errors ")
-				.type(MessageType.red));
-		
-		return "editor/update_socialMediaUrls";
-	}
-	SocialMediaUrls newUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
-	
-	// Cloudinary Video update
-	MultipartFile emergencyFile = socialUrlsForm.getEmergencyVideo();
-
-	
-	newUrl.setDateTime(LocalDateTime.now());
-	newUrl.setSubject(socialUrlsForm.getSubject());
-	newUrl.setAddress(socialUrlsForm.getAddress());
-	newUrl.setYoutubeLink(socialUrlsForm.getYoutubeLink());
-	newUrl.setYoutubeSortLink(socialUrlsForm.getYoutubeSortLink());
-	newUrl.setInstagramSortLink(socialUrlsForm.getInstagramSortLink());
-	newUrl.setFacebookSortLink(socialUrlsForm.getFacebookSortLink());
-	
-	try {
-		
-		if (emergencyFile != null && !emergencyFile.isEmpty()) {
+			model.addAttribute("socialMediaPage",socialMediaPage);
+		}
+		else {
+			model.addAttribute("socialMediaPage",socialMediaSearchPage);
 			
-			//Delete old clodinary Video before new upload
-			String mediaType=newUrl.getMediaType();
+		}
+		model.addAttribute("pageSize",AppConstants.PAGE_SIZE);
+		return"editor/complainVideos";
+	}
+		
+	//Delete Method
+		
+	@RequestMapping("deleteVideoOneByOne/{id}")
+	public String deleteVideoOneByone(@PathVariable String id,HttpSession session,Model model) {
+	
+		SocialMediaUrls newUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
+		
+		//Delete clodinary Video
+		String mediaType=newUrl.getMediaType();
+		
+	
+		
+		
+		
+		try {
 			
 			if(mediaType!=null && !mediaType.isEmpty()) {
-			cloudinaryService.deleteCloudinaryFile(id, mediaType);
-			}
-
-		    String cloudinaryUrl = cloudinaryService.uploadFile(emergencyFile, id);
-		    newUrl.setEmergencyVideo(cloudinaryUrl);
-
-		    String contentType = emergencyFile.getContentType();
-
-		    if (contentType != null) {
-		        if (contentType.startsWith("video/")) {
-		        	newUrl.setMediaType("VIDEO");
-		        } else if (contentType.startsWith("image/")) {
-		        	newUrl.setMediaType("IMAGE");
-		        }
-		    }
+				cloudinaryService.deleteCloudinaryFile(id, mediaType);
+				
+				}
+			
+			socialMedia.deletSocilaMediaUrlsLink(id);
+		}catch(Exception e) {
+			model.addAttribute("message",e.getMessage());
 		}
-		socialMedia.saveSocialMediaUrlsLink(newUrl);
-	    Message message = Message.builder()
-	            .content("Updated Successfully")
-	        .type(MessageType.green)
-	        .build();
-	
-	session.setAttribute("message", message);
 		
-	return"redirect:/editor/viewAllVideos";
-	}catch(Exception e) {
+		session.setAttribute("message", Message.builder()
+				.content("Videos  Deleted Successfully")
+					    .type(MessageType.green)
+					    .build());
 		
-		model.addAttribute("socialUrlsForm",socialUrlsForm);
-		model.addAttribute("error",e.getMessage());
-		return "editor/update_socialMediaUrls";
+		return"redirect:/editor/viewAllVideos";
+		
 	}
 	
+	@GetMapping("/updateAllVideos/{id}")
+	public String updateVideos(@PathVariable String id, Model model) {
+		
+		SocialMediaUrlsForm socialUrlsForm=new SocialMediaUrlsForm();
+		
+			SocialMediaUrls oldUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
+			socialUrlsForm.setSubject(oldUrl.getSubject());
+			socialUrlsForm.setAddress(oldUrl.getAddress());
+			socialUrlsForm.setYoutubeLink(oldUrl.getYoutubeLink());
+			socialUrlsForm.setYoutubeSortLink(oldUrl.getYoutubeSortLink());
+			socialUrlsForm.setInstagramSortLink(oldUrl.getInstagramSortLink());
+			socialUrlsForm.setFacebookSortLink(oldUrl.getFacebookSortLink());
+			
+		model.addAttribute("socialUrlsForm",socialUrlsForm);
+		model.addAttribute("id",id);
+		return"editor/update_socialMediaUrls";
+	}
 	
-}
+	@RequestMapping(value="/socialMediaUrls/update/{id}",method=RequestMethod.POST)
+	public String socialMediaUrlsUpdateProcessing(@Valid 
+													@ModelAttribute SocialMediaUrlsForm socialUrlsForm,
+													BindingResult bindingResult,HttpSession session,
+													@PathVariable String id,
+													Model model) {
+		
+		if(bindingResult.hasErrors()) {
+			session.setAttribute("message", Message.builder()
+					.content("Please correct the following errors ")
+					.type(MessageType.red));
+			
+			return "editor/update_socialMediaUrls";
+		}
+		SocialMediaUrls newUrl=socialMedia.getById(id).orElseThrow(()-> new RuntimeException("Not Found"));
+		
+		// Cloudinary Video update
+		MultipartFile emergencyFile = socialUrlsForm.getEmergencyVideo();
+	
+		
+		newUrl.setDateTime(LocalDateTime.now());
+		newUrl.setSubject(socialUrlsForm.getSubject());
+		newUrl.setAddress(socialUrlsForm.getAddress());
+		newUrl.setYoutubeLink(socialUrlsForm.getYoutubeLink());
+		newUrl.setYoutubeSortLink(socialUrlsForm.getYoutubeSortLink());
+		newUrl.setInstagramSortLink(socialUrlsForm.getInstagramSortLink());
+		newUrl.setFacebookSortLink(socialUrlsForm.getFacebookSortLink());
+		
+		try {
+			
+			if (emergencyFile != null && !emergencyFile.isEmpty()) {
+				
+				//Delete old clodinary Video before new upload
+				String mediaType=newUrl.getMediaType();
+				
+				if(mediaType!=null && !mediaType.isEmpty()) {
+				cloudinaryService.deleteCloudinaryFile(id, mediaType);
+				}
+	
+			    String cloudinaryUrl = cloudinaryService.uploadFile(emergencyFile, id);
+			    newUrl.setEmergencyVideo(cloudinaryUrl);
+	
+			    String contentType = emergencyFile.getContentType();
+	
+			    if (contentType != null) {
+			        if (contentType.startsWith("video/")) {
+			        	newUrl.setMediaType("VIDEO");
+			        } else if (contentType.startsWith("image/")) {
+			        	newUrl.setMediaType("IMAGE");
+			        }
+			    }
+			}
+			socialMedia.saveSocialMediaUrlsLink(newUrl);
+		    Message message = Message.builder()
+		            .content("Updated Successfully")
+		        .type(MessageType.green)
+		        .build();
+		
+		session.setAttribute("message", message);
+			
+		return"redirect:/editor/viewAllVideos";
+		}catch(Exception e) {
+			
+			model.addAttribute("socialUrlsForm",socialUrlsForm);
+			model.addAttribute("error",e.getMessage());
+			return "editor/update_socialMediaUrls";
+		}
+		
+		
+	}
+
+
 
 @RequestMapping("/slidingText")
 public String slidingTextsave(Model model) {
@@ -768,7 +777,7 @@ public String deleteLiveUrl(@PathVariable Long id,HttpSession session) {
 // CATEGORY PAGE
 // ======================================================
 
-@GetMapping("/ourAims/category")
+@GetMapping("/category")
 public String aimsCategoryPage(Model model) {
 
     model.addAttribute(
@@ -776,10 +785,25 @@ public String aimsCategoryPage(Model model) {
             categoryService.getAll()
     );
 
-    model.addAttribute(
-            "category",
-            new ContentCategory()
-    );
+
+
+    return "editor/content-category";
+}
+
+@RequestMapping("/category/{id}")
+public String getCategoryById(@PathVariable Long id,Model model) {
+	
+    ContentCategory category = categoryService.findById(id);
+
+    if (category == null) {
+        return "redirect:/editor/category";
+    }
+    
+    model.addAttribute( "categories", categoryService.getAll());
+  
+
+    model.addAttribute("category",category);
+    
 
     return "editor/content-category";
 }
@@ -796,7 +820,7 @@ public String addAimsCategory(
     if (categoryService.isExistContent(date)) {
 
         // Duplicate found
-        return "redirect:/editor/ourAims/category?error=duplicate";
+        return "redirect:/editor/category?error=duplicate";
     }
 
     // Validate input
@@ -813,7 +837,7 @@ public String addAimsCategory(
         categoryService.save(category);
     }
 
-    return "redirect:/editor/ourAims/category";
+    return "redirect:/editor/category";
 }
 
 // ======================================================
@@ -824,16 +848,24 @@ public String addAimsCategory(
 public String updateAimsCategory(
         @RequestParam("id") Long id,
         @RequestParam("date") Date date,
-        @RequestParam("day") String day) {
+        @RequestParam("day") String day,HttpSession session) {
+	
+    ContentCategory category =
+            categoryService.findById(id);
 	
     // Check duplicate date
     if (categoryService.isExistContent(date)) {
-
+    	
+    	Message message = Message.builder()
+    	        .content("Category All Ready Presented")
+    	        .type(MessageType.red)
+    	        .build();
+    	
+    	session.setAttribute("message", message);
         // Duplicate found
-        return "redirect:/editor/ourAims/category?error=duplicate";
+    	return "redirect:/editor/category/"+category.getId();
     }
-    ContentCategory category =
-            categoryService.findById(id);
+
 
     if (category == null) {
 
@@ -850,13 +882,19 @@ public String updateAimsCategory(
             && !day.trim().isEmpty()) {
 
         category.setDay(day.trim());
+        category.setDate(date);
     }
 
-
+	Message message = Message.builder()
+	        .content("Category Updated Successfully")
+	        .type(MessageType.green)
+	        .build();
+	
+	session.setAttribute("message", message);
     categoryService.save(category);
 
 
-    return "redirect:/editor/ourAims/category";
+    return "redirect:/editor/category/"+category.getId();
 }
 
 // ======================================================
@@ -866,13 +904,15 @@ public String updateAimsCategory(
 @PostMapping("/category/subcategory/add")
 public String addAimsSubCategory(
         @RequestParam("categoryId") Long categoryId,
-        @RequestParam("name") String name) {
+        @RequestParam("name") String name,HttpSession session) {
 
+    ContentCategory category =
+            categoryService.findById(categoryId);
+	
     if (name != null
             && !name.trim().isEmpty()) {
 
-        ContentCategory category =
-                categoryService.findById(categoryId);
+
 
 
         if (category == null) {
@@ -894,10 +934,16 @@ public String addAimsSubCategory(
         subCategoryService.saveSubCategory(
                 subCategory
         );
+    	Message message = Message.builder()
+    	        .content("SubCategory added")
+    	        .type(MessageType.green)
+    	        .build();
+    	
+    	session.setAttribute("message", message);
     }
+    return "redirect:/editor/category/"+category.getId();
 
 
-    return "redirect:/editor/ourAims/category";
 }
 
 
@@ -908,40 +954,31 @@ public String addAimsSubCategory(
 @PostMapping("/category/subcategory/update")
 public String updateSubCategory(
         @RequestParam("id") Long id,
-        @RequestParam("name") String name) {
-
-
-    Optional<ContentSubCategory> optionalSubCategory =
-            subCategoryService.getById(id);
-
-
-    if (optionalSubCategory.isEmpty()) {
-
-        throw new RuntimeException(
-                "Subcategory not found with id: " + id
-        );
-    }
+        @RequestParam("name") String name,HttpSession session) {
 
 
     ContentSubCategory subCategory =
-            optionalSubCategory.get();
+            subCategoryService.getById(id);
+
+
 
 
     if (name != null
             && !name.trim().isEmpty()) {
 
-        subCategory.setName(
-                name.trim()
-        );
+        subCategory.setName(name.trim());
     }
 
+	Message message = Message.builder()
+	        .content("SubCategory Updated")
+	        .type(MessageType.green)
+	        .build();
+	
+	session.setAttribute("message", message);
+    subCategoryService.saveSubCategory(subCategory);
 
-    subCategoryService.saveSubCategory(
-            subCategory
-    );
 
-
-    return "redirect:/editor/ourAims/category";
+    return "redirect:/editor/category/"+subCategory.getCategory().getId();
 }
 
 
@@ -951,9 +988,8 @@ public String updateSubCategory(
 @RequestMapping("/category/subcategory/advertisement/{id}")
 public String subcategoryAdvertisements(@PathVariable Long id,Model model) {
 	
-	ContentSubCategory subCategory = subCategoryService.getById(id)
-	        .orElseThrow(() ->
-	                new RuntimeException("Subcategory not found: " + id));
+	ContentSubCategory subCategory = subCategoryService.getById(id);
+	        
 
 	model.addAttribute("subCategory", subCategory);
 	
@@ -967,9 +1003,7 @@ public String subcategoryAdvertisements(@PathVariable Long id,Model model) {
 @RequestMapping("/subcategory/advertisement/update/{id}")
 public String subcategoryAdvertisementsUpdate(@PathVariable Long id,Model model) {
 	
-	ContentSubCategory subCategory = subCategoryService.getById(id)
-			.orElseThrow(() ->
-			new RuntimeException("Subcategory not found: " + id));
+	ContentSubCategory subCategory = subCategoryService.getById(id);
 	
 	SubCategoryAdvertisementForm advertisementForm=new SubCategoryAdvertisementForm();
 	
@@ -1008,7 +1042,7 @@ if (bindingResult.hasErrors()) {
 	return"editor/updateSubCategoryAdvertisements";
 }
 	
-	ContentSubCategory subCategory = subCategoryService.getById(id).orElseThrow(() ->  new RuntimeException("Subcategory not found: " + id));
+	ContentSubCategory subCategory = subCategoryService.getById(id);
 	subCategory.setId(id);
 	subCategory.setName(subCategoryForm.getName());
 	subCategory.setLongFrameAdvertisement(subCategoryForm.getLongFrameAdvertisement());
@@ -1108,7 +1142,7 @@ public String deleteCategory(
     categoryService.delete(id);
 
 
-    return "redirect:/editor/ourAims/category";
+    return "redirect:/editor/category";
 }
 
 
@@ -1118,25 +1152,22 @@ public String deleteCategory(
 
 @GetMapping("/category/subcategory/delete/{id}")
 public String deleteSbCategory(
-        @PathVariable("id") Long id) {
+        @PathVariable("id") Long id,HttpSession session) {
 
 
-    Optional<ContentSubCategory> optionalSubCategory =
+    ContentSubCategory subCategory =
             subCategoryService.getById(id);
-
-
-    if (optionalSubCategory.isEmpty()) {
-
-        throw new RuntimeException(
-                "Subcategory not found with id: " + id
-        );
-    }
 
 
     subCategoryService.deleteSubCategory(id);
 
-
-    return "redirect:/editor/ourAims/category";
+	Message message = Message.builder()
+	        .content("SubCategory Deleted  ")
+	        .type(MessageType.green)
+	        .build();
+	
+	session.setAttribute("message", message);
+    return "redirect:/editor/category/"+subCategory.getCategory().getId();
 }
 
 
@@ -1148,19 +1179,14 @@ public String deleteSbCategory(
 // GET /editor/article/list
 // =========================================================
 
-@GetMapping("/article/list")
-public String articleList(Model model) {
-	List<Article> articles = articleService.getAllArticles();
-	model.addAttribute("articles", articles);
-	return "editor/article-list";
-}
+
     // =========================================================
     // ADD ARTICLE FORM
     // GET /editor/article/add
     // =========================================================
 
-@GetMapping("article/add")
-public String addArticleForm(Model model) {
+@GetMapping("/category/subcategory/article/add/{id}")
+public String addArticleForm(@PathVariable Long id,Model model) {
 
     ArticleForm articleForm = new ArticleForm();
 
@@ -1178,6 +1204,7 @@ public String addArticleForm(Model model) {
             .toList();
 
     model.addAttribute("categories", categories);
+    model.addAttribute("subCategoryId",id);
 
     return "editor/article-add";
 }
@@ -1188,9 +1215,10 @@ public String addArticleForm(Model model) {
 	// =========================================================
 
 
-@PostMapping("article/save")
+@PostMapping("article/save/{subCategoryId}")
 public String saveArticle(
         @Valid @ModelAttribute("articleForm") ArticleForm articleForm,
+        @PathVariable("subCategoryId") Long subCategoryId,
         BindingResult bindingResult,
         HttpSession session,
         Authentication authentication,
@@ -1209,13 +1237,7 @@ if (bindingResult.hasErrors()) {
                     .type(MessageType.red)
                     .build()
     );
-    
 
-//    
-//    List<ContentCategory> categories =
-//            categoryService.getAll();
-//
-//    model.addAttribute("categories", categories);
 
     return "editor/article-add";
 }
@@ -1230,12 +1252,7 @@ if (bindingResult.hasErrors()) {
     // =====================================================
     ContentSubCategory subCategory =
             subCategoryService
-                    .getById(articleForm.getSubCategoryId())
-                    .orElseThrow(
-                            () -> new RuntimeException(
-                                    "SubCategory not found"
-                            )
-                    );
+                    .getById(subCategoryId);
     subCategory.setEnable(true);
     article.setSubCategory(subCategory);
     
@@ -1422,7 +1439,7 @@ if(articleForm.getContent()!=null && !articleForm.getContent().isEmpty()) {
                         .build()
         );
 
-        return "redirect:/editor/article/list";
+        return "redirect:/editor/category/subcategory/articles/"+subCategory.getId();
 
     } catch (Exception e) {
 
@@ -1455,23 +1472,18 @@ if(articleForm.getContent()!=null && !articleForm.getContent().isEmpty()) {
     // GET /editor/article/view/{id}
     // =========================================================
 
-    @GetMapping("article/view/{id}")
+    @GetMapping("/category/subcategory/articles/{id}")
     public String viewArticle(
             @PathVariable Long id,
             Model model) {
 
 
-        Article article =
-                articleService.getArticleById(id);
-
-
-        model.addAttribute(
-                "article",
-                article
-        );
-
-
-        return "editor/article-view";
+      List  <Article> articles = articleService.getArticlesBySubCategory(id);
+      
+       model.addAttribute("articles",articles);
+       model.addAttribute("subCategory",subCategoryService.getById(id));
+       
+        return "editor/article-list";
     }
 
 
@@ -1515,11 +1527,6 @@ public String updateArticleForm(
 
         articleForm.setSubCategoryId(subCategoryId);
 
-        System.out.println(
-                "SubCategoryId = " + subCategoryId
-        );
-
-
         // Existing Category
         if (article.getSubCategory().getCategory() != null) {
 
@@ -1530,9 +1537,6 @@ public String updateArticleForm(
 
             articleForm.setCategoryId(categoryId);
 
-            System.out.println(
-                    "CategoryId = " + categoryId
-            );
         }
     }
 
@@ -1700,8 +1704,7 @@ if (bindingResult.hasErrors()) {
     // =====================================================
     // SUBCATEGORY
     // =====================================================
-    ContentSubCategory subCategory =subCategoryService.getById(articleForm.getSubCategoryId())
-                    .orElseThrow(() -> new RuntimeException("SubCategory not found"));
+    ContentSubCategory subCategory =subCategoryService.getById(articleForm.getSubCategoryId());
 
                       article.setSubCategory(subCategory);
 

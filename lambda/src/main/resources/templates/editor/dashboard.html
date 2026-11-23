@@ -16,13 +16,28 @@ lang="en">
 <body>
 
     <div id="content" class="min-h-screen flex flex-col">
+		
+		
+		<!-- Only For Editor Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_EDITOR'}">
+		 <div th:replace="~{editor/sidebar :: editorSidebar}"></div>
+		</div>    
 
+		<!-- BACK BUTTON -->   
 
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_EDITOR'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
         <!-- Main Content -->
         <main
-            class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+           class="flex-1 px-4 md:ml-64 transition-all duration-300">
 
-			<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+			
+			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
 			    <a 
 				data-th-href="@{'/editor/complainsResult'}"
@@ -32,28 +47,37 @@ lang="en">
 			    </a>
 				
 				<a 
-				 data-th-href="@{'/editor/slider/add'}"
-				 class="bg-white p-6 rounded-xl shadow">
-				    <h3 class="text-blue-500 text-2xl font-bold">Add Slide</h3>
+				 data-th-href="@{'/editor/advertisement/add'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Add Advertisement</h3>
 				    
 				</a>
 				<a 
-				 data-th-href="@{'/editor/slider/viewSlide'}"
-				 class="bg-white p-6 rounded-xl shadow">
-				    <h3 class="text-blue-500 text-2xl font-bold">All Slides</h3>
+				 data-th-href="@{'/editor/advertisement/viewAdvertisement'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Advertisements</h3>
 				    
 				</a>
 
 
+				<a 
+				 data-th-href="@{'/editor/socialUrls/add'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Social Post</h3>
+				    
+				</a>
+				
 			    <a 
 				 data-th-href="@{'/editor/viewAllVideos'}"
-				 class="bg-white p-6 rounded-xl shadow">
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
 			        <h3 class="text-blue-500 text-2xl font-bold">All Posted Videos</h3>
 			        
 			    </a>
+				
+
 			    <a 
 				 data-th-href="@{'/editor/slidingText'}"
-				 class="bg-white p-6 rounded-xl shadow">
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
 			        <h3 class="text-blue-500 text-2xl font-bold">Add SlidingText</h3>
 			        
 			    </a>
@@ -75,24 +99,13 @@ lang="en">
 			    </a>
 				
 			    <a 
-				data-th-href="@{'/editor/ourAims/category'}"
+				data-th-href="@{'/editor/category'}"
 				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
-			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add category</h3>
+			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add/View category</h3>
 			       
 			    </a>
-				
-			    <a 
-				data-th-href="@{'/editor/article/add'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
-			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add Article</h3>
-			       
-			    </a>
-			    <a 
-				data-th-href="@{'/editor/article/list'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
-			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white"> Article List</h3>
-			       
-			    </a>
+
+
 			</div>
 
         </main>

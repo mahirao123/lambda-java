@@ -1,0 +1,277 @@
+<div th:fragment="employeeTable"
+class="overflow-x-auto">
+
+    <table class="employee-table">
+
+			<thead>
+			    <tr>
+			        <th>Employee</th>
+			        <th>Employee ID</th>
+			        <th>Role</th>
+			        <th>Dashboard</th>
+			        <th>Reset Password</th>
+			        <th>Joining Date</th>
+					<th class="px-4 py-3">Phone</th>
+			        <th>Status</th>
+					<th class="px-4 py-3">Documents</th>
+			        <th class="text-right">Actions</th>
+			    </tr>
+			</thead>
+
+        <tbody id="employeeTableBody">
+
+        <!-- EMPTY LIST -->
+        <tr th:if="${employee == null or #lists.isEmpty(employee)}">
+            <td colspan="6" class="px-5 py-14 text-center">
+                <i class="fa-solid fa-users mb-3 block
+                          text-4xl text-gray-300"></i>
+
+                <p class="font-semibold text-gray-700">
+                    No employees found
+                </p>
+
+                <p class="mt-1 text-sm text-gray-500">
+                    Employee records will appear here.
+                </p>
+            </td>
+        </tr>
+
+        <!-- EMPLOYEE ROWS -->
+        <tr th:each="emp : ${employee}"
+            class="employee-row"
+            th:attr="data-name=${emp.name},
+                     data-email=${emp.email},
+                     data-id=${emp.employeeId},
+                     data-role=${emp.role},
+                     data-status=${emp.enabled ? 'active' : 'inactive'}"
+				th:unless="${emp.role}=='ROLE_ADMIN'"	 
+					 >
+			
+            <!-- EMPLOYEE DETAILS -->
+            <td>
+                <div class="flex min-w-[210px]
+                            items-center gap-3">
+
+                    <div class="flex h-11 w-11
+                                flex-shrink-0 items-center
+                                justify-center overflow-hidden
+                                rounded-full bg-gray-100
+                                text-gray-500">
+
+                        <img th:if="${emp.profilePic != null
+                                     and !#strings.isEmpty(emp.profilePic)}"
+                             th:src="${emp.profilePic}"
+                             th:alt="${emp.name}"
+                             class="h-full w-full object-cover">
+
+                        <i th:unless="${emp.profilePic != null
+                                       and !#strings.isEmpty(emp.profilePic)}"
+                           class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="min-w-0">
+                        <p class="font-semibold text-gray-900"
+                           th:text="${emp.name}">
+                            Employee Name
+                        </p>
+
+                        <p class="mt-1 max-w-[220px] truncate
+                                  text-xs text-gray-500"
+                           th:text="${emp.email}">
+                            employee@example.com
+                        </p>
+                    </div>
+                </div>
+            </td>
+
+            <!-- EMPLOYEE ID -->
+            <td class="whitespace-nowrap">
+                <span class="rounded-md bg-gray-100
+                             px-2 py-1 font-mono text-xs
+                             font-semibold text-gray-700"
+                      th:text="${emp.employeeId}">
+                    EMP001
+                </span>
+            </td>
+
+
+            <!-- Role -->
+            <td class="whitespace-nowrap">
+                <span class="rounded-full bg-blue-50
+                             px-3 py-1 text-xs font-semibold
+                             text-blue-700"
+                      th:text="${emp.role != null
+                          ? #strings.replace(emp.role,
+                            'ROLE_', '') : 'N/A'}">
+                    EMPLOYEE
+                </span>
+            </td>
+			
+			<!-- Dashboard -->
+			<!-- Dashboard -->
+			<td class="whitespace-nowrap"
+			    th:with="roleName=${emp.role != null
+			        ? #strings.toLowerCase(#strings.replace(emp.role, 'ROLE_', ''))
+			        : 'employee'}">
+
+			    <a class="rounded-full bg-blue-50
+			              px-3 py-1 text-xs font-semibold
+			              text-blue-700"
+			       th:href="@{/{role}/dashboard(role=${roleName})}"
+				   title="Go To Employee Dashboard"				   
+				   >
+			        Dashboard
+			    </a>
+			</td>
+			
+			<!-- Reset Passward -->
+			<td class="whitespace-nowrap">
+
+			    <a class="rounded-full bg-orange-50
+			              px-3 py-1 text-xs font-semibold
+			              text-orange-700"
+			       th:href="@{'/employee/password/reset/'+${emp.employeeId}}"
+				   title="Reset Employee Password"				   
+				   >
+			        ResetPassward
+			    </a>
+			</td>
+			
+            <!-- JOINING DATE -->
+            <td class="whitespace-nowrap text-sm text-gray-600"
+                th:text="${emp.joiningDate != null
+                    ? #temporals.format(emp.joiningDate,
+                      'dd MMM yyyy') : 'N/A'}">
+                01 Jan 2026
+            </td>
+
+			<!-- Phone -->
+			<td class="px-4 py-4 whitespace-nowrap">
+			    <i class="fa-solid fa-phone mr-2"></i>
+			    <span data-th-text="${emp.phoneNumber}"></span>
+			</td>
+			
+			
+			<!-- EMPLOYEE ACTIVE / INACTIVE TOGGLE -->
+			<td class="whitespace-nowrap">
+
+			        <button type="submit"
+			                role="switch"
+			                th:attr="aria-checked=${emp.enabled}"
+			                th:class="${emp.enabled
+			                    ? 'toggle-switch toggle-on'
+			                    : 'toggle-switch toggle-off'}"
+			                th:title="${emp.enabled
+			                    ? 'Deactivate employee'
+			                    : 'Activate employee'}">
+
+			            <span class="toggle-knob"></span>
+			        </button>
+
+			        <span class="ml-2 text-xs font-semibold"
+			              th:classappend="${emp.enabled
+			                  ? ' text-green-700'
+			                  : ' text-red-700'}"
+			              th:text="${emp.enabled ? 'Active' : 'Inactive'}">
+			            Active
+			        </span>
+		
+			</td>
+
+			
+			<!-- Documents -->
+			<td class="px-4 py-4 min-w-[260px]">
+
+			    <div class="flex flex-wrap gap-2">
+
+			        <a th:href="${emp.degreePdf}"
+			            target="_blank"
+			            class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs"
+						title="View Employee Degree"						
+						>
+			            Degree
+			        </a>
+
+			        <a th:href="${emp.bankAccountPic}"
+			            target="_blank"
+			            class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs"
+						title="View Bank Account"
+						>
+			            Bank
+			        </a>
+
+			        <a th:href="${emp.panPic}"
+			            target="_blank"
+			            class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs"
+						title="View Pancard"						
+						>
+			            PAN
+			        </a>
+
+			        <a th:href="${emp.adharPdf}"
+			            target="_blank"
+			            class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs"
+						title="View Adhar Card"
+						>
+			            Aadhaar
+			        </a>
+
+			        <a th:href="${emp.experienceLetterPdf}"
+			            target="_blank"
+			            class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs"
+						title="View Experience Letter"
+						>
+			            Experience
+			        </a>
+
+			    </div>
+			</td>			
+			
+            <!-- ACTIONS -->
+            <td>
+                <div class="flex items-center justify-end gap-1">
+
+                    <!-- View employee ID card -->
+                    <a th:href="@{'/employee/id-card/'+${emp.employeeId}}"
+                       class="action-btn"
+                       title="View employee ID card"
+                       aria-label="View employee ID card">
+                        <i class="fa-regular fa-id-card"></i>
+                    </a>
+
+                    <!-- Adjust this URL to your actual edit route. -->
+                    <a th:href="@{'/employee/update_employee/'+${emp.employeeId}}"
+                       class="action-btn"
+                       title="Edit employee"
+                       aria-label="Edit employee">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+					
+					<!-- Delete -->
+					<button
+					    th:onclick="deleteEmployee([[${emp.employeeId}]])"
+					    class="action-btn"
+						title="Delete employee"
+						>
+
+					    <i class="fa-solid fa-trash"></i>
+					</button>
+
+                </div>
+            </td>
+
+        </tr>
+
+        <!-- FILTER NO RESULTS -->
+        <tr id="noFilterResults" style="display:none">
+            <td colspan="6"
+                class="px-5 py-10 text-center text-gray-500">
+                <i class="fa-solid fa-magnifying-glass
+                          mb-2 block text-2xl text-gray-300"></i>
+                No employees match your filters.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+</div>

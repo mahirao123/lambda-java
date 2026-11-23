@@ -34,28 +34,23 @@ document.addEventListener("DOMContentLoaded", function () {
     // CATEGORY DATA
     // =====================================================
 
-    const categoryData = {};
+ const categoryData = {};
 
-    document
-        .querySelectorAll(".category-data")
-        .forEach(function (element) {
+document.querySelectorAll(".category-data").forEach(function (element) {
 
-            const date =
-                element.getAttribute("data-date");
+    const date = element.dataset.date;
+    const categoryId = element.dataset.categoryId;
 
-            const categoryId =
-                element.getAttribute("data-category-id");
+    if (date && categoryId) {
+        categoryData[date] = categoryId;
+    }
 
-            if (date && categoryId) {
+});
 
-                categoryData[date] = categoryId;
-
-            }
-
-        });
+console.log("Category Data:", categoryData);
 
 
-    console.log("E-Paper category data:", categoryData);
+   
 
 
     // =====================================================
@@ -295,31 +290,39 @@ document.addEventListener("DOMContentLoaded", function () {
                 // CLICK DATE
                 // =================================================
 
-                button.addEventListener(
-                    "click",
-                    function (event) {
+button.addEventListener("click", function (event) {
 
-                        event.stopPropagation();
+    event.preventDefault();
+    event.stopPropagation();
 
+    // Close calendar popup
+    calendarPopup.classList.add("hidden");
 
-                        // Close popup
+    // Get category ID
+    const selectedCategoryId = categoryData[dateString];
 
-                        calendarPopup.classList.add(
-                            "hidden"
-                        );
+    if (!selectedCategoryId) {
+        console.error("Category ID not found for:", dateString);
+        return;
+    }
 
+    // Get URL prefix from HTML
+    const urlPrefix = calendarCommon.dataset.urlPrefix;
 
-                        // Redirect immediately
+    if (!urlPrefix) {
+        console.error("Calendar redirect URL is not configured.");
+        return;
+    }
 
-                        window.location.href =
-                            "/public/epaper/" +
-                            categoryId;
+    // Redirect to selected category
+    const redirectUrl =
+        urlPrefix.replace(/\/?$/, "/") +
+        encodeURIComponent(selectedCategoryId);
 
-                    }
-                );
+    window.location.assign(redirectUrl);
 
-
-            } else {
+});
+            } else { 
 
                 // =================================================
                 // NO EPAPER

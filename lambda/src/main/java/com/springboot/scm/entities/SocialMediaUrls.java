@@ -1,5 +1,6 @@
 package com.springboot.scm.entities;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import org.springframework.web.multipart.MultipartFile;
@@ -23,6 +24,8 @@ public class SocialMediaUrls {
 	
 	@Id
 	private String id;
+	
+	private LocalDate registerDate;
 	
 	private String address;
 	

@@ -95,7 +95,7 @@ async function deleteOpening(id){
 		 
 	});
 	}
-async function deleteSlide(id){
+async function deleteAdvertisement(id){
 	Swal.fire({
 	icon:"warning",	
 	  title: "Do you want to delete this Slide?",
@@ -104,7 +104,7 @@ async function deleteSlide(id){
 	}).then((result) => {
 	  /* Read more about isConfirmed, isDenied below */
 	  if (result.isConfirmed){
-		const url=`${baseUrl}/editor/slider/delete/`+id;
+		const url=`${baseUrl}/editor/advertisement/delete/`+id;
 		window.location.replace(url);
 	  }
 		 

@@ -56,7 +56,11 @@ public class EmployeeDetails
 
     @Getter(AccessLevel.NONE)
     @Builder.Default
-    private boolean enabled = true;
+    private boolean enabled = false;
+    
+    @Getter(AccessLevel.NONE)
+    @Builder.Default
+    private boolean idCard = false;
 
     // Example:
     // ROLE_EMPLOYEE
@@ -146,5 +150,14 @@ public class EmployeeDetails
     public boolean isCredentialsNonExpired() {
 
         return true;
+    }
+
+    
+    public boolean isIdCard() {
+        return idCard;
+    }
+
+    public void setIdCard(boolean idCard) {
+        this.idCard = idCard;
     }
 }

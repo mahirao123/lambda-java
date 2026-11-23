@@ -25,12 +25,12 @@ import com.springboot.scm.employeeServices.EmployeeService;
 import com.springboot.scm.entities.Complain;
 import com.springboot.scm.entities.Opening;
 import com.springboot.scm.entities.Podcast;
-import com.springboot.scm.entities.Slider;
+import com.springboot.scm.entities.Advertisements;
 import com.springboot.scm.forms.ComplainForm;
 import com.springboot.scm.forms.EmployeeSearchForm;
 import com.springboot.scm.forms.OpeningForm;
 import com.springboot.scm.forms.PodcastForm;
-import com.springboot.scm.forms.SliderForm;
+import com.springboot.scm.forms.AdvertisementsForm;
 import com.springboot.scm.helpers.AppConstants;
 import com.springboot.scm.helpers.Message;
 import com.springboot.scm.helpers.MessageType;
@@ -40,7 +40,7 @@ import com.springboot.scm.services.ComplainService;
 import com.springboot.scm.services.ImageService;
 import com.springboot.scm.services.OpeningService;
 import com.springboot.scm.services.PodcastService;
-import com.springboot.scm.services.SliderService;
+import com.springboot.scm.services.AdvertisementsService;
 import com.springboot.scm.validator.CreateGroup;
 import com.springboot.scm.validator.UpdateGroup;
 
@@ -103,81 +103,10 @@ public class HrController {
 	 model.addAttribute("employeeSearchForm",employeeSearchForm);
 	 model.addAttribute("pageSize",AppConstants.PAGE_SIZE);
 	model.addAttribute("employeePage", employeePage);	
+    List<EmployeeDetails> employee=	employeeService.getAll();	   
+	model.addAttribute("employee",employee);	   
 	return "hr/employees";
 		    }
-		   
-	
-		   
-	@GetMapping("/searchEmployee")
-	public String searchEmployee(
-	        @ModelAttribute EmployeeSearchForm employeeSearchForm,
-	        Model model) {
-	
-	    String field = employeeSearchForm.getField();
-	    String value = employeeSearchForm.getValue();
-	
-	    // Validation
-	if ((field == null || field.isBlank()) ||
-	    (value == null || value.isBlank())) {
-	
-	    return "redirect:/hr/employeeList";
-	}
-	
-	System.out.println("employee field " + field);
-	System.out.println("employee value " + value);
-	
-	// Always use List
-	List<EmployeeDetails> employeeList = new ArrayList<>();
-	
-	try {
-	
-	    // Employee ID -> Optional<EmployeeDetails>
-	if ("employeeId".equalsIgnoreCase(field)) {
-	
-	    employeeService.getByEmployeeId(value)
-	            .ifPresent(employeeList::add);
-	}
-	
-	// Name -> List<EmployeeDetails>
-	else if ("name".equalsIgnoreCase(field)) {
-	
-	    employeeList = employeeService.getEmployeeByName(value);
-	}
-	
-	// Email -> Optional<EmployeeDetails>
-	else if ("email".equalsIgnoreCase(field)) {
-	
-	    employeeService.getEmployeeByEmail(value)
-	            .ifPresent(employeeList::add);
-	}
-	
-	// Role -> List<EmployeeDetails>
-	else if ("role".equalsIgnoreCase(field)) {
-	
-	employeeList = employeeService.getByRole("role_" + value);
-	}
-	
-	// Phone -> Optional<EmployeeDetails>
-	else if ("phoneNumber".equalsIgnoreCase(field)) {
-	
-	        employeeService.getByPhoneNumber(value)
-	                .ifPresent(employeeList::add);
-	    }
-	
-	} catch (Exception e) {
-	
-	    model.addAttribute("errorMessage", e.getMessage());
-	    e.printStackTrace();
-	}
-	
-	System.out.println(employeeList);
-	model.addAttribute("employeeList", employeeList);
-	model.addAttribute("employeeSearchForm", employeeSearchForm);
-	
-	return "hr/employeeSearch";
-	}
-	
-	
 	
 	//View all openings
 	@RequestMapping("/viewOpening")
@@ -411,183 +340,183 @@ public class HrController {
 	return "redirect:/hr/complainLinks/save";
 	}
 
-@RequestMapping("/podcast/save")
-public String savePodcast(Model model) {
-	PodcastForm podcastForm=new PodcastForm();
-	model.addAttribute("podcastForm",podcastForm);
-	
-	return "hr/addPodcast";
-	
-}
-
-@RequestMapping(value="/podcast/add",method=RequestMethod.POST)
-public String processPodcast(@Valid
-							@ModelAttribute PodcastForm podcastForm,
-							BindingResult bindingResult,
-							HttpSession session,
-							Model model) {
-	
-    // Validation
-if (bindingResult.hasErrors()) {
-	session.setAttribute("message",Message.builder()
-.content("Please correct the following errors")
-		.type(MessageType.red)
-		.build());
-
-return "hr/addPodcast";
-}
-
-Podcast podcast=new Podcast();
-
-podcast.setEnable("1");
-podcast.setHostName(podcastForm.getHostName());
-podcast.setGuestName(podcastForm.getGuestName());
-podcast.setDate(podcastForm.getDate());
-podcast.setTime(podcastForm.getTime());
-podcast.setDuration(podcastForm.getDuration());
-podcast.setRemark(podcastForm.getRemark());
-podcast.setPodcastUrl(podcastForm.getPodcastUrl());
-
-try {
-	podcastService.savePodcast(podcast);
-	Message message = Message.builder()
-	        .content("Podcast Added Successfully")
-	        .type(MessageType.green)
-	        .build();
-	
-	session.setAttribute("message", message);
-	
-	
-	return "redirect:/hr/podcast/view";
-}catch(Exception e) {
-	
-	model.addAttribute("podcastForm",podcastForm);
-	model.addAttribute("error",e.getMessage());
-	return "hr/addPodcast";
-}
-
-}
-
-@RequestMapping("/podcast/view")
-public String podcastForPublicView(@RequestParam(defaultValue="") String keyword,
-									@RequestParam(value = "date", required = false) String dateParam,
-									@RequestParam(value="page",defaultValue="0") int page,
-									@RequestParam(value="size",defaultValue="10") int size,
-									@RequestParam(value="sortBy",defaultValue="date") String sortBy,
-									@RequestParam(value="direction",defaultValue="desc") String direction,
-									Model model) {
-	
-	Page<Podcast> 	podcast=podcastService.getAllPodcast(size,page,sortBy,direction);
-	
-	var search = keyword == null ? "" : keyword.trim().toLowerCase();
-	
-	 if (page < 0) {
-	        page = 0;
-	    }
-
-	if(podcast==null) {
-		podcast=Page.empty();
-	}
-   
-	//Search by fields
-
-    Date date = null;
-
-    if (dateParam != null && !dateParam.isBlank()) {
-        date = Date.valueOf(dateParam);
-    }
-    
-	if(keyword==null || keyword.isBlank()) {
-		model.addAttribute("podcast",podcast);
-	}
-	
-	else {
-		Page<Podcast> 	 searchPodcast=podcastService.searchByFieldsName(search, search, date, search, page, size, sortBy, direction);
-		model.addAttribute("podcast",searchPodcast);
+	@RequestMapping("/podcast/save")
+	public String savePodcast(Model model) {
+		PodcastForm podcastForm=new PodcastForm();
+		model.addAttribute("podcastForm",podcastForm);
+		
+		return "hr/addPodcast";
 		
 	}
-	model.addAttribute("pageSize","10");
-	return"hr/viewPodcast";
-}
-
-
-@RequestMapping("/podcast/delete/{id}")
-public String deletePodcast(@PathVariable Long id,HttpSession session,Model model) {
 	
-	podcastService.deletePodcast(id);
-	session.setAttribute("message", Message.builder()
-			.content(" Podcast Deleted Successfully")
-					    .type(MessageType.green)
-					    .build());
+	@RequestMapping(value="/podcast/add",method=RequestMethod.POST)
+	public String processPodcast(@Valid
+								@ModelAttribute PodcastForm podcastForm,
+								BindingResult bindingResult,
+								HttpSession session,
+								Model model) {
+		
+	    // Validation
+	if (bindingResult.hasErrors()) {
+		session.setAttribute("message",Message.builder()
+	.content("Please correct the following errors")
+			.type(MessageType.red)
+			.build());
 	
-	return "redirect:/hr/podcast/view";
-}
-
-@RequestMapping("podcast/update/{id}")
-public String updatePodcast(@PathVariable Long id,Model model) {
-	PodcastForm podcastForm=new PodcastForm();
+	return "hr/addPodcast";
+	}
 	
-	Podcast podcast=podcastService.getById(id).orElseThrow(()->new RuntimeException("Podcast not found"));
-	podcastForm.setHostName(podcast.getHostName());
-	podcastForm.setGuestName(podcast.getGuestName());
-	podcastForm.setDate(podcast.getDate());
-	podcastForm.setTime(podcast.getTime());
-	podcastForm.setDuration(podcast.getDuration());
-	podcastForm.setRemark(podcast.getRemark());
-	podcastForm.setPodcastUrl(podcast.getPodcastUrl());
+	Podcast podcast=new Podcast();
 	
-	model.addAttribute("id", id);
-	model.addAttribute("podcastForm", podcastForm);
+	podcast.setEnable("1");
+	podcast.setHostName(podcastForm.getHostName());
+	podcast.setGuestName(podcastForm.getGuestName());
+	podcast.setDate(podcastForm.getDate());
+	podcast.setTime(podcastForm.getTime());
+	podcast.setDuration(podcastForm.getDuration());
+	podcast.setRemark(podcastForm.getRemark());
+	podcast.setPodcastUrl(podcastForm.getPodcastUrl());
 	
+	try {
+		podcastService.savePodcast(podcast);
+		Message message = Message.builder()
+		        .content("Podcast Added Successfully")
+		        .type(MessageType.green)
+		        .build();
+		
+		session.setAttribute("message", message);
+		
+		
+		return "redirect:/hr/podcast/view";
+	}catch(Exception e) {
+		
+		model.addAttribute("podcastForm",podcastForm);
+		model.addAttribute("error",e.getMessage());
+		return "hr/addPodcast";
+	}
 	
-	return"hr/updatePodcast";
-}
-
-@RequestMapping(value="/podcast/update/{id}",method=RequestMethod.POST)
-public String processUpdatePodcast(@Valid 
-								   @ModelAttribute PodcastForm podcastForm,
-								   BindingResult bindingResult,HttpSession session,
-								   @PathVariable Long id,
-								   Model model) {
+	}
 	
-// Validation
-if (bindingResult.hasErrors()) {
-	session.setAttribute("message",Message.builder()
-.content("Please correct the following errors")
-		.type(MessageType.red)
-		.build());
-
-return "hr/updatePodcast";
-}
+	@RequestMapping("/podcast/view")
+	public String podcastForView(@RequestParam(defaultValue="") String keyword,
+										@RequestParam(value = "date", required = false) String dateParam,
+										@RequestParam(value="page",defaultValue="0") int page,
+										@RequestParam(value="size",defaultValue="10") int size,
+										@RequestParam(value="sortBy",defaultValue="date") String sortBy,
+										@RequestParam(value="direction",defaultValue="desc") String direction,
+										Model model) {
+		
+		Page<Podcast> 	podcast=podcastService.getAllPodcast(size,page,sortBy,direction);
+		
+		var search = keyword == null ? "" : keyword.trim().toLowerCase();
+		
+		 if (page < 0) {
+		        page = 0;
+		    }
 	
-Podcast podcast=podcastService.getById(id).orElseThrow(()-> new RuntimeException("Podcast not found"));
-podcast.setHostName(podcastForm.getHostName());
-podcast.setGuestName(podcastForm.getGuestName());
-podcast.setDate(podcastForm.getDate());
-podcast.setTime(podcastForm.getTime());
-podcast.setDuration(podcastForm.getDuration());
-podcast.setRemark(podcastForm.getRemark());
-podcast.setPodcastUrl(podcastForm.getPodcastUrl());
-
-try {
-	    podcastService.updatePodcast(podcast);
-	    Message message = Message.builder()
-	            .content("Updated Successfully")
-	        .type(MessageType.green)
-	        .build();
+		if(podcast==null) {
+			podcast=Page.empty();
+		}
+	   
+		//Search by fields
 	
-	session.setAttribute("message", message);
+	    Date date = null;
 	
-	return "redirect:/hr/podcast/view";
+	    if (dateParam != null && !dateParam.isBlank()) {
+	        date = Date.valueOf(dateParam);
+	    }
 	    
-}catch(Exception e) {
-	model.addAttribute("podcastForm",podcastForm);
-	model.addAttribute("error",e.getMessage());
+		if(keyword==null || keyword.isBlank()) {
+			model.addAttribute("podcast",podcast);
+		}
+		
+		else {
+			Page<Podcast> 	 searchPodcast=podcastService.searchByFieldsName(search, search, date, search, page, size, sortBy, direction);
+			model.addAttribute("podcast",searchPodcast);
+			
+		}
+		model.addAttribute("pageSize","10");
+		return"hr/viewPodcast";
+	}
 	
-	return"hr/updatePodcast";
-}
-
-}
+	
+	@RequestMapping("/podcast/delete/{id}")
+	public String deletePodcast(@PathVariable Long id,HttpSession session,Model model) {
+		
+		podcastService.deletePodcast(id);
+		session.setAttribute("message", Message.builder()
+				.content(" Podcast Deleted Successfully")
+						    .type(MessageType.green)
+						    .build());
+		
+		return "redirect:/hr/podcast/view";
+	}
+	
+	@RequestMapping("podcast/update/{id}")
+	public String updatePodcast(@PathVariable Long id,Model model) {
+		PodcastForm podcastForm=new PodcastForm();
+		
+		Podcast podcast=podcastService.getById(id).orElseThrow(()->new RuntimeException("Podcast not found"));
+		podcastForm.setHostName(podcast.getHostName());
+		podcastForm.setGuestName(podcast.getGuestName());
+		podcastForm.setDate(podcast.getDate());
+		podcastForm.setTime(podcast.getTime());
+		podcastForm.setDuration(podcast.getDuration());
+		podcastForm.setRemark(podcast.getRemark());
+		podcastForm.setPodcastUrl(podcast.getPodcastUrl());
+		
+		model.addAttribute("id", id);
+		model.addAttribute("podcastForm", podcastForm);
+		
+		
+		return"hr/updatePodcast";
+	}
+	
+	@RequestMapping(value="/podcast/update/{id}",method=RequestMethod.POST)
+	public String processUpdatePodcast(@Valid 
+									   @ModelAttribute PodcastForm podcastForm,
+									   BindingResult bindingResult,HttpSession session,
+									   @PathVariable Long id,
+									   Model model) {
+		
+	// Validation
+	if (bindingResult.hasErrors()) {
+		session.setAttribute("message",Message.builder()
+	.content("Please correct the following errors")
+			.type(MessageType.red)
+			.build());
+	
+	return "hr/updatePodcast";
+	}
+		
+	Podcast podcast=podcastService.getById(id).orElseThrow(()-> new RuntimeException("Podcast not found"));
+	podcast.setHostName(podcastForm.getHostName());
+	podcast.setGuestName(podcastForm.getGuestName());
+	podcast.setDate(podcastForm.getDate());
+	podcast.setTime(podcastForm.getTime());
+	podcast.setDuration(podcastForm.getDuration());
+	podcast.setRemark(podcastForm.getRemark());
+	podcast.setPodcastUrl(podcastForm.getPodcastUrl());
+	
+	try {
+		    podcastService.updatePodcast(podcast);
+		    Message message = Message.builder()
+		            .content("Updated Successfully")
+		        .type(MessageType.green)
+		        .build();
+		
+		session.setAttribute("message", message);
+		
+		return "redirect:/hr/podcast/view";
+		    
+	}catch(Exception e) {
+		model.addAttribute("podcastForm",podcastForm);
+		model.addAttribute("error",e.getMessage());
+		
+		return"hr/updatePodcast";
+	}
+	
+	}
 
 
 

@@ -34,7 +34,7 @@
 	                <!-- CALENDAR -->
 	                <!-- ================================================= -->
 
-	                <div class="relative">
+	                <div class="relative inline-block">
 
 	                    <button id="calendarButton"
 	                            type="button"
@@ -117,8 +117,8 @@
 	                    <!-- ================================================= -->
 
 	                    <div id="calendarPopup"
-	                         class="hidden absolute top-full left-1/2
-	                                -translate-x-1/2 mt-3
+	                         class="hidden absolute top-full left-1/3
+	                                -translate-x-1/3 mt-3
 	                                bg-white rounded-2xl
 	                                shadow-2xl
 	                                border border-gray-200
@@ -204,17 +204,16 @@
 	                    <!-- CATEGORY DATA -->
 	                    <!-- ================================================= -->
 
-	                    <div id="categoryData"
-	                         class="hidden">
+						<div id="categoryDataContainer" class="hidden">
 
-	                        <span th:each="category : ${categories}"
-	                              class="category-data"
-	                              th:attr="data-date=${category.date},
-	                                       data-category-id=${category.id}">
-	                        </span>
+						    <span th:each="cat : ${categories}"
+						          class="category-data"
+						          th:attr="
+						              data-date=${#dates.format(cat.date, 'yyyy-MM-dd')},
+						              data-category-id=${cat.id}">
+						    </span>
 
-	                    </div>
-
+						</div>
 	                </div>
 
 
@@ -696,28 +695,28 @@
 	<!-- ===================================================== -->
 	<!-- SUBCATEGORY NAVIGATION -->
 	<!-- ===================================================== -->
-
 	<div th:if="${category != null}"
 	     class="bg-white border-b sticky top-20 z-20">
 
 	    <div class="max-w-[1600px] mx-auto">
 
-<div id="sectionNavigation">
-    <a th:each="subCategory : ${subCategories}"
-       th:href="@{/public/epaper/{categoryId}/{subCategoryId}
-                  (categoryId=${category.id}, subCategoryId=${subCategory.id})}"
-       class="section-btn inline-block px-8 py-4 text-sm font-semibold
-              border-b-4 border-transparent transition"
-       th:classappend="${selectedSubCategory != null
-                    and selectedSubCategory.id == subCategory.id}
-                    ? ' active-section' : ''"
-       th:text="${subCategory.name}">
-        National
-    </a>
-</div>
+	        <div id="sectionNavigation">
+
+	            <button th:each="subCategory : ${subCategories}"
+	                    type="button"
+	                    th:data-subcategory-id="${subCategory.id}"
+	                    class="section-btn inline-block px-8 py-4 text-sm font-semibold
+	                           border-b-4 border-transparent transition cursor-pointer"
+	                    th:classappend="${selectedSubCategory != null
+	                        and selectedSubCategory.id == subCategory.id}
+	                        ? ' active-section' : ''"
+	                    th:text="${subCategory.name}">
+	                National
+	            </button>
+
+	        </div>
 
 	    </div>
-
 	</div>
 </div>
 

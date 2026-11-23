@@ -12,7 +12,7 @@
 
 <body>
 
-	<div id="content" class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+	<div id="content" class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
 		<!-- =========================================================
          HEADER
@@ -40,26 +40,17 @@
 		                items-center justify-between
 		                gap-2 ">
 
-				<a th:href="@{/editor/article/add}" class="px-5 py-2.5
 
-                  text-sm font-medium
-                  text-white
-                  bg-blue-600
-                  rounded-lg
-                  hover:bg-blue-700">
+				<a th:href="@{'/editor/category/'+${subCategory.getCategory().getId()}}"
+				class="px-5 py-2.5
 
-					+ Add Article
-
-				</a>
-
-				<a th:href="@{/editor/ourAims/category}" class="px-6 py-3
-		       text-sm font-medium
-		       bg-gray-200
-		       rounded-lg
-		       hover:bg-gray-300">
-
-					Back 
-
+				text-sm font-medium
+				text-white
+				bg-gray-600
+				rounded-lg
+				hover:bg-gray-700">
+				<i class="fa-solid fa-arrow-left mr-1"></i>
+				    Back
 				</a>
 
 			</div>

@@ -8,6 +8,8 @@
 	<title data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | VideoList' : 'Dashboard'}">
 		Video Table
 	</title>
+	
+
 </head>
 
 <body>
@@ -17,8 +19,16 @@
 
 
 		<!-- Main Content -->
-		<main class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+		<main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
+			
+			<button type="button"
+			        class="action-btn back-btn"
+			        onclick="history.back()">
+			<i class="fa-solid fa-arrow-left mr-1"></i>
+			    Back
+			</button>
+			
 			<div>
 				<h1 class="text-5xl text-center pb-2"> All Videos List</h1>
 				<form method="get" th:action="@{/editor/viewAllVideos}" class="flex gap-3 mb-6">
@@ -52,29 +62,151 @@
 
 						<div data-th-replace="~{message :: messagebox}"></div>
 
+						<!-- VIDEO  SEARCH FILTERS -->
+<!-- VIDEO SEARCH FILTERS -->
+<div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border
+            border-gray-200 dark:border-gray-700 my-5">
 
+    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">
+        <i class="fa-solid fa-filter mr-2 text-blue-600"></i>
+        Search Videos
+    </h3>
 
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- REGISTER DATE -->
+        <div class="flex flex-col gap-2">
+            <label for="postedDate"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Register Date
+            </label>
+
+            <input type="date"
+                   id="postedDate"
+                   class="w-full border border-gray-300 rounded-lg
+                          px-4 py-2.5 bg-white dark:bg-gray-700
+                          dark:text-white">
+        </div>
+
+        <!-- VIDEO TYPE -->
+        <div class="flex flex-col gap-2">
+            <label for="videoType"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Video Type
+            </label>
+
+            <select id="videoType"
+                    class="w-full border border-gray-300 rounded-lg
+                           px-4 py-2.5 bg-white dark:bg-gray-700
+                           dark:text-white">
+
+                <option value="">All Videos</option>
+                <option value="emergencyVideo">Emergency Video</option>
+                <option value="youtube">YouTube Video</option>
+                <option value="instagram">Instagram Link</option>
+                <option value="facebook">Facebook Link</option>
+                <option value="noVideo">No Video</option>
+
+            </select>
+        </div>
+
+        <!-- VIDEO STATUS -->
+        <div class="flex flex-col gap-2">
+            <label for="videoStatus"
+                   class="font-semibold text-gray-700 dark:text-gray-200">
+                Video Status
+            </label>
+
+            <select id="videoStatus"
+                    class="w-full border border-gray-300 rounded-lg
+                           px-4 py-2.5 bg-white dark:bg-gray-700
+                           dark:text-white">
+
+                <option value="">All Status</option>
+                <option value="available">Video Available</option>
+                <option value="unavailable">No Video Available</option>
+
+            </select>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="flex items-end gap-2">
+
+            <button type="button"
+                    onclick="searchVideos()"
+                    class="flex-1 px-4 py-2.5 bg-blue-600
+                           hover:bg-blue-700 text-white
+                           rounded-lg font-semibold">
+
+                <i class="fa-solid fa-search mr-1"></i>
+                Search
+
+            </button>
+
+            <button type="button"
+                    onclick="resetVideoSearch()"
+                    class="px-4 py-2.5 bg-gray-500
+                           hover:bg-gray-600 text-white
+                           rounded-lg font-semibold">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH RESULT -->
+    <p id="searchResult"
+       class="mt-4 text-sm font-medium text-gray-500 dark:text-gray-300">
+
+        Showing all videos.
+
+    </p>
+
+    <!-- NO FILTER RESULTS -->
+    <p id="filterNoResults"
+       class="hidden mt-4 text-center text-red-500 font-semibold">
+
+        No videos match your search criteria.
+
+    </p>
+
+</div>
 						<!-- table Start -->
-						<table data-th-unless="${socialMediaPage.empty}" class="min-w-[900px] w-full bg-white">
+						<table id="videoTable"
+						data-th-unless="${socialMediaPage.empty}"
+						class="min-w-[900px] w-full bg-white">
 
 							<thead>
 								<tr class="text-sm bg-gray-100 border-b">
-									<th class="p-3 text-left">Date Time</th>
+									<th class="p-3 text-left">Registered Date</th>
 									<th class="p-3 text-left">Title</th>
 									<th class="p-3 text-left">Address</th>
 
 									<th class="p-3 text-left">Sort Video</th>
 									<th class="p-3 text-left">Long Videos</th>
+									<th class="p-3 text-left">Emergency Videos</th>
 
 									<th class="p-3 text-center">Action</th>
 								</tr>
 							</thead>
 
 							<tbody>
-								<tr data-th-each="obj : ${socialMediaPage}" data-th-object="${obj}"
-									class="border-b hover:bg-gray-50 text-sm">
+								<tr data-th-each="obj : ${socialMediaPage}"
+								data-th-object="${obj}"
 
-									<td class="p-3" data-th-text="*{dateTime}"></td>
+								data-th-attr="
+								    data-register-date=${obj.registerDate},
+								    data-has-emergency=${obj.emergencyVideo != null and !#strings.isEmpty(obj.emergencyVideo)},
+								    data-has-youtube=${obj.youtubeLink != null and !#strings.isEmpty(obj.youtubeLink)},
+								    data-has-instagram=${obj.instagramSortLink != null and !#strings.isEmpty(obj.instagramSortLink)},
+								    data-has-facebook=${obj.facebookSortLink != null and !#strings.isEmpty(obj.facebookSortLink)}"
+
+								class="video-row border-b hover:bg-gray-50 text-sm">
+
+									<td class="p-3" data-th-text="*{registerDate}"></td>
 									<td class="p-3" data-th-text="*{subject}"></td>
 									<td class="p-3" data-th-text="*{address}"></td>
 
@@ -132,25 +264,45 @@
 
 										</div>
 
-
-										<!-- Emergency Video -->
-										<div th:if="${obj.emergencyVideo != null and !#strings.isEmpty(obj.emergencyVideo)}"
-											class="relative w-48 h-28 my-2
-               border border-gray-300 rounded-lg
-               bg-black overflow-hidden">
-
-											<video th:src="${obj.emergencyVideo}"
-												class="absolute inset-0 !w-full !h-full object-cover rounded-lg"
-												autoplay muted loop playsinline onmouseenter="this.pause()"
-												onmouseleave="this.play()">
-
-												Your browser does not support the video tag.
-
-											</video>
-
-										</div>
-
 									</td>
+									
+									<td class="p-3">
+										
+
+										<!-- EMERGENCY VIDEO -->
+										<div th:if="${obj.emergencyVideo != null
+										              and !#strings.isEmpty(obj.emergencyVideo)}"
+										     class="relative w-48 h-28 my-2 border border-gray-300
+										            rounded-lg bg-black overflow-hidden emergency-video-container">
+
+										    <video th:src="${obj.emergencyVideo}"
+										           class="emergency-video w-full h-full object-cover rounded-lg"
+										           controls
+										           muted
+										           loop
+										           playsinline
+										           preload="metadata">
+
+										        Your browser does not support the video tag.
+
+										    </video>
+
+										    <!-- PLAY BUTTON -->
+										    <button type="button"
+										            class="emergency-play-button absolute inset-0
+										                   flex items-center justify-center
+										                   bg-black/30 text-white
+										                   hover:bg-black/40 transition"
+										            onclick="toggleEmergencyVideo(this)">
+
+										        <i class="fa-solid fa-play text-3xl"></i>
+
+										    </button>
+
+										</div>	
+										
+									</td >
+									
 									<td class="p-3">
 										<div class="flex flex-wrap gap-2 justify-center">
 
@@ -216,10 +368,9 @@
 
 	</div>
 
-	<script>
-		console.log("HR Dashboard Loaded");
-	</script>
-
+<script>
+	
+</script>
 </body>
 
 </html>

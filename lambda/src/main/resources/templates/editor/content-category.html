@@ -11,7 +11,7 @@
 	<title data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Category' : 'Category'}">
 		Category
 	</title>
-
+	<script th:src="@{/js/employee/calendar.js}"></script>
 </head>
 
 
@@ -19,8 +19,13 @@
 
 	<div id="content" class="min-h-screen flex flex-col">
 
+		<!-- ===================================================== -->
+		<!-- E-PAPER HEADER -->
+		<!-- ===================================================== -->
 
-		<main class="flex-1 px-4 sm:ml-64 transition-all duration-300">
+		<div th:replace="~{fragments/epaperHeader :: epaperHeader}"> </div>
+		
+		<main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
 
 			<!-- ================================================= -->
@@ -58,34 +63,68 @@
 						+ Add Category
 
 					</button>
-
-
-
-					<a th:href="@{/editor/dashboard}" class="px-6 py-3.5 
-			           text-sm font-medium text-center
-			           bg-gray-200
-			           rounded-lg
-			           hover:bg-gray-300">
-
-						x Cancel
-
+					
+					<a th:href="@{/editor/dashboard}"
+					class="px-6 py-3.5 
+					text-sm font-medium text-center
+					bg-gray-600 text-white
+					rounded-lg
+					hover:bg-gray-700">
+					<i class="fa-solid fa-arrow-left mr-1"></i>
+					    Back
 					</a>
-
 
 				</div>
 			</div>
 
+			<div data-th-replace="message::messagebox"></div>
+			<div th:if="${error}" class=" text-red-600 text-center">
 
+				<span th:text="${error}" class="bg-red-100 mb-3"></span>
+
+			</div>
+			
+			<!-- ===================================================== -->
+			<!-- EMPTY CATEGORY -->
+			<!-- ===================================================== -->
+
+			<div th:if="${category == null}"
+			     class="min-h-[70vh]
+			            flex items-center justify-center">
+
+			    <div class="text-center">
+
+			        <div class="text-6xl mb-5">
+			            📰
+			        </div>
+
+			        <h2 class="text-2xl font-bold text-gray-700">
+			            Category Not Available
+			        </h2>
+
+			        <p class="text-gray-500 mt-2">
+			            No category and subcategory  are available.
+			        </p>
+
+			    </div>
+
+			</div>
+
+			
 
 			<!-- ================================================= -->
 			<!-- CATEGORY CARDS -->
 			<!-- ================================================= -->
 
-			<div th:if="${!#lists.isEmpty(categories)}" class="grid grid-cols-1 md:grid-cols-2
-                   xl:grid-cols-3 gap-4">
+			<div id="calendarCommon"
+			     th:attr="data-url-prefix=@{/editor/category/}">
+			</div>
+			
+			<div th:if="${category != null}"
+			class="bg-white border-b sticky top-20 z-20">
 
 
-				<div th:each="category : ${categories}" class="bg-white dark:bg-gray-800
+				<div th:object="${category}" class="bg-white dark:bg-gray-800
                        border border-gray-200
                        dark:border-gray-700
                        rounded-xl shadow-sm
@@ -233,113 +272,178 @@
 
 
 
-						<!-- SUBCATEGORY LIST -->
 
-						<ul th:if="${category.subCategories != null &&
-                                !#lists.isEmpty(category.subCategories)}" class="space-y-2">
+<!-- SUBCATEGORY TABLE -->
+<div th:if="${category.subCategories != null &&
+             !#lists.isEmpty(category.subCategories)}"
+     class="w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
 
+    <table class="w-full text-sm text-left text-gray-700 dark:text-gray-300">
 
-							<li th:each="sub : ${category.subCategories}" class="flex items-center
-                                   justify-between gap-3
-                                   p-3 rounded-lg
-                                   bg-gray-50
-                                   dark:bg-gray-700">
+        <!-- TABLE HEADER -->
+        <thead class="bg-gray-100 dark:bg-gray-700
+                      text-gray-700 dark:text-gray-200 uppercase text-xs">
 
+            <tr>
+                <th class="px-5 py-4">#</th>
+                <th class="px-5 py-4">Subcategory Name</th>
+                <th class="px-5 py-4 text-center">Advertisement</th>
+                <th class="px-5 py-4 text-center">Articles</th>
+                <th class="px-5 py-4 text-center">Actions</th>
+            </tr>
 
-								<!-- SUBCATEGORY NAME -->
+        </thead>
 
-								<div class="flex items-center
-                                       gap-3 min-w-0">
+        <!-- TABLE BODY -->
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-700
+                      bg-white dark:bg-gray-800">
 
+            <tr th:each="sub, stat : ${category.subCategories}"
+                class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
 
-									<span class="w-2 h-2 rounded-full
-                                           bg-blue-600
-                                           flex-shrink-0">
-									</span>
+                <!-- SERIAL NUMBER -->
+                <td class="px-5 py-4 font-medium"
+                    th:text="${stat.count}">
+                    1
+                </td>
 
+                <!-- SUBCATEGORY NAME -->
+                <td class="px-5 py-4 font-semibold text-gray-800
+                           dark:text-gray-200">
 
-									<span class="text-gray-800
-                                           dark:text-gray-200
-                                           truncate" th:text="${sub.name}">
+                    <div class="flex items-center gap-3">
 
-										School Education
+                        <span class="w-2 h-2 rounded-full bg-blue-600
+                                     flex-shrink-0"></span>
 
-									</span>
+                        <span th:text="${sub.name}">
+                            School Education
+                        </span>
 
-								</div>
+                    </div>
 
+                </td>
 
+                <!-- ADVERTISEMENT -->
+                <td class="px-5 py-4 text-center">
 
-								<!-- SUBCATEGORY ACTIONS -->
+                    <a th:href="@{/editor/category/subcategory/advertisement/{id}(id=${sub.id})}"
+                       onclick="return confirm('Add Advertisement in subcategory?')"
+                       title="Add Advertisement"
+                       class="inline-flex items-center px-3 py-2
+                              rounded-lg bg-green-100 text-green-700
+                              hover:bg-green-200 font-semibold">
 
-								<div class="flex items-center
-                                       gap-3 flex-shrink-0">
+                        Add Advertise
 
-									   
-									   <!-- Advertisement -->
+                    </a>
 
-									   <a th:href="@{/editor/category/subcategory/advertisement/{id}(id=${sub.id})}" onclick="return confirm(
-									   'Add Advertisement in subcategory?')" title="Delete Subcategory" class="text-green-500 hover:text-red-700">
+                </td>
 
-										Add Advertise
+                <!-- ARTICLES -->
+                <td class="px-5 py-4 text-center">
 
-									   				</a>
-									   
+                    <div class="flex items-center justify-center gap-2">
 
-									<!-- EDIT SUBCATEGORY -->
+                        <!-- ADD ARTICLE -->
+                        <a th:href="@{/editor/category/subcategory/article/add/{id}(id=${sub.id})}"
+                           class="inline-flex items-center px-3 py-2
+                                  rounded-lg bg-blue-100 text-blue-700
+                                  hover:bg-blue-200 font-semibold">
 
-									<button type="button" title="Edit Subcategory" th:attr="
-                                        data-id=${sub.id},
-                                        data-name=${sub.name},
-                                        data-category-id=${category.id},
-                                        data-category-date=${category.date},
-                                        data-category-day=${category.day}" onclick="openEditSubCategoryModal(this)"
-										class="text-blue-500
-                                           hover:text-blue-700">
+                            Add Article
 
+                        </a>
 
-										<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
-											viewBox="0 0 24 24" stroke="currentColor">
+                        <!-- VIEW ARTICLES -->
+                        <a th:href="@{/editor/category/subcategory/articles/{id}(id=${sub.id})}"
+                           title="View Articles Related To This Subcategory"
+                           class="inline-flex items-center px-3 py-2
+                                  rounded-lg bg-purple-100 text-purple-700
+                                  hover:bg-purple-200 font-semibold">
 
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11
-                                               a2 2 0 002 2h11a2 2
-                                               0 002-2v-5m-1.5-9.5
-                                               a2.121 2.121 0 113
-                                               3L12 15l-4 1 1-4
-                                               8.5-8.5z" />
+                            View Articles
 
-										</svg>
+                        </a>
 
-									</button>
+                    </div>
 
+                </td>
 
+                <!-- ACTIONS -->
+                <td class="px-5 py-4">
 
-									<!-- DELETE SUBCATEGORY -->
+                    <div class="flex items-center justify-center gap-4">
 
-					<a th:href="@{/editor/category/subcategory/delete/{id}(id=${sub.id})}" onclick="return confirm(
-                    'Delete this subcategory?')" title="Delete Subcategory" class="text-red-500 hover:text-red-700">
+                        <!-- EDIT SUBCATEGORY -->
+                        <button type="button"
+                                title="Edit Subcategory"
+                                th:attr="
+                                    data-id=${sub.id},
+                                    data-name=${sub.name},
+                                    data-category-id=${category.id},
+                                    data-category-date=${category.date},
+                                    data-category-day=${category.day}"
+                                onclick="openEditSubCategoryModal(this)"
+                                class="text-blue-600 hover:text-blue-800">
 
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
 
-										<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
-											viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M11 5H6a2 2 0 00-2 2v11
+                                         a2 2 0 002 2h11a2 2
+                                         0 002-2v-5m-1.5-9.5
+                                         a2.121 2.121 0 113
+                                         3L12 15l-4 1 1-4
+                                         8.5-8.5z"/>
 
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142
-                                               A2 2 0 0116.138 21H7.862
-                                               a2 2 0 01-1.995-1.858L5
-                                               7m5 4v6m4-6v6M9 7V4a1
-                                               1 0 011-1h4a1 1 0
-                                               011 1v3m-9 0h12" />
+                            </svg>
 
-										</svg>
+                        </button>
 
-									</a>
+                        <!-- DELETE SUBCATEGORY -->
+                        <a th:href="@{/editor/category/subcategory/delete/{id}(id=${sub.id})}"
+                           onclick="return confirm('Delete this subcategory?')"
+                           title="Delete Subcategory"
+                           class="text-red-500 hover:text-red-700">
 
-									
-								</div>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
 
-							</li>
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M19 7l-.867 12.142
+                                         A2 2 0 0116.138 21H7.862
+                                         a2 2 0 01-1.995-1.858L5
+                                         7m5 4v6m4-6v6M9 7V4a1
+                                         1 0 011-1h4a1 1 0
+                                         011 1v3m-9 0h12"/>
 
-						</ul>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
 
 
 
@@ -368,39 +472,6 @@
 				</div>
 
 			</div>
-
-
-
-			<!-- ================================================= -->
-			<!-- EMPTY STATE -->
-			<!-- ================================================= -->
-
-			<div th:if="${#lists.isEmpty(categories)}" class="text-center py-20">
-
-
-				<div class="text-6xl mb-4">
-					📂
-				</div>
-
-
-				<h2 class="text-2xl font-bold
-                       text-gray-800
-                       dark:text-white">
-
-					No Categories Yet
-
-				</h2>
-
-
-				<p class="text-gray-500 mt-2">
-
-					Start by creating your first
-					content category.
-
-				</p>
-
-			</div>
-
 
 
 			<!-- ================================================= -->
@@ -647,7 +718,8 @@
 			<!-- ADD SUBCATEGORY MODAL -->
 			<!-- ================================================= -->
 
-			<div id="subCategoryModal" class="hidden fixed inset-0 z-50
+			<div 
+			id="subCategoryModal" class="hidden fixed inset-0 z-50
                    flex items-center justify-center
                    bg-black/50 px-4">
 
