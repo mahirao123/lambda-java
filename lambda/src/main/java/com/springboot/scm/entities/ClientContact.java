@@ -20,5 +20,7 @@ public class ClientContact {
 	private String subject;
 	
 	private String url;
+	
+	private String resultUrl;
 
 }

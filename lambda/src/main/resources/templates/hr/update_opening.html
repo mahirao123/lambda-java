@@ -23,6 +23,15 @@ lang="en">
         <main
             class="flex-1 px-4 sm:ml-64 transition-all duration-300">
 			
+			<!-- BACK BUTTON -->
+
+			<button type="button"
+			        class="action-btn back-btn  font-semibold  "
+			        onclick="history.back()">
+			<i class="fa-solid fa-arrow-left mr-1"></i>		
+			    Back
+			</button>
+			
 			<div class="container mx-auto px-4 py-8">
 
 			    <div class="max-w-xl mx-auto">
@@ -32,10 +41,10 @@ lang="en">
 			            <!-- Header -->
 			            <div class="border-b px-6 py-4">
 			                <h2 class="text-2xl font-bold text-gray-800">
-			                    Create Job Opening
+			                    Update Job Opening
 			                </h2>
 			                <p class="text-gray-500 mt-1">
-			                    Fill the details below to create a new opening.
+			                    Fill the details below to update opening.
 			                </p>
 			            </div>
 						<div data-th-replace="~{message::messagebox}"></div>

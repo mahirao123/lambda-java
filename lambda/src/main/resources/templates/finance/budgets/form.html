@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+			<div class="max-w-3xl mx-auto">
+
+			    <div class="mb-6">
+			        <a th:href="@{/finance/budgets}"
+			           class="text-sm text-blue-600 hover:underline">
+			            ← Back to Budgets
+			        </a>
+			        <h1 class="text-2xl font-bold text-slate-800 mt-3"
+			            th:text="${budget.id == null ? 'Create Budget' : 'Edit Budget'}">
+			            Create Budget
+			        </h1>
+			    </div>
+
+			    <div class="bg-white rounded-xl shadow-sm p-6">
+			        <form th:action="@{/finance/budgets/save}"
+			              th:object="${budget}"
+			              method="post"
+			              class="space-y-5">
+
+			            <input type="hidden" th:field="*{id}"/>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Budget Name *
+			                </label>
+			                <input type="text" th:field="*{budgetName}"
+			                       required maxlength="150"
+			                       placeholder="e.g. Video Production Budget"
+			                       class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Expense Category *
+			                </label>
+			                <select th:field="*{category.id}" required
+			                        class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+			                    <option value="">Select Expense Category</option>
+			                    <option th:each="category : ${categories}"
+			                            th:value="${category.id}"
+			                            th:text="${category.name}">
+			                    </option>
+			                </select>
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Financial Year *
+			                </label>
+			                <input type="text" th:field="*{financialYear}"
+			                       required maxlength="9"
+			                       placeholder="2026-27"
+			                       pattern="[0-9]{4}-[0-9]{2}"
+			                       class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                <p class="text-xs text-slate-500 mt-1">
+			                    Format: YYYY-YY (example: 2026-27).
+			                </p>
+			            </div>
+
+			            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                <div>
+			                    <label class="block text-sm font-medium mb-2">
+			                        Start Date *
+			                    </label>
+			                    <input type="date" th:field="*{startDate}"
+			                           required
+			                           class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                </div>
+
+			                <div>
+			                    <label class="block text-sm font-medium mb-2">
+			                        End Date *
+			                    </label>
+			                    <input type="date" th:field="*{endDate}"
+			                           required
+			                           class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                </div>
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Allocated Amount (₹) *
+			                </label>
+			                <input type="number" th:field="*{allocatedAmount}"
+			                       min="0.01" step="0.01" required
+			                       placeholder="Enter allocated amount"
+			                       class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Remarks
+			                </label>
+			                <textarea th:field="*{remarks}" rows="4"
+			                          class="w-full rounded-lg border border-slate-300 px-4 py-3"
+			                          placeholder="Budget details or notes..."></textarea>
+			            </div>
+
+			            <div class="flex items-center gap-3">
+			                <input type="checkbox" th:field="*{enabled}"
+			                       id="enabled"
+			                       class="h-4 w-4 rounded border-slate-300 text-blue-600">
+			                <label for="enabled" class="text-sm text-slate-700">
+			                    Budget is active
+			                </label>
+			            </div>
+
+			            <div class="flex justify-end gap-3 border-t pt-5">
+			                <a th:href="@{/finance/budgets}"
+			                   class="px-5 py-2.5 rounded-lg border border-slate-300">
+			                    Cancel
+			                </a>
+			                <button type="submit"
+			                        class="px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+			                    Save Budget
+			                </button>
+			            </div>
+
+			        </form>
+			    </div>
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

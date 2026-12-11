@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+			<div class="max-w-4xl mx-auto">
+
+			    <div class="mb-6">
+			        <a th:href="@{/finance/vendors}"
+			           class="text-sm text-blue-600 hover:underline">
+			            ← Back to Vendors
+			        </a>
+			        <h1 class="text-2xl font-bold text-slate-800 mt-3"
+			            th:text="${vendor.id == null ? 'Add Vendor' : 'Edit Vendor'}">
+			            Add Vendor
+			        </h1>
+			    </div>
+
+			    <div class="bg-white rounded-xl shadow-sm p-6">
+			        <form th:action="@{/finance/vendors/save}"
+			              th:object="${vendor}"
+			              method="post"
+			              class="space-y-6">
+
+			            <input type="hidden" th:field="*{id}"/>
+
+			            <section>
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Vendor Information
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Vendor Name *
+			                        </label>
+			                        <input type="text" th:field="*{vendorName}"
+			                               required maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Business Name
+			                        </label>
+			                        <input type="text" th:field="*{businessName}"
+			                               maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Email
+			                        </label>
+			                        <input type="email" th:field="*{email}"
+			                               maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Phone
+			                        </label>
+			                        <input type="tel" th:field="*{phone}"
+			                               maxlength="20"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+			                </div>
+
+			                <div class="mt-5">
+			                    <label class="block text-sm font-medium mb-2">
+			                        Address
+			                    </label>
+			                    <textarea th:field="*{address}" rows="3"
+			                              class="w-full rounded-lg border border-slate-300 px-4 py-3"></textarea>
+			                </div>
+			            </section>
+
+			            <section class="border-t pt-5">
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Tax Information
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            GST Number
+			                        </label>
+			                        <input type="text" th:field="*{gstNumber}"
+			                               maxlength="15"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3 uppercase">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            PAN Number
+			                        </label>
+			                        <input type="text" th:field="*{panNumber}"
+			                               maxlength="10"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3 uppercase">
+			                    </div>
+			                </div>
+			            </section>
+
+			            <section class="border-t pt-5">
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Bank Details
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Bank Name
+			                        </label>
+			                        <input type="text" th:field="*{bankName}"
+			                               maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Account Holder Name
+			                        </label>
+			                        <input type="text" th:field="*{accountHolderName}"
+			                               maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Account Number
+			                        </label>
+			                        <input type="text" th:field="*{accountNumber}"
+			                               maxlength="34" autocomplete="off"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            IFSC Code
+			                        </label>
+			                        <input type="text" th:field="*{ifscCode}"
+			                               maxlength="11"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3 uppercase">
+			                    </div>
+			                </div>
+			                <p class="text-xs text-amber-700 mt-3">
+			                    Restrict access to bank details to authorized finance users.
+			                </p>
+			            </section>
+
+			            <div class="flex items-center gap-3 border-t pt-5">
+			                <input type="checkbox" th:field="*{enabled}"
+			                       id="enabled"
+			                       class="h-4 w-4 rounded border-slate-300 text-blue-600">
+			                <label for="enabled" class="text-sm text-slate-700">
+			                    Vendor is active
+			                </label>
+			            </div>
+
+			            <div class="flex justify-end gap-3 border-t pt-5">
+			                <a th:href="@{/finance/vendors}"
+			                   class="px-5 py-2.5 rounded-lg border border-slate-300">
+			                    Cancel
+			                </a>
+			                <button type="submit"
+			                        class="px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+			                    Save Vendor
+			                </button>
+			            </div>
+
+			        </form>
+			    </div>
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

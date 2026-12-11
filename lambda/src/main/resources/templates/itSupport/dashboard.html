@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Dashboard' : 'Dashboard'}">
+        TechSupport
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_TECH'}"> 
+		<div th:replace="~{itSupport/sidebar :: itSupportSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_HR'}"
+		        class="action-btn back-btn  font-semibold  px-4 ml-8"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+		
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 px-4 md:ml-64  transition-all duration-300">
+			
+			<!-- PAGE INTRO -->
+			<section class="flex flex-col justify-between gap-4
+			                rounded-2xl bg-blue-600 from-gray-900
+			                to-gray-700 p-6 text-white md:flex-row
+			                md:items-center mb-2">
+
+			    <div>
+			        <h3 class="text-xl font-bold md:text-2xl">
+			            Tech Support Dashboard
+			        </h3>
+
+			        <p class="mt-2 text-sm text-gray-300">
+			           Important add and view section for Tech Support
+			        </p>
+			    </div>
+
+
+			</section>
+
+
+			<div class="grid grid-cols-1  lg:grid-cols-4 gap-6">
+
+			    <a 
+				data-th-href="@{'/hr/dashboard'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">GoTo Hr Dashboard</h3>	
+					
+			    </a>
+
+
+				<a 
+				data-th-href="@{'/editor/dashboard'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">GoTo Editor Dashboard</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/hr/podcast/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add Podcast</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/hr/podcast/view'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Vew Podcast Details</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/hr/complainLinks/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add/View Complains</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/clientContact/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add ClientContact Url</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/clientContact/view'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View ClientContact Urls</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/ourAims/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">add OurAims</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/ourAims/view'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View OurAims</h3>	
+					
+				</a>
+				
+
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+     
+    </script>
+
+</body>
+
+</html>

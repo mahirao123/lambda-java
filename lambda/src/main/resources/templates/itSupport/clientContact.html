@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | clientContact' : 'clientContact'}">
+		clientContact
+	</title>
+</head>
+
+<body class="bg-gray-200">
+
+	<div id="content" class="min-h-screen flex flex-col">
+
+
+		<!-- Main Content -->
+		<main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
+
+			<button type="button"
+			        class="action-btn back-btn"
+			        onclick="history.back()">
+			<i class="fa-solid fa-arrow-left mr-1"></i>
+			    Back
+			</button>
+			
+			<div class="bg-white p-6 rounded-lg shadow">
+
+				<div class="min-h-screen flex items-center justify-center p-4">
+
+					<div class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-8">
+
+						<h2 class="text-3xl font-bold text-center text-blue-600 mb-5">Add Contacts Url </h2>
+						<div data-th-replace="message::messagebox"></div>
+						<div th:if="${error}" class=" text-red-600 text-center">
+
+							<span th:text="${error}" class="bg-red-100 mb-3"></span>
+
+						</div>
+
+
+<form th:action="@{/tech/clientContact/add}"
+      th:object="${clientContactForm}"
+      method="post"
+      class="max-w-3xl mx-auto bg-white dark:bg-gray-800 
+             p-6 sm:p-8 rounded-xl shadow-md 
+             border border-gray-200 dark:border-gray-700">
+
+    <!-- FORM HEADER -->
+    <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-4">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white">
+            Add New Link
+        </h2>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Enter the link details below.
+        </p>
+    </div>
+
+    <!-- TITLE -->
+    <div class="mb-5">
+        <label for="title"
+               class="block mb-2 text-sm font-semibold 
+                      text-gray-900 dark:text-white">
+            Title <span class="text-red-600">*</span>
+        </label>
+
+        <input type="text"
+               id="title"
+               th:field="*{title}"
+               placeholder="Enter link title"
+               required
+               maxlength="150"
+               class="bg-gray-50 border border-gray-300 
+                      text-gray-900 text-sm rounded-lg 
+                      focus:ring-blue-500 focus:border-blue-500 
+                      block w-full p-3 dark:bg-gray-700 
+                      dark:border-gray-600 dark:text-white"
+               />
+
+        <p th:if="${#fields.hasErrors('title')}"
+           th:errors="*{title}"
+           class="mt-1 text-sm text-red-600">
+        </p>
+    </div>
+
+    <!-- SUBJECT -->
+    <div class="mb-5">
+        <label for="subject"
+               class="block mb-2 text-sm font-semibold 
+                      text-gray-900 dark:text-white">
+            Subject <span class="text-red-600">*</span>
+        </label>
+
+        <input type="text"
+               id="subject"
+               th:field="*{subject}"
+               placeholder="Enter subject"
+               required
+               maxlength="255"
+               class="bg-gray-50 border border-gray-300 
+                      text-gray-900 text-sm rounded-lg 
+                      focus:ring-blue-500 focus:border-blue-500 
+                      block w-full p-3 dark:bg-gray-700 
+                      dark:border-gray-600 dark:text-white"
+               />
+
+        <p th:if="${#fields.hasErrors('subject')}"
+           th:errors="*{subject}"
+           class="mt-1 text-sm text-red-600">
+        </p>
+    </div>
+
+    <!-- URL -->
+    <div class="mb-6">
+        <label for="url"
+               class="block mb-2 text-sm font-semibold 
+                      text-gray-900 dark:text-white">
+            URL <span class="text-red-600">*</span>
+        </label>
+
+        <input type="url"
+               id="url"
+               th:field="*{url}"
+               placeholder="https://example.com"
+               required
+               class="bg-gray-50 border border-gray-300 
+                      text-gray-900 text-sm rounded-lg 
+                      focus:ring-blue-500 focus:border-blue-500 
+                      block w-full p-3 dark:bg-gray-700 
+                      dark:border-gray-600 dark:text-white"
+               />
+
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            Enter a valid URL including https://
+        </p>
+
+        <p th:if="${#fields.hasErrors('url')}"
+           th:errors="*{url}"
+           class="mt-1 text-sm text-red-600">
+        </p>
+    </div>
+	
+	
+    <!--RESULT URL -->
+	
+    <div class="mb-6">
+        <label for="resultUrl"
+               class="block mb-2 text-sm font-semibold 
+                      text-gray-900 dark:text-white">
+          RESULT URL <span class="text-red-600">*</span>
+        </label>
+
+        <input type="url"
+               id="url"
+               th:field="*{resultUrl}"
+               placeholder="https://example.com"
+               required
+               class="bg-gray-50 border border-gray-300 
+                      text-gray-900 text-sm rounded-lg 
+                      focus:ring-blue-500 focus:border-blue-500 
+                      block w-full p-3 dark:bg-gray-700 
+                      dark:border-gray-600 dark:text-white"
+               />
+
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            Enter a valid Result URL including https://
+        </p>
+
+        <p th:if="${#fields.hasErrors('resultUrl')}"
+           th:errors="*{resultUrl}"
+           class="mt-1 text-sm text-red-600">
+        </p>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="flex flex-col sm:flex-row justify-end gap-3">
+
+		<button type="button"
+		class="text-center px-5 py-2.5 text-sm font-medium 
+		text-gray-700 bg-gray-100 rounded-lg 
+		hover:bg-gray-200 dark:bg-gray-700 
+		dark:text-white dark:hover:bg-gray-600"     
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>
+		    Cancel
+		</button>
+
+        <button type="submit"
+                class="px-5 py-2.5 text-sm font-medium 
+                       text-white bg-blue-700 rounded-lg 
+                       hover:bg-blue-800 focus:ring-4 
+                       focus:ring-blue-300">
+            <i class="fa-solid fa-save mr-2"></i>
+            Save Link
+        </button>
+
+    </div>
+
+</form>
+
+
+					</div>
+
+				</div>
+			</div>
+
+		</main>
+
+	</div>
+
+	<script>
+		
+	</script>
+
+</body>
+
+</html>

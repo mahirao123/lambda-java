@@ -17,8 +17,9 @@
     <link rel="stylesheet" data-th-href="@{/css/epaperCalendar.css}">
     <link rel="stylesheet" data-th-href="@{/css/language.css}">
     <link rel="stylesheet" data-th-href="@{/css/admin/employeeList.css}">
-		<link rel="stylesheet" data-th-href="@{/css/admin/dashboard.css}">
+	<link rel="stylesheet" data-th-href="@{/css/admin/dashboard.css}">
     <link rel="stylesheet" data-th-href="@{/css/employee/common.css}">
+    <link rel="stylesheet" data-th-href="@{/css/employee/finance/dashboard.css}">
 	<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	
 </head>
@@ -60,10 +61,7 @@
 		    <section th:replace="${content}"></section>
 		</main>
 
-		<!-- Footer content 
-		<div 
-		
-		th:replace="~{fragments/footer :: footer}"></div> -->
+		<!-- Footer content -->
 		
 	
 		<script th:src="@{/js/employee/common.js}"></script>
@@ -71,6 +69,7 @@
 		<script th:src="@{/js/employee/advertisementCalendar.js}"></script>
 		
 	
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 		<script th:src="@{/js/admin/employeeList.js}"></script>
 		<script th:src="@{/js/language.js}"></script>
 		<script th:src="@{/js/epaperCalendar.js}"></script>
@@ -87,6 +86,14 @@
 		<script th:src="@{/js/emergencyVideo.js}"></script>   
 		<script th:src="@{/js/employee/hr/podcast.js}"></script>   
 		<script th:src="@{/js/employee/editor/emergencyVideo.js}"></script>   
+		<script th:src="@{/js/employee/finance/transactions/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/dashboard.js}"></script>   
+		<script th:src="@{/js/employee/finance/categories/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/payments/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/vendors/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/budgets/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/invoices/list.js}"></script>   
+		<script th:src="@{/js/employee/finance/reports/index.js}"></script>   
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	<script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>

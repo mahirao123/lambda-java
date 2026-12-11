@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | ClientContact' : 'ClientContact'}">
+        ClientContact
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+
+
+        <!-- Main Content -->
+		
+<main class=" px-4 sm:ml-4 transition-all duration-300">
+	
+	<!-- BACK BUTTON -->
+
+	<button type="button"
+	        class="action-btn back-btn  font-semibold  "
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <h2 class="text-2xl font-bold mb-4 text-center">All Contact Links</h2>
+
+	<h3>
+	    <a
+	        data-th-href="@{'/tech/clientContact/save'}"
+	        class="text-blue-500 text-2xl font-bold hover:text-blue-700 inline"
+	    >
+	        Add Contact Link
+	    </a>
+	</h3> 
+	
+    <div data-th-replace="~{message :: messagebox}"></div>
+
+	
+	<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden">
+
+	    <!-- TABLE HEADER -->
+	    <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+	        <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
+	            Client Contact Links
+	        </h2>
+	    </div>
+
+	    <!-- RESPONSIVE TABLE -->
+	    <div class="overflow-x-auto">
+	        <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+
+	            <thead class="text-xs uppercase bg-gray-100 dark:bg-gray-700
+	                          text-gray-700 dark:text-gray-200">
+	                <tr>
+	                    <th class="px-6 py-4">#</th>
+	                    <th class="px-6 py-4">Title</th>
+	                    <th class="px-6 py-4">Subject</th>
+	                    <th class="px-6 py-4 text-center">Action</th>
+	                </tr>
+	            </thead>
+
+	            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+
+	                <tr th:each="link, status : ${links}"
+	                    class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+
+	                    <td class="px-6 py-4"
+	                        th:text="${status.count}">1</td>
+
+	                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white"
+	                        th:text="${link.title}">
+	                        Contact Us
+	                    </td>
+
+	                    <td class="px-6 py-4"
+	                        th:text="${link.subject}">
+	                        Customer Support
+	                    </td>
+
+	                    <!-- ACTION BUTTONS -->
+	                    <td class="px-6 py-4">
+	                        <div class="flex items-center justify-center gap-2 flex-wrap">
+
+	                            <!-- CONTACT -->
+	                            <a th:href="${link.url}"
+	                               target="_blank"
+	                               rel="noopener noreferrer"
+	                               class="inline-flex items-center gap-2 px-3 py-2
+	                                      text-white bg-blue-600 hover:bg-blue-700
+	                                      rounded-lg font-medium transition">
+	                                <i class="fa-solid fa-envelope"></i>
+	                                Contact
+	                            </a>
+
+	                            <!-- UPDATE -->
+	                            <a th:href="@{/tech/clientContact/update/{id}(id=${link.id})}"
+	                               class="inline-flex items-center gap-2 px-3 py-2
+	                                      text-white bg-amber-500 hover:bg-amber-600
+	                                      rounded-lg font-medium transition">
+	                                <i class="fa-solid fa-pen-to-square"></i>
+	                                Update
+	                            </a>
+
+	                            <!-- DELETE -->
+	                            <form th:action="@{/tech/clientContact/delete/{id}(id=${link.id})}"
+	                                  method="post"
+	                                  onsubmit="return confirm('Are you sure you want to delete this contact?');">
+
+	                                <button type="submit"
+	                                        class="inline-flex items-center gap-2 px-3 py-2
+	                                               text-white bg-red-600 hover:bg-red-700
+	                                               rounded-lg font-medium transition">
+	                                    <i class="fa-solid fa-trash"></i>
+	                                    Delete
+	                                </button>
+
+	                            </form>
+
+	                        </div>
+	                    </td>
+
+	                </tr>
+
+	                <!-- EMPTY STATE -->
+	                <tr th:if="${#lists.isEmpty(links)}">
+	                    <td colspan="4" class="px-6 py-10 text-center text-gray-500">
+	                        No contact links available.
+	                    </td>
+	                </tr>
+
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+
+ 
+
+</main>
+
+    </div>
+
+    <script>
+      
+    </script>
+
+</body>
+
+</html>

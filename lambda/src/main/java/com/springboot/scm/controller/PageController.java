@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.springboot.scm.entities.Live;
+import com.springboot.scm.entities.OurAims;
 import com.springboot.scm.entities.Advertisements;
+import com.springboot.scm.entities.ClientContact;
 import com.springboot.scm.entities.SlidingText;
 import com.springboot.scm.entities.SocialMediaUrls;
 import com.springboot.scm.entities.User;
@@ -26,7 +26,9 @@ import com.springboot.scm.helpers.MessageType;
 import com.springboot.scm.helpers.UserAlreadyExistsException;
 import com.springboot.scm.services.LiveService;
 import com.springboot.scm.services.OpeningService;
+import com.springboot.scm.services.OurAimsService;
 import com.springboot.scm.services.AdvertisementsService;
+import com.springboot.scm.services.ClientContactService;
 import com.springboot.scm.services.SlidingTextService;
 import com.springboot.scm.services.SocialMediaUrlsService;
 import com.springboot.scm.services.UserService;
@@ -56,6 +58,12 @@ public class PageController {
 	@Autowired
 	private LiveService liveService;
 	
+	@Autowired
+	private ClientContactService clientContactService;
+	
+	@Autowired
+	private OurAimsService ourAimsService;
+	
 	@GetMapping("/")
 	public String index() {
 		
@@ -64,6 +72,7 @@ public class PageController {
 	}
 	
 @RequestMapping("/home")
+
 public String homePage(
 						
 						@RequestParam(value="page",defaultValue="0") int page,
@@ -121,15 +130,17 @@ public String aboutPage() {
 	return"about";
 }
 @RequestMapping("/ourAims")
-public String servicePage() {
-	
-	
-	return"companyAim/ourAims";
+public String ourAimsPage(Model model) {
+List<OurAims>ourAimsList=	ourAimsService.getAllOurAims();
+	model.addAttribute("ourAimsList",ourAimsList);
+	return"/ourAims";
 }
 
 @RequestMapping("/contact")
-public String contactPage() {
+public String contactPage(Model model) {
 	
+	List<ClientContact>contact=clientContactService.getAllClientContact();
+	model.addAttribute("links",contact);
 	
 	return"contact";    
 }

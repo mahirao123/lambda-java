@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+			<div class="max-w-4xl mx-auto">
+
+			    <div class="mb-6">
+			        <a th:href="@{/finance/invoices}"
+			           class="text-sm text-blue-600 hover:underline">
+			            ← Back to Invoices
+			        </a>
+			        <h1 class="text-2xl font-bold text-slate-800 mt-3"
+			            th:text="${invoice.id == null ? 'Create Invoice' : 'Edit Invoice'}">
+			            Create Invoice
+			        </h1>
+			    </div>
+
+			    <div class="bg-white rounded-xl shadow-sm p-6">
+			        <form th:action="@{/finance/invoices/save}"
+			              th:object="${invoice}"
+			              method="post"
+			              class="space-y-6">
+
+			            <input type="hidden" th:field="*{id}"/>
+
+			            <section>
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Client Information
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Client Name *
+			                        </label>
+			                        <input type="text" th:field="*{clientName}"
+			                               required maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Client Email
+			                        </label>
+			                        <input type="email" th:field="*{clientEmail}"
+			                               maxlength="150"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Client Phone
+			                        </label>
+			                        <input type="tel" th:field="*{clientPhone}"
+			                               maxlength="20"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Invoice Status *
+			                        </label>
+			                        <select th:field="*{status}" required
+			                                class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+			                            <option value="">Select Status</option>
+			                            <option th:each="status : ${invoiceStatuses}"
+			                                    th:value="${status}"
+			                                    th:text="${status}">
+			                            </option>
+			                        </select>
+			                    </div>
+			                </div>
+
+			                <div class="mt-5">
+			                    <label class="block text-sm font-medium mb-2">
+			                        Client Address
+			                    </label>
+			                    <textarea th:field="*{clientAddress}" rows="3"
+			                              class="w-full rounded-lg border border-slate-300 px-4 py-3"></textarea>
+			                </div>
+			            </section>
+
+			            <section class="border-t pt-5">
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Invoice Dates
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Invoice Date *
+			                        </label>
+			                        <input type="date" th:field="*{invoiceDate}"
+			                               required
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Due Date *
+			                        </label>
+			                        <input type="date" th:field="*{dueDate}"
+			                               required
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+			                </div>
+			            </section>
+
+			            <section class="border-t pt-5">
+			                <h2 class="font-semibold text-slate-800 mb-4">
+			                    Invoice Amount
+			                </h2>
+
+			                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Subtotal (₹) *
+			                        </label>
+			                        <input type="number" th:field="*{subtotal}"
+			                               min="0" step="0.01" required
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Tax Amount (₹)
+			                        </label>
+			                        <input type="number" th:field="*{taxAmount}"
+			                               min="0" step="0.01"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+
+			                    <div>
+			                        <label class="block text-sm font-medium mb-2">
+			                            Discount (₹)
+			                        </label>
+			                        <input type="number" th:field="*{discount}"
+			                               min="0" step="0.01"
+			                               class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                    </div>
+			                </div>
+			                <p class="text-xs text-slate-500 mt-2">
+			                    The server should calculate and validate the final invoice total.
+			                </p>
+			            </section>
+
+			            <section class="border-t pt-5">
+			                <label class="block text-sm font-medium mb-2">
+			                    Notes
+			                </label>
+			                <textarea th:field="*{notes}" rows="3"
+			                          class="w-full rounded-lg border border-slate-300 px-4 py-3"
+			                          placeholder="Additional invoice notes..."></textarea>
+			            </section>
+
+			            <div class="flex justify-end gap-3 border-t pt-5">
+			                <a th:href="@{/finance/invoices}"
+			                   class="px-5 py-2.5 rounded-lg border border-slate-300">
+			                    Cancel
+			                </a>
+			                <button type="submit"
+			                        class="px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+			                    Save Invoice
+			                </button>
+			            </div>
+
+			        </form>
+			    </div>
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

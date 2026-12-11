@@ -1,6 +1,7 @@
 package com.springboot.scm.forms;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,10 @@ public class ComplainForm {
 	@NotBlank(message = " Form link is required")
 	private String complainUrl;
 	
-	@NotBlank(message = "Result link is required")
+	@Pattern(
+		    regexp = "^(https?://)([\\w-]+\\.)+[\\w-]+(:\\d+)?(/[^\\s]*)?$",
+		    message = "Please enter a valid HTTP/HTTPS URL"
+		)
 	private String complainResultUrl;
 
 }

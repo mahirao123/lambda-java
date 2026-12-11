@@ -14,7 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 import com.springboot.scm.employeeImpl.EmployeeSecurityUserDetailService;
-import com.springboot.scm.impl.SecurityCostomUserDetailService;
+import com.springboot.scm.services.impl.SecurityCostomUserDetailService;
 
 @Configuration
 public class SecurityConfig {
@@ -163,7 +163,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasRole("MANAGER");
+                        .hasAnyRole("MANAGER","TECH");
             })
 
             .formLogin(login -> {
@@ -228,7 +228,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("EDITOR","MANAGER","HR","ADMIN");
+                        .hasAnyRole("EDITOR","MANAGER","TECH","HR","ADMIN");
             })
 
             .formLogin(login -> {
@@ -292,7 +292,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("PODCASTER","ANCHOR","MANAGER","HR","ADMIN");
+                        .hasAnyRole("PODCASTER","ANCHOR","MANAGER","HR","TECH","ADMIN");
             })
 
             .formLogin(login -> {
@@ -356,7 +356,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("FINANCE","ADMIN");
+                        .hasAnyRole("FINANCE","ADMIN","TECH");
             })
 
             .formLogin(login -> {
@@ -420,7 +420,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("SOCIAL_MEADIA","ADMIN");
+                        .hasAnyRole("SOCIAL_MEADIA","TECH","ADMIN");
             })
 
             .formLogin(login -> {
@@ -458,6 +458,11 @@ public class SecurityConfig {
 
         return http.build();
     }
+    
+    // ==============================
+    // COMMON USER SECURITY
+    // ==============================
+  
 
     // ==============================
     // EMPLOYEE SECURITY
@@ -492,14 +497,15 @@ public class SecurityConfig {
                                 
                         		"ADMIN",
                                 "HR",
+                                "TECH",
                                 "PODCASTER",
-                                "SOCIAL_MEDIA",
+                                "SOCIALMEDIA",
                                 "EDITOR",
                                 "OTHER",
                                 "SALES",
                                 "FINANCE",
                                 "MANAGER",                             
-                                "CUSTOMER_CARE");
+                                "CUSTOMERCARE");
             })
 
             .formLogin(login -> {
@@ -539,12 +545,9 @@ public class SecurityConfig {
         return http.build();
     }
 
+  
     // ==============================
-    // COMMON USER SECURITY
-    // ==============================
-    
-    // ==============================
-    // ADMIN SECURITY
+    // HR SECURITY
     // ==============================
     @Bean
     @Order(8)
@@ -567,7 +570,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("HR","MANAGER","ADMIN");
+                        .hasAnyRole("HR","MANAGER","TECH","ADMIN");
             })
 
             .formLogin(login -> {
@@ -605,10 +608,134 @@ public class SecurityConfig {
 
         return http.build();
     }
+    // ==============================
+    // TECH SUPPORT SECURITY
+    // ==============================
+    @Bean
+    @Order(9)
+    SecurityFilterChain techSupportSecurity(
+    		HttpSecurity http)
+    				throws Exception {
+    	
+    	http
+    	.csrf(csrf -> csrf
+    			.csrfTokenRepository(
+    					CookieCsrfTokenRepository.withHttpOnlyFalse()
+    					)
+    			)
+    	.securityMatcher("/tech/**")
+    	
+    	.authorizeHttpRequests(auth -> {
+    		
+    		auth.requestMatchers(
+    				"/employee/login")
+    		.permitAll();
+    		
+    		auth.anyRequest()
+    		.hasAnyRole("TECH","HR","MANAGER","ADMIN");
+    	})
+    	
+    	.formLogin(login -> {
+    		
+    		login.loginPage(
+    				"/employee/login");
+    		
+    		login.loginProcessingUrl(
+    				"/employee/authenticate");
+    		
+    		login.successHandler(
+    				successHandler);
+    		
+    		login.failureUrl(
+    				"/employee/login?error=true");
+    		
+    		login.usernameParameter(
+    				"email");
+    		
+    		login.passwordParameter(
+    				"password");
+    	})
+    	
+    	.logout(logout -> {
+    		
+    		logout.logoutUrl(
+    				"/employee/logout");
+    		
+    		logout.logoutSuccessUrl(
+    				"/employee/login?logout=true");
+    	})
+    	
+    	.csrf(
+    			AbstractHttpConfigurer::disable);
+    	
+    	return http.build();
+    }
+   
+    // CUSTOMER CARE SECURITY
+    // ==============================
+    @Bean
+    @Order(10)
+    SecurityFilterChain customerCareSecurity(
+    		HttpSecurity http)
+    				throws Exception {
+    	
+    	http
+    	.csrf(csrf -> csrf
+    			.csrfTokenRepository(
+    					CookieCsrfTokenRepository.withHttpOnlyFalse()
+    					)
+    			)
+    	.securityMatcher("/customercare/**")
+    	
+    	.authorizeHttpRequests(auth -> {
+    		
+    		auth.requestMatchers(
+    				"/employee/login")
+    		.permitAll();
+    		
+    		auth.anyRequest()
+    		.hasAnyRole("CUSTOMERCARE","TECH","HR","MANAGER","ADMIN","FINANCE");
+    	})
+    	
+    	.formLogin(login -> {
+    		
+    		login.loginPage(
+    				"/employee/login");
+    		
+    		login.loginProcessingUrl(
+    				"/employee/authenticate");
+    		
+    		login.successHandler(
+    				successHandler);
+    		
+    		login.failureUrl(
+    				"/employee/login?error=true");
+    		
+    		login.usernameParameter(
+    				"email");
+    		
+    		login.passwordParameter(
+    				"password");
+    	})
+    	
+    	.logout(logout -> {
+    		
+    		logout.logoutUrl(
+    				"/employee/logout");
+    		
+    		logout.logoutSuccessUrl(
+    				"/employee/login?logout=true");
+    	})
+    	
+    	.csrf(
+    			AbstractHttpConfigurer::disable);
+    	
+    	return http.build();
+    }
 
     
 @Bean
-@Order(9)
+@Order(11)
 SecurityFilterChain commonSecurity(
         HttpSecurity http)
         throws Exception {

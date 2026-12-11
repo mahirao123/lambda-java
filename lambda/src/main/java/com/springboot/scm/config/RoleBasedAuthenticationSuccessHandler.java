@@ -53,12 +53,20 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
                         "/hr/dashboard");
                 return;
             }
+            
+            // EMPLOYEE TECH SUPPORT Redirect
+            if (role.equals("ROLE_TECH")) {
+            	
+            	response.sendRedirect(
+            			"/tech/dashboard");
+            	return;
+            }
 
             // Customer care Redirect
-            if (role.equals("ROLE_CUSTOMER_CARE")) {
+            if (role.equals("ROLE_CUSTOMERCARE")) {
 
                 response.sendRedirect(
-                        "/employee/customerCare/dashboard");
+                        "/customercare/dashboard");
                 return;
             }
             
@@ -87,7 +95,7 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
                 return;
             }
 
-            // SUPPORT Redirect
+            // PODCASTER Redirect
             if (role.equals("ROLE_PODCASTER")) {
 
                 response.sendRedirect(
@@ -95,7 +103,7 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
                 return;
             }
             
-            // SUPPORT Redirect
+            // ANCHOR Redirect
             if (role.equals("ROLE_ANCHOR")) {
             	
             	response.sendRedirect(

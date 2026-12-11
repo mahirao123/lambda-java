@@ -37,6 +37,26 @@ lang="en">
         <!-- Main Content -->
         <main
             class="flex-1 px-4 md:ml-64 transition-all duration-300">
+			
+			<!-- PAGE INTRO -->
+			<section class="flex flex-col justify-between gap-4
+			                rounded-2xl bg-blue-600 from-gray-900
+			                to-gray-700 p-6 text-white md:flex-row
+			                md:items-center mb-2">
+
+			    <div>
+			        <h3 class="text-xl font-bold md:text-2xl">
+			            Hr Dashboard
+			        </h3>
+
+			        <p class="mt-2 text-sm text-gray-300">
+			           Important add and view section for Hr department
+			        </p>
+			    </div>
+
+
+			</section>
+
 
 			<div class="grid grid-cols-1  lg:grid-cols-4 gap-6">
 
@@ -86,6 +106,38 @@ lang="en">
 				</a>
 				
 
+				
+				<a 
+				data-th-href="@{'/tech/clientContact/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add ClientContact Url</h3>	
+					
+				</a>
+				
+
+				
+				<a 
+				data-th-href="@{'/tech/clientContact/view'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View ClientContact Urls</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/ourAims/save'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">add OurAims</h3>	
+					
+				</a>
+				
+				<a 
+				data-th-href="@{'/tech/ourAims/view'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View OurAims</h3>	
+					
+				</a>
+				
+
 			</div>
 
         </main>
@@ -93,7 +145,7 @@ lang="en">
     </div>
 
     <script>
-        console.log("HR Dashboard Loaded");
+  
     </script>
 
 </body>

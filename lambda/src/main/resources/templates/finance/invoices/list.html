@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+			
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Invoices</h1>
+                    <p class="text-sm text-slate-500 mt-1">Manage client invoices and due dates.</p>
+                </div>
+                <a th:href="@{/finance/invoices/add}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg">
+                    + Create Invoice
+                </a>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input id="searchInput" type="text"
+                           placeholder="Search client, email or phone..."
+                           class="border rounded-lg px-4 py-3">
+                    <select id="statusFilter" class="border rounded-lg px-4 py-3 bg-white">
+                        <option value="">All Statuses</option>
+                        <option value="DRAFT">Draft</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="PAID">Paid</option>
+                        <option value="OVERDUE">Overdue</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                    <button type="button" id="resetButton"
+                            class="rounded-lg border border-slate-300 px-4 py-3 hover:bg-slate-50">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
+                        <tr>
+                            <th class="px-5 py-4">Invoice ID</th>
+                            <th class="px-5 py-4">Client</th>
+                            <th class="px-5 py-4">Invoice Date</th>
+                            <th class="px-5 py-4">Due Date</th>
+                            <th class="px-5 py-4">Subtotal</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                        <tr th:each="invoice : ${invoices}"
+                            class="invoice-row hover:bg-slate-50"
+                            th:attr="data-search=${invoice.clientName + ' ' + (invoice.clientEmail != null ? invoice.clientEmail : '') + ' ' + (invoice.clientPhone != null ? invoice.clientPhone : '')},
+                                     data-status=${invoice.status}">
+                            <td class="px-5 py-4 font-medium"
+                                th:text="${invoice.id}">1</td>
+                            <td class="px-5 py-4">
+                                <div class="font-semibold text-slate-800" th:text="${invoice.clientName}">Client</div>
+                                <div class="text-xs text-slate-500" th:text="${invoice.clientEmail}">email</div>
+                            </td>
+                            <td class="px-5 py-4"
+                                th:text="${invoice.invoiceDate != null ? #temporals.format(invoice.invoiceDate, 'dd MMM yyyy') : '—'}">Date</td>
+                            <td class="px-5 py-4"
+                                th:text="${invoice.dueDate != null ? #temporals.format(invoice.dueDate, 'dd MMM yyyy') : '—'}">Date</td>
+                            <td class="px-5 py-4 font-semibold"
+                                th:text="${'₹ ' + #numbers.formatDecimal(invoice.subtotal, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</td>
+                            <td class="px-5 py-4">
+                                <span th:text="${invoice.status}"
+                                      class="px-2.5 py-1 rounded-full text-xs bg-slate-100 text-slate-700">Status</span>
+                            </td>
+                            <td class="px-5 py-4">
+                                <a th:href="@{/finance/invoices/edit/{id}(id=${invoice.id})}"
+                                   class="text-blue-600 hover:underline font-medium">Edit</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(invoices)}">
+                            <td colspan="7" class="text-center py-10 text-slate-500">No invoices found.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyMessage" class="hidden text-center py-8 text-slate-500">
+                    No matching invoices found.
+                </div>
+            </div>
+        </div>
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

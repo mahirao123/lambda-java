@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+				<div class="max-w-4xl mx-auto">
+
+				    <div class="mb-6">
+				        <h1 class="text-2xl font-bold">
+				            <span th:if="${transaction.id == null}">Add Transaction</span>
+				            <span th:unless="${transaction.id == null}">Update Transaction</span>
+				        </h1>
+				        <p class="text-sm text-slate-500">
+				            Record Gen-Z CM income and expenses.
+				        </p>
+				    </div>
+
+				    <form th:action="@{/finance/transactions/save}"
+				          th:object="${transaction}"
+				          method="post"
+				          class="bg-white rounded-xl shadow p-6 space-y-5">
+
+				        <input type="hidden" th:field="*{id}">
+				        <input type="hidden" th:field="*{transactionId}">
+
+				        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Transaction Description *
+				                </label>
+				                <input type="text"
+				                       th:field="*{description}"
+				                       required maxlength="255"
+				                       placeholder="Advertisement payment"
+				                       class="w-full border rounded-lg p-3">
+				                <p th:errors="*{description}"
+				                   class="text-red-600 text-xs"></p>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Amount (₹) *
+				                </label>
+				                <input type="number"
+				                       th:field="*{amount}"
+				                       min="0.01" step="0.01"
+				                       required
+				                       class="w-full border rounded-lg p-3">
+				                <p th:errors="*{amount}"
+				                   class="text-red-600 text-xs"></p>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Transaction Type *
+				                </label>
+				                <select th:field="*{type}"
+				                        required
+				                        class="w-full border rounded-lg p-3">
+				                    <option value="">Select Type</option>
+				                    <option th:each="type : ${transactionTypes}"
+				                            th:value="${type}"
+				                            th:text="${type}">
+				                    </option>
+				                </select>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Category *
+				                </label>
+				                <select th:field="*{category.id}"
+				                        required
+				                        class="w-full border rounded-lg p-3">
+				                    <option value="">Select Category</option>
+				                    <option th:each="category : ${categories}"
+				                            th:value="${category.id}"
+				                            th:text="${category.name}"
+				                            th:disabled="${!category.enabled}">
+				                    </option>
+				                </select>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Transaction Date *
+				                </label>
+				                <input type="date"
+				                       th:field="*{transactionDate}"
+				                       required
+				                       class="w-full border rounded-lg p-3">
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Payment Method
+				                </label>
+				                <select th:field="*{paymentMethod}"
+				                        class="w-full border rounded-lg p-3">
+				                    <option value="">Select Method</option>
+				                    <option th:each="method : ${paymentMethods}"
+				                            th:value="${method}"
+				                            th:text="${method}">
+				                    </option>
+				                </select>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Transaction Status
+				                </label>
+				                <select th:field="*{status}"
+				                        class="w-full border rounded-lg p-3">
+				                    <option th:each="status : ${transactionStatuses}"
+				                            th:value="${status}"
+				                            th:text="${status}">
+				                    </option>
+				                </select>
+				            </div>
+
+				            <div>
+				                <label class="block text-sm font-medium mb-2">
+				                    Reference Number
+				                </label>
+				                <input type="text"
+				                       th:field="*{referenceNumber}"
+				                       class="w-full border rounded-lg p-3"
+				                       placeholder="Bank / UPI reference">
+				            </div>
+
+				            <div class="md:col-span-2">
+				                <label class="block text-sm font-medium mb-2">
+				                    Remarks
+				                </label>
+				                <textarea th:field="*{remarks}"
+				                          rows="4"
+				                          class="w-full border rounded-lg p-3"
+				                          placeholder="Additional information">
+				                </textarea>
+				            </div>
+
+				        </div>
+
+				        <div class="flex justify-end gap-3 pt-4 border-t">
+
+				            <a th:href="@{/finance/transactions}"
+				               class="px-5 py-3 rounded-lg border">
+				                Cancel
+				            </a>
+
+				            <button type="submit"
+				                    class="px-6 py-3 rounded-lg bg-red-600 text-white hover:bg-red-700">
+				                Save Transaction
+				            </button>
+
+				        </div>
+
+				    </form>
+
+				</div>
+
+
+
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

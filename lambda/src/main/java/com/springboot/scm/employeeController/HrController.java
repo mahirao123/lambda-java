@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,18 +20,23 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.springboot.scm.employeeEntities.EmployeeDetails;
 import com.springboot.scm.employeeServices.EmployeeService;
 import com.springboot.scm.entities.Complain;
 import com.springboot.scm.entities.Opening;
+import com.springboot.scm.entities.OurAims;
 import com.springboot.scm.entities.Podcast;
 import com.springboot.scm.entities.Advertisements;
+import com.springboot.scm.entities.ClientContact;
 import com.springboot.scm.forms.ComplainForm;
 import com.springboot.scm.forms.EmployeeSearchForm;
 import com.springboot.scm.forms.OpeningForm;
+import com.springboot.scm.forms.OurAimsForm;
 import com.springboot.scm.forms.PodcastForm;
 import com.springboot.scm.forms.AdvertisementsForm;
+import com.springboot.scm.forms.ClientContactForm;
 import com.springboot.scm.helpers.AppConstants;
 import com.springboot.scm.helpers.Message;
 import com.springboot.scm.helpers.MessageType;
@@ -39,8 +45,10 @@ import com.springboot.scm.helpers.UserAlreadyExistsException;
 import com.springboot.scm.services.ComplainService;
 import com.springboot.scm.services.ImageService;
 import com.springboot.scm.services.OpeningService;
+import com.springboot.scm.services.OurAimsService;
 import com.springboot.scm.services.PodcastService;
 import com.springboot.scm.services.AdvertisementsService;
+import com.springboot.scm.services.ClientContactService;
 import com.springboot.scm.validator.CreateGroup;
 import com.springboot.scm.validator.UpdateGroup;
 
@@ -67,7 +75,15 @@ public class HrController {
 	@Autowired
 	private PodcastService podcastService;
 	
+	@Autowired
+	private ClientContactService clientContactService;
+	
+	@Autowired
+	private OurAimsService ourAimsService;
+	
 	Page<EmployeeDetails> employeePage;
+	
+	
 	
 	@RequestMapping("/dashboard")
 	public String hrDashboard(Model model) {
@@ -518,6 +534,8 @@ public class HrController {
 	
 	}
 
-
-
+	
+	
+	
+	
 }

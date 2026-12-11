@@ -1,0 +1,116 @@
+<div th:fragment="itSupportSidebar">
+
+<!-- Overlay -->
+<div id="sidebarOverlay"
+     class="fixed inset-0 z-[55] hidden bg-black/50 md:hidden"
+     onclick="toggleSidebar()">
+</div>
+
+<!-- Sidebar -->
+<aside id="sidebar"
+       class="fixed top-0 left-0 z-[60]
+              h-screen w-[260px]
+              overflow-y-auto p-5
+              bg-gray-900
+              transform -translate-x-full
+              transition-transform duration-300 ease-in-out
+              md:translate-x-0">
+
+    <div class="flex items-center justify-between mb-9">
+        <a data-th-href="@{'/tech/dashboard'}"
+           class="flex items-center gap-3 text-white no-underline">
+
+            <div class="flex h-11 w-11 items-center justify-center
+                        rounded-xl bg-red-600 text-xl font-bold">
+                <img class="brand-logo"
+				th:src="@{/images/raj.jpeg}">
+            </div>
+
+            <div>
+                <h1 class="text-lg font-bold leading-tight">Gen-Z CM</h1>
+				<p class="text-xs text-gray-400">Tech Support</p>
+            </div>
+        </a>
+
+        <button type="button"
+                onclick="toggleSidebar()"
+                class="md:hidden text-gray-300"
+                aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+    </div>
+
+    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider
+              text-gray-500">
+        Main Menu
+    </p>
+
+    <nav class="space-y-2">
+
+        <a th:href="@{/tech/dashboard}"
+           class="sidebar-link active">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a data-th-href="@{'/employee/profile'}" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Profile</span>
+        </a>
+
+        <a  data-th-href="@{'/hr/employeeList'}" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Employees</span>
+        </a>
+        <a th:href="@{'/employee/id-card/'+${loggedInEmployee.employeeId}}" class="sidebar-link">
+            <i class="fa-solid fa-newspaper"></i>
+            <span>ID Card</span>
+        </a>
+
+    </nav>
+
+    <p class="mb-3 mt-9 px-3 text-xs font-semibold uppercase
+              tracking-wider text-gray-500">
+        Account
+    </p>
+
+    <nav class="space-y-2">
+
+
+        <a th:href="@{/}" class="sidebar-link">
+            <i class="fa-solid fa-globe"></i>
+            <span>Visit Website</span>
+        </a>
+
+		
+		<a
+		    data-th-href="@{'/employee/password/reset/'+${loggedInEmployee.employeeId}}"
+		    class="sidebar-link flex items-center p-2
+		           text-gray-900 rounded-lg
+		           text-white
+		           hover:bg-red-700
+		           dark:hover:bg-gray-700">
+
+		    <i class="fa-solid fa-right-from-bracket"></i>
+
+		    <span class="flex-1 ms-3 whitespace-nowrap">
+		        Reset Password
+		    </span>
+
+		</a>
+		
+		<a
+		    data-th-href="@{'/employee/logout'}"
+			class="sidebar-link w-full border-0 bg-transparent
+			           text-left cursor-pointer">
+			<i class="fa-solid fa-right-from-bracket"></i>
+			<span>Logout</span>
+
+		</a>
+
+    </nav>
+
+</aside>
+
+
+</div>

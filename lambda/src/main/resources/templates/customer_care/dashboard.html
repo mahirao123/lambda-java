@@ -1,1 +1,85 @@
-customer care dashboard
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | CustomerCare' : 'CustomerCare'}">
+        CustomerCare
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_CUSTOMERCARE'}"> 
+		<div th:replace="~{customer_care/sidebar :: customerCareSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_CUSTOMERCARE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+			
+			<!-- PAGE INTRO -->
+			<section class="flex flex-col justify-between gap-4
+			                rounded-2xl bg-blue-500 
+			                to-gray-700 p-6 text-white md:flex-row
+			                md:items-center mb-2">
+
+			    <div>
+			        <h3 class="text-xl font-bold md:text-2xl">
+			            Customer Care Department Dashboard
+			        </h3>
+
+			        <p class="mt-2 text-sm text-gray-300">
+			           Important add and view section for Customer Care Department
+			        </p>
+			    </div>
+
+
+			</section>
+
+			
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+			    <a 
+				data-th-href="@{'/customercare/contactComplainResult'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">List Contact Complain</h3>	
+					
+			    </a>
+				
+
+
+			</div>
+
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

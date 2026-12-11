@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+			<div class="max-w-3xl mx-auto">
+
+			    <div class="mb-6">
+			        <a th:href="@{/finance/payments}"
+			           class="text-sm text-blue-600 hover:underline">
+			            ← Back to Payments
+			        </a>
+			        <h1 class="text-2xl font-bold text-slate-800 mt-3"
+			            th:text="${payment.id == null ? 'Record Payment' : 'Edit Payment'}">
+			            Record Payment
+			        </h1>
+			    </div>
+
+			    <div class="bg-white rounded-xl shadow-sm p-6">
+			        <form th:action="@{/finance/payments/save}"
+			              th:object="${payment}"
+			              method="post"
+			              class="space-y-5">
+
+			            <input type="hidden" th:field="*{id}"/>
+
+					<div>
+					    <label class="block text-sm font-medium mb-2">
+					        Payment Type *
+					    </label>
+					
+					    <select th:field="*{paymentType}"
+					            id="paymentType"
+					            required
+					            class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+					
+					        <option value="">Select Payment Type</option>
+					
+					        <option value="CUSTOMER_RECEIPT">
+					            Customer Receipt
+					        </option>
+					
+					        <option value="VENDOR_PAYMENT">
+					            Vendor Payment
+					        </option>
+					
+					    </select>
+					</div>
+					
+					<div id="invoiceSection" class="hidden">
+
+					    <label class="block text-sm font-medium mb-2">
+					        Customer Invoice *
+					    </label>
+
+					    <select th:field="*{invoice.id}"
+					            id="invoiceId"
+					            class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+
+					        <option value="">Select Invoice</option>
+
+					        <option th:each="invoice : ${invoices}"
+					                th:value="${invoice.id}"
+					                th:text="${invoice.clientName + ' - ' + invoice.invoiceNumber}">
+					        </option>
+
+					    </select>
+
+					    <p th:if="${#lists.isEmpty(invoices)}"
+					       class="text-red-600 text-sm mt-2">
+					        No customer invoices available. Please create an invoice first.
+					    </p>
+
+					</div>
+					
+					<div id="vendorSection" class="hidden">
+					
+					    <label class="block text-sm font-medium mb-2">
+					        Vendor *
+					    </label>
+					
+					    <select th:field="*{vendor.id}"
+					            id="vendorId"
+					            class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+					
+					        <option value="">Select Vendor</option>
+					
+					        <option th:each="vendor : ${vendors}"
+					                th:value="${vendor.id}"
+					                th:text="${vendor.vendorName}">
+					        </option>
+					
+					    </select>
+					</div>
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Amount (₹) *
+			                </label>
+			                <input type="number" th:field="*{amount}"
+			                       min="0.01" step="0.01" required
+			                       class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			            </div>
+
+			            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			                <div>
+			                    <label class="block text-sm font-medium mb-2">
+			                        Payment Date *
+			                    </label>
+			                    <input type="date" th:field="*{paymentDate}"
+			                           required
+			                           class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			                </div>
+
+			                <div>
+			                    <label class="block text-sm font-medium mb-2">
+			                        Payment Method *
+			                    </label>
+			                    <select th:field="*{paymentMethod}" required
+			                            class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+			                        <option value="">Select Method</option>
+			                        <option th:each="method : ${paymentMethods}"
+			                                th:value="${method}"
+			                                th:text="${method}">
+			                        </option>
+			                    </select>
+			                </div>
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Payment Status *
+			                </label>
+			                <select th:field="*{status}" required
+			                        class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white">
+			                    <option value="">Select Status</option>
+			                    <option th:each="status : ${paymentStatuses}"
+			                            th:value="${status}"
+			                            th:text="${status}">
+			                    </option>
+			                </select>
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Transaction Reference
+			                </label>
+			                <input type="text" th:field="*{transactionReference}"
+			                       maxlength="150"
+			                       placeholder="UPI / NEFT / Bank reference"
+			                       class="w-full rounded-lg border border-slate-300 px-4 py-3">
+			            </div>
+
+			            <div>
+			                <label class="block text-sm font-medium mb-2">
+			                    Remarks
+			                </label>
+			                <textarea th:field="*{remarks}" rows="3"
+			                          class="w-full rounded-lg border border-slate-300 px-4 py-3"></textarea>
+			            </div>
+
+			            <div class="flex justify-end gap-3 border-t pt-5">
+			                <a th:href="@{/finance/payments}"
+			                   class="px-5 py-2.5 rounded-lg border border-slate-300">
+			                    Cancel
+			                </a>
+			                <button type="submit"
+			                        class="px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+			                    Save Payment
+			                </button>
+			            </div>
+
+			        </form>
+			    </div>
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

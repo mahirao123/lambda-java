@@ -1,21 +1,93 @@
 <!DOCTYPE html>
-<html 
-data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
-lang="en">
+<html
+    data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+    lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>services Page</title>
-
+    <title>Our Aims</title>
 </head>
-<body>
-    <div id="content">This is services page
-		<div th:replace="~{navbar :: navbar}">
-		</div>	
-		
-	</div>
-    
 
+<body>
+
+<div id="content">
+
+    <!-- NAVBAR -->
+    <div th:replace="~{navbar :: navbar}"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- PAGE HEADING -->
+        <div class="mb-6 bg-blue-300 rounded-full p-3 text-white">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
+                Our Aims
+            </h2>
+
+            <p class="text-sm text-white-500 mt-1">
+                Explore our aims and objectives.
+            </p>
+        </div>
+
+		<!-- IMAGE GRID -->
+		<div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+
+		    <!-- DYNAMIC IMAGE CARDS -->
+		    <div th:each="aim, status : ${ourAimsList}">
+
+		        <!-- IMAGE CONTAINER -->
+		        <div class="w-200 h-100 p-2">
+
+		            <!-- DATABASE IMAGE WITH NEW TAB -->
+		            <a th:if="${aim.ourAimsUrl != null and !#strings.isEmpty(aim.ourAimsUrl)}"
+		               th:href="${aim.ourAimsUrl}"
+		               target="_blank"
+		               rel="noopener noreferrer"
+		               th:title="'View ' + ${aim.title}">
+
+		                <img th:src="${aim.ourAimsUrl}"
+		                     th:alt="${aim.title}"
+		                     class="w-full h-full object-contain cursor-pointer
+		                            hover:scale-105 transition-transform duration-300">
+
+		            </a>
+
+					<!-- TITLE -->
+					<h3 th:text="${aim.title}"
+					    class="text-lg text-center bg-gray-200 rounded-half font-semibold mt-3 text-gray-800 dark:text-white">
+					    Our Aims
+					</h3>
+					
+		            <!-- EMPTY IMAGE -->
+		            <div th:unless="${aim.ourAimsUrl != null and !#strings.isEmpty(aim.ourAimsUrl)}"
+		                 class="flex items-center justify-center w-full h-full bg-gray-100 rounded-lg">
+
+		                <i class="fa-solid fa-image text-5xl text-gray-400"></i>
+
+		            </div>
+
+		        </div>
+
+		    </div>
+
+		</div>
+
+</div>
+        <!-- EMPTY LIST MESSAGE -->
+        <div th:if="${#lists.isEmpty(ourAimsList)}"
+             class="text-center py-12 bg-white dark:bg-gray-800 rounded-xl shadow">
+
+            <i class="fa-solid fa-folder-open text-5xl text-gray-400"></i>
+
+            <p class="mt-3 text-gray-500 dark:text-gray-300">
+                No aims available.
+            </p>
+
+        </div>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
 
 </body>
 </html>

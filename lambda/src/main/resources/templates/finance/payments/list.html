@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Payments</h1>
+                    <p class="text-sm text-slate-500 mt-1">Track payments received and made to vendors.</p>
+                </div>
+                <a th:href="@{/finance/payments/add}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg">
+                    + Record Payment
+                </a>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input id="searchInput" type="text"
+                           placeholder="Search reference, invoice or vendor..."
+                           class="border rounded-lg px-4 py-3">
+
+                    <select id="methodFilter" class="border rounded-lg px-4 py-3 bg-white">
+                        <option value="">All Payment Methods</option>
+                        <option th:each="method : ${paymentMethods}"
+                                th:value="${method}" th:text="${method}"></option>
+                    </select>
+
+                    <select id="statusFilter" class="border rounded-lg px-4 py-3 bg-white">
+                        <option value="">All Statuses</option>
+                        <option th:each="status : ${paymentStatuses}"
+                                th:value="${status}" th:text="${status}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
+                        <tr>
+                            <th class="px-5 py-4">Payment ID</th>
+                            <th class="px-5 py-4">Invoice / Vendor</th>
+                            <th class="px-5 py-4">Payment Date</th>
+                            <th class="px-5 py-4">Method</th>
+                            <th class="px-5 py-4">Reference</th>
+                            <th class="px-5 py-4">Amount</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100">
+                        <tr th:each="payment : ${payments}"
+                            class="payment-row hover:bg-slate-50"
+                            th:attr="data-search=${(payment.transactionReference != null ? payment.transactionReference : '') + ' ' + (payment.invoice != null ? payment.invoice.clientName : '') + ' ' + (payment.vendor != null ? payment.vendor.vendorName : '')},
+                                     data-method=${payment.paymentMethod},
+                                     data-status=${payment.status}">
+
+                            <td class="px-5 py-4 font-medium" th:text="${payment.id}">1</td>
+
+                            <td class="px-5 py-4">
+                                <div th:if="${payment.invoice != null}">
+                                    <span class="font-medium text-slate-800">Invoice</span>
+                                    <div class="text-xs text-slate-500"
+                                         th:text="${payment.invoice.clientName}">Client</div>
+                                </div>
+                                <div th:if="${payment.vendor != null}">
+                                    <span class="font-medium text-slate-800">Vendor</span>
+                                    <div class="text-xs text-slate-500"
+                                         th:text="${payment.vendor.vendorName}">Vendor</div>
+                                </div>
+                                <span th:if="${payment.invoice == null and payment.vendor == null}"
+                                      class="text-slate-500">General Payment</span>
+                            </td>
+
+                            <td class="px-5 py-4"
+                                th:text="${payment.paymentDate != null ? #temporals.format(payment.paymentDate, 'dd MMM yyyy') : '—'}">Date</td>
+
+                            <td class="px-5 py-4" th:text="${payment.paymentMethod}">UPI</td>
+
+                            <td class="px-5 py-4"
+                                th:text="${payment.transactionReference != null ? payment.transactionReference : '—'}">Reference</td>
+
+                            <td class="px-5 py-4 font-semibold"
+                                th:text="${'₹ ' + #numbers.formatDecimal(payment.amount, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</td>
+
+                            <td class="px-5 py-4">
+                                <span th:text="${payment.status}"
+                                      class="px-2.5 py-1 rounded-full text-xs bg-slate-100 text-slate-700">Status</span>
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <a th:href="@{/finance/payments/edit/{id}(id=${payment.id})}"
+                                   class="text-blue-600 hover:underline font-medium">Edit</a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(payments)}">
+                            <td colspan="8" class="text-center py-10 text-slate-500">
+                                No payments found.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emptyMessage" class="hidden text-center py-8 text-slate-500">
+                    No matching payments found.
+                </div>
+            </div>
+        </div>
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

@@ -78,13 +78,7 @@ public class EmployeeController {
     	return "employeeFile/login";
     }
     
- 
-    
-    @RequestMapping("/customerCare/dashboard")
-    public String customerCareDashboaed() {
-    	
-    	return "customer_care/dashboard";
-    }
+
     
     @RequestMapping("/manager/dashboard")
     public String managerDashboaed() {

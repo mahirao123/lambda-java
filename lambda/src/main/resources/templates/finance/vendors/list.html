@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | FinanceDepartment' : 'FinanceDepartment'}">
+        Finance Department
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_FINANCE'}"> 
+		<div th:replace="~{finance/sidebar :: financeSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+
+			
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Vendors</h1>
+                    <p class="text-sm text-slate-500 mt-1">Manage suppliers and business service providers.</p>
+                </div>
+                <a th:href="@{/finance/vendors/add}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg">
+                    + Add Vendor
+                </a>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input id="searchInput" type="text"
+                           placeholder="Search vendor, business, email or phone..."
+                           class="border rounded-lg px-4 py-3">
+
+                    <select id="statusFilter" class="border rounded-lg px-4 py-3 bg-white">
+                        <option value="">All Statuses</option>
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
+                        <tr>
+                            <th class="px-5 py-4">#</th>
+                            <th class="px-5 py-4">Vendor</th>
+                            <th class="px-5 py-4">Contact</th>
+                            <th class="px-5 py-4">GST Number</th>
+                            <th class="px-5 py-4">PAN Number</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100">
+                        <tr th:each="vendor, stat : ${vendors}"
+                            class="vendor-row hover:bg-slate-50"
+                            th:attr="data-search=${vendor.vendorName + ' ' + (vendor.businessName != null ? vendor.businessName : '') + ' ' + (vendor.email != null ? vendor.email : '') + ' ' + (vendor.phone != null ? vendor.phone : '')},
+                                     data-status=${vendor.enabled}">
+
+                            <td class="px-5 py-4" th:text="${stat.count}">1</td>
+
+                            <td class="px-5 py-4">
+                                <div class="font-semibold text-slate-800"
+                                     th:text="${vendor.vendorName}">Vendor</div>
+                                <div class="text-xs text-slate-500"
+                                     th:text="${vendor.businessName != null ? vendor.businessName : '—'}">Business</div>
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <div th:text="${vendor.email != null ? vendor.email : '—'}">Email</div>
+                                <div class="text-xs text-slate-500"
+                                     th:text="${vendor.phone != null ? vendor.phone : '—'}">Phone</div>
+                            </td>
+
+                            <td class="px-5 py-4"
+                                th:text="${vendor.gstNumber != null ? vendor.gstNumber : '—'}">GST</td>
+
+                            <td class="px-5 py-4"
+                                th:text="${vendor.panNumber != null ? vendor.panNumber : '—'}">PAN</td>
+
+                            <td class="px-5 py-4">
+                                <span th:text="${vendor.enabled ? 'Active' : 'Inactive'}"
+                                      th:classappend="${vendor.enabled} ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
+                                      class="px-2.5 py-1 rounded-full text-xs font-semibold">Active</span>
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <a th:href="@{/finance/vendors/edit/{id}(id=${vendor.id})}"
+                                   class="text-blue-600 hover:underline font-medium">Edit</a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(vendors)}">
+                            <td colspan="7" class="text-center py-10 text-slate-500">
+                                No vendors found.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emptyMessage" class="hidden text-center py-8 text-slate-500">
+                    No matching vendors found.
+                </div>
+            </div>
+        </div>
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

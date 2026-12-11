@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.springboot.scm.entities.ClientContact;
 
 @Repository
-public interface ClientContactrepo extends JpaRepository<ClientContact,String>{
+public interface ClientContactRepo extends JpaRepository<ClientContact,String>{
 
 }
