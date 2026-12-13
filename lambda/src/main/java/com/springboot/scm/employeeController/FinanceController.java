@@ -46,6 +46,9 @@ public class FinanceController {
 	
 	@Autowired
 	private  FinanceReportService financeReportService;
+	
+	@Autowired
+	private  FinanceBudgetUtilizationService budgetUtilizationService;
 
     // ================= DASHBOARD =================
 
@@ -75,6 +78,8 @@ public class FinanceController {
         model.addAttribute("monthlyExpenses",
                 dashboardService.getMonthlyExpenses());
 
+        model.addAttribute("budgetUtilization",budgetUtilizationService.getDepartmentWiseBudgetUtilization());
+        
         return "finance/dashboard";
     }
 

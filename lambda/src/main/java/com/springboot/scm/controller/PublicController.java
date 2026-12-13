@@ -179,6 +179,45 @@ public String ePaperCalendar(Model model) {
     return "client/epaper";
 }
 
+//=====================================================
+//COMMON EPAPER MODEL
+//=====================================================
+//@RequestMapping("/epaper")
+//private String loadEPaperPage(
+//     ContentCategory category,
+//     ContentSubCategory selectedSubCategory,
+//     Model model) {
+//
+// List<ContentSubCategory> subCategories =
+//         category.getSubCategories()
+//                 .stream()
+//                 .filter(ContentSubCategory::isEnable)
+//                 .toList();
+//
+// Map<Long, List<Article>> articleMap = new HashMap<>();
+//
+// for (ContentSubCategory subCategory : subCategories) {
+//
+//     List<Article> articles =
+//             articleService.getArticlesBySubCategory(subCategory.getId());
+//
+//     articleMap.put(
+//             subCategory.getId(),
+//             articles != null ? articles : Collections.emptyList()
+//     );
+// }
+//
+// List<ContentCategory> categories =
+//         categoryService.getAllCategoriesByDate();
+//
+// model.addAttribute("categories", categories);
+// model.addAttribute("category", category);
+// model.addAttribute("subCategories", subCategories);
+// model.addAttribute("selectedSubCategory", selectedSubCategory);
+// model.addAttribute("articleMap", articleMap);
+//
+// return "client/epaper";
+//}
 
 @GetMapping("/epaper/{id}")
 public String ePaper(@PathVariable Long id, Model model) {

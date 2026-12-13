@@ -94,6 +94,22 @@
 /* =========================================================
    NEWSPAPER
    ========================================================= */
+   
+   
+   /* =========================================================
+      EPAPER PAGE VISIBILITY
+   ========================================================= */
+
+   /* Hide all newspaper sections by default */
+   .epaper-page {
+       display: none;
+   }
+
+   /* Show only the selected newspaper section */
+   .epaper-page.active-page {
+       display: block !important;
+       animation: newspaperPageIn 0.35s ease;
+   }
 
 .newspaper-page {
   

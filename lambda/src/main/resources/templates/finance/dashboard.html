@@ -283,122 +283,154 @@ lang="en">
 			    <!-- DEPARTMENT EXPENSES -->
 			    <!-- ================================================= -->
 
-			    <div class="bg-white rounded-xl shadow-sm border p-5">
-
-			        <div class="flex flex-wrap justify-between items-center mb-6">
-
-			            <div>
-			                <h3 class="text-lg font-bold">
-			                    Department-wise Budget Utilization
-			                </h3>
-
-			                <p class="text-sm text-slate-500">
-			                    Monitor business expenditure against allocated budgets
-			                </p>
-			            </div>
-
-			            <a th:href="@{/finance/budgets}"
-			               class="text-red-600 text-sm font-semibold">
-			                Manage Budgets
-			                <i class="fa-solid fa-arrow-right ml-1"></i>
-			            </a>
-
-			        </div>
-
-
-			        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-
-			            <!-- VIDEO PRODUCTION -->
-
-			            <div>
-			                <div class="flex justify-between text-sm mb-2">
-			                    <span class="font-medium">Video Production</span>
-			                    <span class="text-slate-500">62.5%</span>
-			                </div>
-
-			                <div class="flex justify-between text-xs text-slate-500 mb-2">
-			                    <span>Spent: ₹25,000</span>
-			                    <span>Budget: ₹40,000</span>
-			                </div>
-
-			                <div class="w-full bg-slate-100 rounded-full h-2.5">
-			                    <div class="bg-blue-600 h-2.5 rounded-full"
-			                         style="width:62.5%">
-			                    </div>
-			                </div>
-			            </div>
-
-
-			            <!-- NEWS AND EPAPER -->
-
-			            <div>
-			                <div class="flex justify-between text-sm mb-2">
-			                    <span class="font-medium">News & ePaper</span>
-			                    <span class="text-slate-500">60%</span>
-			                </div>
-
-			                <div class="flex justify-between text-xs text-slate-500 mb-2">
-			                    <span>Spent: ₹15,000</span>
-			                    <span>Budget: ₹25,000</span>
-			                </div>
-
-			                <div class="w-full bg-slate-100 rounded-full h-2.5">
-			                    <div class="bg-green-600 h-2.5 rounded-full"
-			                         style="width:60%">
-			                    </div>
-			                </div>
-			            </div>
-
-
-			            <!-- PODCAST -->
-
-			            <div>
-			                <div class="flex justify-between text-sm mb-2">
-			                    <span class="font-medium">Podcast Production</span>
-			                    <span class="text-slate-500">50%</span>
-			                </div>
-
-			                <div class="flex justify-between text-xs text-slate-500 mb-2">
-			                    <span>Spent: ₹10,000</span>
-			                    <span>Budget: ₹20,000</span>
-			                </div>
-
-			                <div class="w-full bg-slate-100 rounded-full h-2.5">
-			                    <div class="bg-purple-600 h-2.5 rounded-full"
-			                         style="width:50%">
-			                    </div>
-			                </div>
-			            </div>
-
-
-			            <!-- MARKETING -->
-
-			            <div>
-			                <div class="flex justify-between text-sm mb-2">
-			                    <span class="font-medium">Marketing & Advertising</span>
-			                    <span class="text-slate-500">66.67%</span>
-			                </div>
-
-			                <div class="flex justify-between text-xs text-slate-500 mb-2">
-			                    <span>Spent: ₹20,000</span>
-			                    <span>Budget: ₹30,000</span>
-			                </div>
-
-			                <div class="w-full bg-slate-100 rounded-full h-2.5">
-			                    <div class="bg-orange-500 h-2.5 rounded-full"
-			                         style="width:66.67%">
-			                    </div>
-			                </div>
-			            </div>
-
-			        </div>
-
-			        <p class="text-xs text-slate-400 mt-5">
-			            Sample budget figures. Connect these indicators to FinanceBudget
-			            and completed expense transactions for live data.
-			        </p>
-
-			    </div>
+				<div class="bg-white rounded-xl shadow-sm border p-5">
+				
+				    <div class="flex flex-wrap justify-between items-center mb-6">
+				
+				        <div>
+				            <h3 class="text-lg font-bold">
+				                Department-wise Budget Utilization
+				            </h3>
+				
+				            <p class="text-sm text-slate-500">
+				                Monitor business expenditure against allocated budgets
+				            </p>
+				        </div>
+				
+				        <a th:href="@{/finance/budgets}"
+				           class="text-red-600 text-sm font-semibold">
+				
+				            Manage Budgets
+				            <i class="fa-solid fa-arrow-right ml-1"></i>
+				
+				        </a>
+				
+				    </div>
+				
+				    <!-- DYNAMIC BUDGET UTILIZATION -->
+				
+				    <div th:if="${budgetUtilization != null and !budgetUtilization.isEmpty()}"
+				         class="grid grid-cols-1 md:grid-cols-2 gap-7">
+				
+				        <div th:each="budget : ${budgetUtilization}">
+				
+				            <!-- DEPARTMENT NAME -->
+				
+				            <div class="flex justify-between items-center text-sm mb-2">
+				
+				                <span class="font-semibold text-slate-700"
+				                      th:text="${budget.departmentName}">
+				                    Department
+				                </span>
+				
+				                <span class="font-semibold text-slate-600"
+				                      th:text="${budget.utilizationPercentage + '%'}">
+				                    0%
+				                </span>
+				
+				            </div>
+				
+				            <!-- BUDGET NAME -->
+				
+				            <p class="text-xs text-slate-400 mb-2"
+				               th:text="${budget.budgetName}">
+				                Budget name
+				            </p>
+				
+				            <!-- SPENT AND ALLOCATED AMOUNT -->
+				
+				            <div class="flex justify-between text-xs text-slate-500 mb-2">
+				
+				                <span>
+				                    Spent:
+				                    <strong class="text-slate-700"
+				                            th:text="${'₹' + #numbers.formatDecimal(budget.spentAmount, 1, 'COMMA', 2, 'POINT')}">
+				                        ₹0.00
+				                    </strong>
+				                </span>
+				
+				                <span>
+				                    Budget:
+				                    <strong class="text-slate-700"
+				                            th:text="${'₹' + #numbers.formatDecimal(budget.allocatedAmount, 1, 'COMMA', 2, 'POINT')}">
+				                        ₹0.00
+				                    </strong>
+				                </span>
+				
+				            </div>
+				
+				            <!-- PROGRESS BAR -->
+				
+				            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+				
+				                <div class="h-2.5 rounded-full transition-all duration-500"
+				
+				                     th:style="'width: ' + ${budget.progressWidth} + '%'"
+				
+				                     th:classappend="${budget.utilizationPercentage >= 100}
+				                         ? ' bg-red-600'
+				                         : (${budget.utilizationPercentage >= 80}
+				                             ? ' bg-orange-500'
+				                             : ' bg-blue-600')">
+				
+				                </div>
+				
+				            </div>
+				
+				            <!-- BUDGET PERIOD -->
+				
+				            <div class="flex justify-between text-xs text-slate-400 mt-2">
+				
+				                <span>
+				                    From:
+				                    <span th:text="${#temporals.format(budget.startDate, 'dd MMM yyyy')}">
+				                        Start date
+				                    </span>
+				                </span>
+				
+				                <span>
+				                    To:
+				                    <span th:text="${#temporals.format(budget.endDate, 'dd MMM yyyy')}">
+				                        End date
+				                    </span>
+				                </span>
+				
+				            </div>
+				
+				        </div>
+				
+				    </div>
+				
+				    <!-- EMPTY STATE -->
+				
+				    <div th:if="${budgetUtilization == null or budgetUtilization.isEmpty()}"
+				         class="text-center py-10">
+				
+				        <i class="fa-solid fa-chart-pie text-4xl text-slate-300 mb-3"></i>
+				
+				        <h4 class="font-semibold text-slate-600">
+				            No Budget Data Available
+				        </h4>
+				
+				        <p class="text-sm text-slate-400 mt-1">
+				            Create an enabled budget to view department-wise utilization.
+				        </p>
+				
+				        <a th:href="@{/finance/budgets}"
+				           class="inline-block mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
+				
+				            Create Budget
+				
+				        </a>
+				
+				    </div>
+				
+				    <p class="text-xs text-slate-400 mt-5">
+				        Utilization is calculated from completed expense transactions
+				        within each budget's database start and end dates.
+				    </p>
+				
+				</div>
 
 
 			    <!-- ================================================= -->

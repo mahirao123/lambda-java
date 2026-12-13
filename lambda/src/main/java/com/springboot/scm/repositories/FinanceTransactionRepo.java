@@ -114,8 +114,24 @@ public interface FinanceTransactionRepo
 
 
     // ==========================================
-    // TRANSACTIONS ORDERED BY DATE
+    // calculateCompletedExpenseByCategoryAndDate
     // ==========================================
+    
+    @Query("""
+    	    SELECT COALESCE(SUM(t.amount), 0)
+    	    FROM FinanceTransaction t
+    	    WHERE t.category = :category
+    	      AND t.type = :type
+    	      AND t.status = :status
+    	      AND t.transactionDate BETWEEN :startDate AND :endDate
+    	""")
+    	BigDecimal calculateCompletedExpenseByCategoryAndDate(
+    	        @Param("category") FinanceCategory category,
+    	        @Param("type") TransactionType type,
+    	        @Param("status") TransactionStatus status,
+    	        @Param("startDate") LocalDate startDate,
+    	        @Param("endDate") LocalDate endDate
+    	);
 
     List<FinanceTransaction> findAllByOrderByTransactionDateDesc();
 }

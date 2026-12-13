@@ -59,14 +59,17 @@
     <!-- ===================================================== -->
     <!-- E-PAPER MAIN -->
     <!-- ===================================================== -->
-
+	
+	
+	<!-- For Calendar Use --> 
+	<div id="calendarCommon"
+	     th:attr="data-url-prefix=@{/public/epaper/}">
+	</div>
+	
     <main th:if="${category != null}"
           class="relative">
 		  
-		 		  <!-- For Calendar Use --> 
-		  <div id="calendarCommon"
-		       th:attr="data-url-prefix=@{/public/epaper/}">
-		  </div>
+
 
         <!-- ================================================= -->
         <!-- SLIDER -->
@@ -80,14 +83,12 @@
             <!-- ONE PAGE PER SUBCATEGORY -->
             <!-- ================================================= -->
 
-			<section th:each="subCategory, stat : ${subCategories}"
-			th:unless="${articleMap[subCategory.id] == null
-			            or #lists.isEmpty(articleMap[subCategory.id])}"
+			<section th:each="subCategory,stat : ${subCategories}"
+			class="epaper-page hidden"
 			th:attr="data-subcategory-id=${subCategory.id}"
-			class="epaper-page min-h-[calc(100vh-132px)] hidden"
 			th:classappend="${selectedSubCategory != null
-			            and selectedSubCategory.id == subCategory.id}
-			            ? ' active-page' : ''">
+			    and selectedSubCategory.id == subCategory.id}
+			    ? ' active-page' : ''">
 
 
                 <!-- ================================================= -->

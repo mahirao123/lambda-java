@@ -29,42 +29,75 @@ document.addEventListener("DOMContentLoaded", function () {
     const calendarButtonDay =
         document.getElementById("calendarButtonDay");
 
+    const calendarCommon =
+        document.getElementById("calendarCommon");
+
+    // Stop if calendar elements are not available
+    if (
+        !calendarButton ||
+        !calendarPopup ||
+        !calendar ||
+        !monthTitle ||
+        !previousMonthButton ||
+        !nextMonthButton ||
+        !calendarButtonDate ||
+        !calendarButtonDay
+    ) {
+        return;
+    }
 
     // =====================================================
     // CATEGORY DATA
     // =====================================================
 
- const categoryData = {};
+    const categoryData = {};
+    const categoryDateData = {};
 
-document.querySelectorAll(".category-data").forEach(function (element) {
+    document.querySelectorAll(".category-data").forEach(function (element) {
 
-    const date = element.dataset.date;
-    const categoryId = element.dataset.categoryId;
+        const date = element.dataset.date;
+        const categoryId = element.dataset.categoryId;
 
-    if (date && categoryId) {
-        categoryData[date] = categoryId;
-    }
+        if (date && categoryId) {
 
-});
+            categoryData[date] = categoryId;
+            categoryDateData[categoryId] = date;
 
-console.log("Category Data:", categoryData);
+        }
 
+    });
 
-   
-
+    console.log("Category Data:", categoryData);
 
     // =====================================================
-    // CURRENT DATE
+    // CURRENT AND SELECTED DATE
     // =====================================================
 
     const today = new Date();
 
-    let currentMonth =
-        today.getMonth();
+    // Initially selected date
+    let selectedDate = new Date(today);
 
-    let currentYear =
-        today.getFullYear();
+    // Restore selected category date after page redirect
+    const currentPath = window.location.pathname;
+    const pathParts = currentPath.split("/").filter(Boolean);
+    const currentCategoryId = pathParts[pathParts.length - 1];
 
+    if (categoryDateData[currentCategoryId]) {
+
+        const dateParts =
+            categoryDateData[currentCategoryId].split("-");
+
+        selectedDate = new Date(
+            Number(dateParts[0]),
+            Number(dateParts[1]) - 1,
+            Number(dateParts[2])
+        );
+
+    }
+
+    let currentMonth = selectedDate.getMonth();
+    let currentYear = selectedDate.getFullYear();
 
     // =====================================================
     // FORMAT DATE
@@ -84,8 +117,8 @@ console.log("Category Data:", categoryData);
                 .padStart(2, "0");
 
         return `${year}-${month}-${day}`;
-    }
 
+    }
 
     // =====================================================
     // BUTTON DATE
@@ -104,22 +137,20 @@ console.log("Category Data:", categoryData);
         };
 
         calendarButtonDate.textContent =
-            today.toLocaleDateString(
+            selectedDate.toLocaleDateString(
                 "en-IN",
                 optionsDate
             );
 
         calendarButtonDay.textContent =
-            today.toLocaleDateString(
+            selectedDate.toLocaleDateString(
                 "en-IN",
                 optionsDay
             );
 
     }
 
-
     updateCalendarButton();
-
 
     // =====================================================
     // RENDER CALENDAR
@@ -128,7 +159,6 @@ console.log("Category Data:", categoryData);
     function renderCalendar() {
 
         calendar.innerHTML = "";
-
 
         // MONTH TITLE
 
@@ -145,9 +175,7 @@ console.log("Category Data:", categoryData);
                 }
             );
 
-        monthTitle.textContent =
-            monthName;
-
+        monthTitle.textContent = monthName;
 
         // FIRST DAY
 
@@ -158,7 +186,6 @@ console.log("Category Data:", categoryData);
                 1
             ).getDay();
 
-
         // NUMBER OF DAYS
 
         const daysInMonth =
@@ -168,7 +195,6 @@ console.log("Category Data:", categoryData);
                 0
             ).getDate();
 
-
         // EMPTY CELLS
 
         for (let i = 0; i < firstDay; i++) {
@@ -176,13 +202,11 @@ console.log("Category Data:", categoryData);
             const empty =
                 document.createElement("div");
 
-            empty.className =
-                "h-10";
+            empty.className = "h-10";
 
             calendar.appendChild(empty);
 
         }
-
 
         // DAYS
 
@@ -195,20 +219,15 @@ console.log("Category Data:", categoryData);
                     day
                 );
 
-
             const dateString =
                 formatDate(date);
-
 
             const button =
                 document.createElement("button");
 
-
             button.type = "button";
 
-
             button.textContent = day;
-
 
             // =================================================
             // BASE STYLE
@@ -220,14 +239,15 @@ console.log("Category Data:", categoryData);
                 "flex items-center justify-center " +
                 "transition";
 
-
             // =================================================
-            // TODAY
+            // TODAY AND SELECTED DATE
             // =================================================
 
             const isToday =
                 dateString === formatDate(today);
 
+            const isSelected =
+                dateString === formatDate(selectedDate);
 
             // =================================================
             // EPAPER AVAILABLE
@@ -235,7 +255,6 @@ console.log("Category Data:", categoryData);
 
             const categoryId =
                 categoryData[dateString];
-
 
             if (categoryId) {
 
@@ -248,7 +267,6 @@ console.log("Category Data:", categoryData);
                     "hover:text-red-600"
                 );
 
-
                 // RED DOT
 
                 const dot =
@@ -259,15 +277,26 @@ console.log("Category Data:", categoryData);
                     "w-1.5 h-1.5 " +
                     "rounded-full bg-red-600";
 
-
                 button.appendChild(dot);
-
 
                 // =================================================
                 // TODAY + AVAILABLE
                 // =================================================
 
-                if (isToday) {
+                if (isToday && !isSelected) {
+
+                    button.classList.add(
+                        "ring-2",
+                        "ring-red-300"
+                    );
+
+                }
+
+                // =================================================
+                // SELECTED DATE
+                // =================================================
+
+                if (isSelected) {
 
                     button.classList.add(
                         "bg-red-600",
@@ -275,54 +304,84 @@ console.log("Category Data:", categoryData);
                         "hover:bg-red-700"
                     );
 
-                    dot.classList.remove(
-                        "bg-red-600"
-                    );
-
-                    dot.classList.add(
-                        "bg-white"
-                    );
+                    dot.classList.remove("bg-red-600");
+                    dot.classList.add("bg-white");
 
                 }
-
 
                 // =================================================
                 // CLICK DATE
                 // =================================================
 
-button.addEventListener("click", function (event) {
+                button.addEventListener("click", function (event) {
 
-    event.preventDefault();
-    event.stopPropagation();
+                    event.preventDefault();
+                    event.stopPropagation();
 
-    // Close calendar popup
-    calendarPopup.classList.add("hidden");
+                    // Get category ID
 
-    // Get category ID
-    const selectedCategoryId = categoryData[dateString];
+                    const selectedCategoryId =
+                        categoryData[dateString];
 
-    if (!selectedCategoryId) {
-        console.error("Category ID not found for:", dateString);
-        return;
-    }
+                    if (!selectedCategoryId) {
 
-    // Get URL prefix from HTML
-    const urlPrefix = calendarCommon.dataset.urlPrefix;
+                        console.error(
+                            "Category ID not found for:",
+                            dateString
+                        );
 
-    if (!urlPrefix) {
-        console.error("Calendar redirect URL is not configured.");
-        return;
-    }
+                        return;
 
-    // Redirect to selected category
-    const redirectUrl =
-        urlPrefix.replace(/\/?$/, "/") +
-        encodeURIComponent(selectedCategoryId);
+                    }
 
-    window.location.assign(redirectUrl);
+                    // Update selected date
 
-});
-            } else { 
+                    selectedDate = new Date(
+                        currentYear,
+                        currentMonth,
+                        day
+                    );
+
+                    // Update current month and year
+
+                    currentMonth = selectedDate.getMonth();
+                    currentYear = selectedDate.getFullYear();
+
+                    // Update calendar button
+
+                    updateCalendarButton();
+
+                    // Close calendar popup
+
+                    calendarPopup.classList.add("hidden");
+
+                    // Get URL prefix from HTML
+                    // Also used in editor calendar
+
+                    const urlPrefix =
+                        calendarCommon?.dataset.urlPrefix;
+
+                    if (!urlPrefix) {
+
+                        console.error(
+                            "Calendar redirect URL is not configured."
+                        );
+
+                        return;
+
+                    }
+
+                    // Redirect to selected category
+
+                    const redirectUrl =
+                        urlPrefix.replace(/\/?$/, "/") +
+                        encodeURIComponent(selectedCategoryId);
+
+                    window.location.assign(redirectUrl);
+
+                });
+
+            } else {
 
                 // =================================================
                 // NO EPAPER
@@ -333,11 +392,9 @@ button.addEventListener("click", function (event) {
                     "cursor-not-allowed"
                 );
 
-
                 button.disabled = true;
 
             }
-
 
             // =================================================
             // TODAY BORDER
@@ -353,13 +410,11 @@ button.addEventListener("click", function (event) {
 
             }
 
-
             calendar.appendChild(button);
 
         }
 
     }
-
 
     // =====================================================
     // OPEN / CLOSE POPUP
@@ -371,14 +426,10 @@ button.addEventListener("click", function (event) {
 
             event.stopPropagation();
 
-            calendarPopup.classList.toggle(
-                "hidden"
-            );
+            calendarPopup.classList.toggle("hidden");
 
             if (
-                !calendarPopup.classList.contains(
-                    "hidden"
-                )
+                !calendarPopup.classList.contains("hidden")
             ) {
 
                 renderCalendar();
@@ -387,7 +438,6 @@ button.addEventListener("click", function (event) {
 
         }
     );
-
 
     // =====================================================
     // PREVIOUS MONTH
@@ -413,7 +463,6 @@ button.addEventListener("click", function (event) {
         }
     );
 
-
     // =====================================================
     // NEXT MONTH
     // =====================================================
@@ -438,7 +487,6 @@ button.addEventListener("click", function (event) {
         }
     );
 
-
     // =====================================================
     // CLICK OUTSIDE POPUP
     // =====================================================
@@ -452,15 +500,12 @@ button.addEventListener("click", function (event) {
                 !calendarButton.contains(event.target)
             ) {
 
-                calendarPopup.classList.add(
-                    "hidden"
-                );
+                calendarPopup.classList.add("hidden");
 
             }
 
         }
     );
-
 
     // =====================================================
     // PREVENT POPUP CLOSE WHEN CLICKING INSIDE
@@ -476,4 +521,3 @@ button.addEventListener("click", function (event) {
     );
 
 });
-
