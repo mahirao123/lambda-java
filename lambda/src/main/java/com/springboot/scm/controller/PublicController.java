@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
+import com.springboot.scm.enums.ArticleApprovalStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -179,45 +179,6 @@ public String ePaperCalendar(Model model) {
     return "client/epaper";
 }
 
-//=====================================================
-//COMMON EPAPER MODEL
-//=====================================================
-//@RequestMapping("/epaper")
-//private String loadEPaperPage(
-//     ContentCategory category,
-//     ContentSubCategory selectedSubCategory,
-//     Model model) {
-//
-// List<ContentSubCategory> subCategories =
-//         category.getSubCategories()
-//                 .stream()
-//                 .filter(ContentSubCategory::isEnable)
-//                 .toList();
-//
-// Map<Long, List<Article>> articleMap = new HashMap<>();
-//
-// for (ContentSubCategory subCategory : subCategories) {
-//
-//     List<Article> articles =
-//             articleService.getArticlesBySubCategory(subCategory.getId());
-//
-//     articleMap.put(
-//             subCategory.getId(),
-//             articles != null ? articles : Collections.emptyList()
-//     );
-// }
-//
-// List<ContentCategory> categories =
-//         categoryService.getAllCategoriesByDate();
-//
-// model.addAttribute("categories", categories);
-// model.addAttribute("category", category);
-// model.addAttribute("subCategories", subCategories);
-// model.addAttribute("selectedSubCategory", selectedSubCategory);
-// model.addAttribute("articleMap", articleMap);
-//
-// return "client/epaper";
-//}
 
 @GetMapping("/epaper/{id}")
 public String ePaper(@PathVariable Long id, Model model) {
@@ -231,7 +192,11 @@ public String ePaper(@PathVariable Long id, Model model) {
     List<ContentSubCategory> subCategories = category.getSubCategories()
             .stream()
             .filter(ContentSubCategory::isEnable)
-            .toList();
+            .filter(subCategory -> subCategory.getArticles() != null
+                    && subCategory.getArticles().stream()
+                        .anyMatch(article ->
+                            "PUBLISHED".equalsIgnoreCase(article.getStatus())
+                            && article.getApprovalStatus() == ArticleApprovalStatus.APPROVED)).toList();
 
 
     Map<Long, List<Article>> articleMap = new HashMap<>();  
@@ -277,6 +242,13 @@ public String subCategoryByCategoryIdAndSubCategoryId(
     List<ContentSubCategory> subCategories = category.getSubCategories()
             .stream()
             .filter(ContentSubCategory::isEnable)
+            .filter(subCategory -> subCategory.getArticles() != null
+                    && subCategory.getArticles().stream()
+                        .anyMatch(article ->
+                            "PUBLISHED".equalsIgnoreCase(article.getStatus())
+                            && article.getApprovalStatus() == ArticleApprovalStatus.APPROVED
+                        )
+            )
             .toList();
 
     ContentSubCategory selectedSubCategory = subCategories.stream()

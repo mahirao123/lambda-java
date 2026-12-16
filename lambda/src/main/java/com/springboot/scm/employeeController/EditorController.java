@@ -38,6 +38,7 @@ import com.springboot.scm.entities.Live;
 import com.springboot.scm.entities.Advertisements;
 import com.springboot.scm.entities.SlidingText;
 import com.springboot.scm.entities.SocialMediaUrls;
+import com.springboot.scm.enums.ArticleApprovalStatus;
 import com.springboot.scm.forms.ArticleForm;
 import com.springboot.scm.forms.LiveForm;
 import com.springboot.scm.forms.OpeningForm;
@@ -1323,7 +1324,9 @@ if(articleForm.getContent()!=null && !articleForm.getContent().isEmpty()) {
 
     article.setContent(articleForm.getContent());
 
-
+    article.setReviewRemarks(null);
+    article.setReviewedAt(null);
+    article.setReviewedBy(null);
     // =====================================================
     // SLUG
     // =====================================================
@@ -1343,7 +1346,18 @@ if(articleForm.getContent()!=null && !articleForm.getContent().isEmpty()) {
     // =====================================================
 
     article.setStatus( articleForm.getStatus());
+    
+    String status = articleForm.getStatus().toLowerCase();
 
+    if (status.equals("draft")) {
+
+        article.setApprovalStatus(ArticleApprovalStatus.NOT_SUBMITTED);
+
+    } else {
+
+        article.setApprovalStatus(ArticleApprovalStatus.PENDING);
+
+    }
 
     // =====================================================
     // CREATED / PUBLISHED DATE
@@ -1353,7 +1367,7 @@ if(articleForm.getContent()!=null && !articleForm.getContent().isEmpty()) {
 
     article.setCreatedAt(now);
     article.setPublishedAt(now);
-
+ 
 
     // =====================================================
     // BREAKING NEWS
@@ -1497,11 +1511,16 @@ public String updateArticleForm(
         @PathVariable Long id,
         Model model) {
 
+ 
+	Article article = articleService.getArticleById(id);
+	
+
+ 
+	
     // =========================================================
     // GET ARTICLE
     // =========================================================
 
-    Article article = articleService.getArticleById(id);
 
     if (article == null) {
         throw new RuntimeException("Article not found with id: " + id);
@@ -1525,7 +1544,7 @@ public String updateArticleForm(
         Long subCategoryId =
                 article.getSubCategory().getId();
 
-        articleForm.setSubCategoryId(subCategoryId);
+        
 
         // Existing Category
         if (article.getSubCategory().getCategory() != null) {
@@ -1535,7 +1554,7 @@ public String updateArticleForm(
                            .getCategory()
                            .getId();
 
-            articleForm.setCategoryId(categoryId);
+           
 
         }
     }
@@ -1640,19 +1659,7 @@ public String updateArticleForm(
     );
 
 
-    // =========================================================
-    // DEBUG
-    // =========================================================
 
-    System.out.println(
-            "FORM CategoryId = "
-            + articleForm.getCategoryId()
-    );
-
-    System.out.println(
-            "FORM SubCategoryId = "
-            + articleForm.getSubCategoryId()
-    );
 
 
     // =========================================================
@@ -1678,9 +1685,10 @@ public String updateArticleForm(
 	// =========================================================
 
 	@PostMapping("article/update/{id}")
-    public String updateArticle(
+    public String updateProcessArticle(
 					    		@Valid @ModelAttribute("articleForm") ArticleForm articleForm,
 					    		@PathVariable Long id,
+					            
 					            BindingResult bindingResult,
 					            HttpSession session,
 					            Authentication authentication,Model model) throws IOException {
@@ -1693,20 +1701,14 @@ if (bindingResult.hasErrors()) {
                     .type(MessageType.red)
                     .build() );
     
-    return "editor/article-add";
+    return "editor/article-update";
 }
 
     Article article = articleService.getArticleById(id);
 
     String fileName = UUID.randomUUID().toString();
 
-
-    // =====================================================
-    // SUBCATEGORY
-    // =====================================================
-    ContentSubCategory subCategory =subCategoryService.getById(articleForm.getSubCategoryId());
-
-                      article.setSubCategory(subCategory);
+    Long subCategoryId = article.getSubCategory().getId();
 
     // =====================================================
     // AUTHOR
@@ -1749,19 +1751,30 @@ if (bindingResult.hasErrors()) {
 
 
     // =====================================================
-    // STATUS
+    // ARTICLE STATUS AND APPROVAL STATUS
     // =====================================================
 
     article.setStatus(articleForm.getStatus());
 
+    String status = articleForm.getStatus().toLowerCase();
+
+    if (status.equals("draft")) {
+
+        article.setApprovalStatus(ArticleApprovalStatus.NOT_SUBMITTED);
+
+    } else {
+
+        article.setApprovalStatus(ArticleApprovalStatus.PENDING);
+
+    }
+    
     // =====================================================
     // UPDATED DATE
     // =====================================================
     LocalDateTime now = LocalDateTime.now();
 
     article.setUpdatedAt(now);
- 
-
+    
 
     // =====================================================
     // BREAKING NEWS
@@ -1876,7 +1889,7 @@ if (bindingResult.hasErrors()) {
                         .build()
         );
 
-        return "redirect:/editor/article/list";
+        return "redirect:/editor/category/subcategory/articles/"+subCategoryId;
 
     } catch (Exception e) {
 

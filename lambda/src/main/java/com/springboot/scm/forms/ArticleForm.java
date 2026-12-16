@@ -21,11 +21,6 @@ public class ArticleForm {
 	// CATEGORY / SUBCATEGORY
 	// =========================================================
 
-	@NotNull(message = "Category is required")
-	private Long categoryId;
-
-	@NotNull(message = "SubCategory is required")
-	private Long subCategoryId;
 
 	// =========================================================
 	// ARTICLE INFORMATION

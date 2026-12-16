@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Media Library | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <h1 class="text-2xl font-bold mb-6">Media Library</h1>
+
+	<a href="/newsManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+	
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+        <div th:each="article : ${mediaArticles}"
+             class="bg-white border rounded-xl overflow-hidden">
+
+            <img th:if="${article.mainFrameImageUrl != null}"
+                 th:src="${article.mainFrameImageUrl}"
+                 class="w-full h-48 object-cover"
+                 alt="Article media">
+
+            <img th:if="${article.mainFrameImageUrl == null and article.imageUrl != null}"
+                 th:src="${article.imageUrl}"
+                 class="w-full h-48 object-cover"
+                 alt="Article media">
+
+            <div th:if="${article.mainFrameImageUrl == null and article.imageUrl == null}"
+                 class="h-48 flex items-center justify-center bg-gray-100">
+                <i class="fa-solid fa-photo-film text-4xl text-gray-400"></i>
+            </div>
+
+            <div class="p-4">
+                <h3 class="font-semibold"
+                    th:text="${article.title}"></h3>
+
+                <p class="text-xs text-gray-500 mt-2"
+                   th:text="${article.mediaType}"></p>
+
+                <a th:href="@{/newsManager/articles/{id}(id=${article.id})}"
+                   class="text-blue-600 text-sm mt-3 inline-block">
+                    View Article
+                </a>
+            </div>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(mediaArticles)}"
+             class="text-gray-400">
+            No article media found.
+        </div>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

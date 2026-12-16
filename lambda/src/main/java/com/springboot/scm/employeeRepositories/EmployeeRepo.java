@@ -23,6 +23,10 @@ public interface EmployeeRepo extends JpaRepository<EmployeeDetails,String> {
 	Optional<EmployeeDetails> findByEmail(String email);
 
 	
-	
+    List<EmployeeDetails> findByRoleIgnoreCase(String role);
+
+    List<EmployeeDetails> findByRoleIgnoreCaseAndEnabledTrue(
+            String role
+    );
 
 }

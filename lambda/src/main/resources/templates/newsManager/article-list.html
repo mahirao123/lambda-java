@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Newsroom Articles | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800"
+                th:text="${pageTitle}">Articles</h1>
+            <p class="text-sm text-gray-500 mt-1">
+                Manage your newsroom articles and publishing status.
+            </p>
+        </div>
+
+		
+		<a href="/newsManager/dashboard"
+		       class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+		<i class="fa-solid fa-arrow-left mr-1"></i>
+		    Back
+		</a>
+		
+		
+    </div>
+
+    <div th:if="${successMessage}"
+         class="bg-green-100 text-green-700 p-3 rounded-lg mb-4"
+         th:text="${successMessage}"></div>
+
+    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+
+        <div class="p-4 border-b flex justify-between">
+            <h2 class="font-bold text-gray-800">Article Records</h2>
+            <span class="text-sm text-gray-500"
+                  th:text="${totalItems + ' articles'}">0 articles</span>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-gray-100 text-gray-600">
+                <tr>
+                    <th class="p-4">Article</th>
+                    <th class="p-4">Published Date</th>
+                    <th class="p-4">Author</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Approval</th>
+                    <th class="p-4">Reviewd By</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4">Views</th>
+                    <th class="p-4">Remark</th>
+                    <th class="p-4">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="article : ${articles.content}"
+			
+                    class="border-t hover:bg-gray-50">
+
+                    <td class="p-4 min-w-56">
+                        <p class="font-semibold text-gray-800"
+                           th:text="${article.title}">Title</p>
+                        <p class="text-xs text-gray-400"
+                           th:text="${article.articleId}">ID</p>
+                    </td>
+
+                    <td class="p-4"
+                        th:text="${article.publishedAt}">
+                         Date
+                    </td>
+					
+                    <td class="p-4"
+                        th:text="${article.author != null ? article.author.name : 'N/A'}">
+                        Author
+                    </td>
+
+                    <td class="p-4"
+                        th:text="${article.subCategory != null ? article.subCategory.name : 'N/A'}">
+                        Category
+                    </td>
+
+                    <td class="p-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-semibold"
+                              th:text="${article.approvalStatus}">
+                            Approval
+                        </span>
+                    </td>
+					
+
+                    <td class="p-4"
+                        th:text="${article.reviewedBy}">Status</td>
+						
+                    <td class="p-4"
+                        th:text="${article.status}">Status</td>
+
+                    <td class="p-4"
+                        th:text="${article.viewCount}">0</td>
+						
+						<td class="p-4">
+						    <span class="px-2 py-1 rounded-full text-xs font-semibold"
+						          th:text="${article.reviewRemarks}">
+						        Remark
+						    </span>
+						</td>
+
+                    <td class="p-4">
+                        <div class="flex gap-2">
+                            <a th:href="@{/newsManager/articles/{id}(id=${article.id})}"
+                               class="bg-blue-50 text-blue-600 px-3 py-2 rounded-lg">
+                                View
+                            </a>
+
+                            <form th:if="${pageTitle == 'Breaking News'}"
+                                  th:action="@{/newsManager/articles/{id}/breaking(id=${article.id})}"
+                                  method="post">
+                                <button class="bg-red-50 text-red-600 px-3 py-2 rounded-lg">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Toggle
+                                </button>
+                            </form>
+							<!-- PUBLISH NOW -->
+							<form th:if="${article.approvalStatus != null
+							              and article.approvalStatus.name() == 'APPROVED'
+							              and article.status != 'PUBLISHED'}"
+							      th:action="@{/newsManager/articles/{id}/publish(id=${article.id})}"
+							      method="post">
+
+							    <button type="submit"
+							            class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg whitespace-nowrap">
+
+							        <i class="fa-solid fa-globe mr-2"></i>
+							        Publish Now
+
+							    </button>
+
+							</form>
+							
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${articles.empty}">
+                    <td colspan="7" class="p-10 text-center text-gray-400">
+                        No articles found.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+<!-- PAGINATION -->
+<div class="p-4 border-t flex justify-between items-center">
+
+    <span class="text-sm text-gray-500">
+        Page
+        <span th:text="${currentPage + 1}">1</span>
+        of
+        <span th:text="${totalPages}">1</span>
+    </span>
+
+    <div class="flex gap-2">
+
+        <a th:if="${currentPage > 0}"
+           th:href="@{/newsManager/articles(page=${currentPage - 1})}"
+           class="border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-100">
+            Previous
+        </a>
+
+        <a th:if="${currentPage + 1 < totalPages}"
+           th:href="@{/newsManager/articles(page=${currentPage + 1})}"
+           class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+            Next
+        </a>
+
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

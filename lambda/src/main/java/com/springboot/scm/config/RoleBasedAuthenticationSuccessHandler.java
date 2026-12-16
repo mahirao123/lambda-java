@@ -71,10 +71,10 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
             }
             
             // MANAGER Redirect
-            if (role.equals("ROLE_MANAGER")) {
+            if (role.equals("ROLE_NEWS MANAGER")) {
 
                 response.sendRedirect(
-                        "/manager/dashboard");
+                        "/newsManager/dashboard");
                 return;
             }
             

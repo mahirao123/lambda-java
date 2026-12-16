@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Categories | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <h1 class="text-2xl font-bold mb-6">News Categories</h1>
+	<a href="/newsManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        <div th:each="category : ${categories}"
+             class="bg-white border rounded-xl p-5 shadow-sm">
+
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-bold text-lg"
+                    th:text="${category.date}"></h2>
+
+                <span class="text-sm text-gray-500"
+                      th:text="${category.day}"></span>
+            </div>
+
+            <h3 class="font-semibold text-sm mb-3">
+                Subcategories
+            </h3>
+
+            <div class="space-y-2">
+
+                <div th:each="sub : ${category.subCategories}"
+                     class="flex justify-between bg-gray-50 p-3 rounded-lg">
+
+                    <span th:text="${sub.name}"></span>
+
+                    <span th:if="${sub.enable}"
+                          class="text-green-600 text-xs">Enabled</span>
+
+                    <span th:unless="${sub.enable}"
+                          class="text-red-600 text-xs">Disabled</span>
+
+                </div>
+
+                <p th:if="${#lists.isEmpty(category.subCategories)}"
+                   class="text-sm text-gray-400">
+                    No subcategories available.
+                </p>
+
+            </div>
+
+            <p class="text-xs text-gray-400 mt-4"
+               th:text="${#lists.size(category.subCategories) + ' subcategories'}">
+            </p>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(categories)}"
+             class="bg-white p-8 rounded-xl text-gray-400">
+            No categories found.
+        </div>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

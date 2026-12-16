@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Review Article | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <a href="/newsManager/articles"
+       class="text-blue-600 mb-5 inline-block">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Articles
+    </a>
+
+    <div class="bg-white rounded-xl shadow-sm border p-6">
+
+        <div class="flex flex-wrap justify-between gap-4 mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800"
+                    th:text="${article.title}">Article Title</h1>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Article ID:
+                    <span th:text="${article.articleId}"></span>
+                </p>
+            </div>
+
+            <span class="bg-orange-100 text-orange-700 px-3 py-2 rounded-lg h-fit"
+                  th:text="${article.approvalStatus}">
+                Pending
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-sm">
+
+            <p>
+                <strong>Author:</strong>
+                <span th:text="${article.author != null ? article.author.name : 'N/A'}"></span>
+            </p>
+
+            <p>
+                <strong>Content Type:</strong>
+                <span th:text="${article.contentType}"></span>
+            </p>
+
+            <p>
+                <strong>Publication Status:</strong>
+                <span th:text="${article.status}"></span>
+            </p>
+
+            <p>
+                <strong>Views:</strong>
+                <span th:text="${article.viewCount}"></span>
+            </p>
+
+        </div>
+
+        <div th:if="${article.mainFrameImageUrl != null}"
+             class="mb-6">
+            <img th:src="${article.mainFrameImageUrl}"
+                 class="w-full max-h-96 object-cover rounded-xl"
+                 alt="Article image">
+        </div>
+
+        <div class="border-t pt-5">
+            <h3 class="font-bold text-lg mb-3">Short Description</h3>
+            <p class="text-gray-600 whitespace-pre-line"
+               th:text="${article.shortDescription}"></p>
+        </div>
+
+        <div class="border-t mt-5 pt-5">
+            <h3 class="font-bold text-lg mb-3">Article Content</h3>
+            <div class="text-gray-700 whitespace-pre-line"
+                 th:text="${article.content}"></div>
+        </div>
+
+        <div th:if="${article.reviewRemarks != null}"
+             class="bg-yellow-50 p-4 rounded-lg mt-6">
+            <strong>Previous Review Remarks</strong>
+            <p th:text="${article.reviewRemarks}"></p>
+        </div>
+
+        <!-- REVIEW ACTIONS -->
+		<div th:if="${article.approvalStatus != null
+		             and article.approvalStatus.toString() == 'PENDING'}">
+		    <!-- Pending approval content -->
+		</div>
+
+            <form th:action="@{/newsManager/articles/{id}/approve(id=${article.id})}"
+                  method="post"
+                  class="mb-4">
+
+
+                <button class="bg-green-600 text-white px-5 py-2 rounded-lg">
+                    <i class="fa-solid fa-check mr-2"></i>
+                    Approve Article
+                </button>
+            </form>
+
+            <form th:action="@{/newsManager/articles/{id}/request-changes(id=${article.id})}"
+                  method="post"
+                  class="mb-4">
+
+                <label class="block font-semibold mb-2">
+                    Changes Required
+                </label>
+
+                <textarea name="remarks"
+                          required
+                          rows="3"
+                          class="w-full border rounded-lg p-3 mb-3"
+                          placeholder="Explain what needs to be corrected"></textarea>
+
+                <button class="bg-orange-500 text-white px-5 py-2 rounded-lg">
+                    Request Changes
+                </button>
+            </form>
+
+            <form th:action="@{/newsManager/articles/{id}/reject(id=${article.id})}"
+                  method="post">
+
+                <label class="block font-semibold mb-2">
+                    Rejection Reason
+                </label>
+
+                <textarea name="remarks"
+                          required
+                          rows="2"
+                          class="w-full border rounded-lg p-3 mb-3"
+                          placeholder="Reason for rejection"></textarea>
+
+                <button class="bg-red-600 text-white px-5 py-2 rounded-lg">
+                    Reject Article
+                </button>
+            </form>
+
+        </div>
+
+        <!-- PUBLISH / SCHEDULE -->
+
+		<!-- Approved -->
+		<div th:if="${article.approvalStatus != null
+		             and article.approvalStatus.toString() == 'APPROVED'}">
+		</div>
+
+        </div>
+
+    </div>
+</div>
+
+<script></script>
+</body>
+</html>

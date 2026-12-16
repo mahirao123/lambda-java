@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Newsroom Reports | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+	<a href="/newsManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+	
+    <h1 class="text-2xl font-bold mb-6">Newsroom Reports</h1>
+
+    <div class="bg-white border rounded-xl p-6 max-w-3xl">
+
+        <h2 class="text-lg font-bold mb-5">
+            Overall Newsroom Summary
+        </h2>
+
+        <table class="w-full text-sm">
+
+            <tbody>
+            <tr class="border-b">
+                <td class="py-4">Total Articles</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${totalArticles}"></td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="py-4">Published Articles</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${publishedArticles}"></td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="py-4">Draft Articles</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${draftArticles}"></td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="py-4">Scheduled Articles</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${scheduledArticles}"></td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="py-4">Published This Month</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${monthlyPublished}"></td>
+            </tr>
+
+            <tr>
+                <td class="py-4">Total News Views</td>
+                <td class="py-4 text-right font-bold"
+                    th:text="${totalViews}"></td>
+            </tr>
+            </tbody>
+
+        </table>
+
+        <button onclick="window.print()"
+                class="mt-6 bg-blue-600 text-white px-5 py-2 rounded-lg">
+            <i class="fa-solid fa-print mr-2"></i>
+            Print Report
+        </button>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

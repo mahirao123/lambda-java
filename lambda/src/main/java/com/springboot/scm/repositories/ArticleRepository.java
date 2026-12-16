@@ -4,11 +4,21 @@ package com.springboot.scm.repositories;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.springboot.scm.entities.Article;
+
+import java.time.LocalDateTime;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import org.springframework.data.jpa.repository.Modifying;
+
+
+import com.springboot.scm.enums.ArticleApprovalStatus;
 
 public interface ArticleRepository extends JpaRepository<Article, Long> {
 
@@ -101,6 +111,103 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> searchArticles(
             @Param("keyword") String keyword
     );
+    
+    
+    
+
+
+
+// =========================================================
+// PAGINATION
+// =========================================================
+
+@EntityGraph(attributePaths = {"author", "subCategory"})
+Page<Article> findAllByOrderByCreatedAtDesc(Pageable pageable);
+
+
+// =========================================================
+// PENDING APPROVAL
+// =========================================================
+
+@EntityGraph(attributePaths = {"author", "subCategory"})
+Page<Article> findByApprovalStatusOrderByCreatedAtDesc(
+        ArticleApprovalStatus approvalStatus,
+        Pageable pageable);
+
+
+// =========================================================
+// PUBLISHED
+// =========================================================
+
+@EntityGraph(attributePaths = {"author", "subCategory"})
+Page<Article> findByStatusOrderByPublishedAtDesc(
+        String status,
+        Pageable pageable);
+
+
+// =========================================================
+// SCHEDULED
+// =========================================================
+
+@EntityGraph(attributePaths = {"author", "subCategory"})
+Page<Article> findByStatusAndScheduledAtGreaterThanEqualOrderByScheduledAtAsc(
+        String status,
+        LocalDateTime date,
+        Pageable pageable);
+
+
+// =========================================================
+// BREAKING NEWS
+// =========================================================
+
+@EntityGraph(attributePaths = {"author", "subCategory"})
+Page<Article> findByBreakingNewsTrueOrderByUpdatedAtDesc(
+        Pageable pageable);
+
+
+// =========================================================
+// ANALYTICS
+// =========================================================
+
+long countByStatus(String status);
+
+long countByApprovalStatus(ArticleApprovalStatus approvalStatus);
+
+long countByBreakingNewsTrue();
+
+long countByStatusAndPublishedAtBetween(
+        String status,
+        LocalDateTime start,
+        LocalDateTime end
+);
+
+@Query("SELECT COALESCE(SUM(a.viewCount), 0) FROM Article a")
+Long getTotalNewsViews();
+
+
+// =========================================================
+// PUBLISHING
+// =========================================================
+
+@Modifying
+@Query("""
+    UPDATE Article a
+    SET a.status = 'PUBLISHED',
+        a.publishedAt = :publishedAt,
+        a.updatedAt = :publishedAt,
+        a.approvalStatus = :approvalStatus
+    WHERE a.id = :id
+""")
+int publishArticle(
+        @Param("id") Long id,
+        @Param("publishedAt") LocalDateTime publishedAt,
+        @Param("approvalStatus") ArticleApprovalStatus approvalStatus
+);
+
+Page<Article> findByStatusNotIgnoreCase(
+        String status,
+        Pageable pageable
+);
 
 }
 

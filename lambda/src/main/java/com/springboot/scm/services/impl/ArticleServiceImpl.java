@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.springboot.scm.entities.Article;
+import com.springboot.scm.enums.ArticleApprovalStatus;
 import com.springboot.scm.repositories.ArticleRepository;
 import com.springboot.scm.services.ArticleService;
 

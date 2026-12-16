@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>News Analytics | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+	<a href="/newsManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+    <h1 class="text-2xl font-bold mb-6">News Analytics</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Total Articles</p>
+            <h2 class="text-3xl font-bold mt-2"
+                th:text="${totalArticles}">0</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Published Articles</p>
+            <h2 class="text-3xl font-bold text-green-600 mt-2"
+                th:text="${publishedArticles}">0</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Pending Approval</p>
+            <h2 class="text-3xl font-bold text-orange-500 mt-2"
+                th:text="${pendingArticles}">0</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Total News Views</p>
+            <h2 class="text-3xl font-bold mt-2"
+                th:text="${totalViews}">0</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Published This Month</p>
+            <h2 class="text-3xl font-bold mt-2"
+                th:text="${monthlyPublished}">0</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border">
+            <p class="text-gray-500">Breaking News</p>
+            <h2 class="text-3xl font-bold text-red-600 mt-2"
+                th:text="${breakingCount}">0</h2>
+        </div>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

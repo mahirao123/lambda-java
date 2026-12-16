@@ -119,7 +119,15 @@
 						</th>
 
 						<th scope="col" class="px-6 py-4 whitespace-nowrap">
-							Status
+							Approval Status
+						</th>
+						
+						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+							Reviewed By
+						</th>
+						
+						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+							Article Status
 						</th>
 
 						<th scope="col" class="px-6 py-4 whitespace-nowrap">
@@ -143,6 +151,10 @@
 
 						<th scope="col" class="px-6 py-4 whitespace-nowrap">
 							Created
+						</th>
+						
+						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+							Remark
 						</th>
 
 						<th scope="col" class="px-6 py-4 whitespace-nowrap">
@@ -270,7 +282,63 @@
 						</td>
 
 
-						<!-- STATUS -->
+						<!-- Approval STATUS -->
+
+						<td class="px-6 py-4 whitespace-nowrap">
+
+							<span th:switch="${article.approvalStatus}">
+
+								<span th:case="'APPROVED'" class="px-2.5 py-1
+                                     rounded-full
+                                     text-xs
+                                     font-medium
+                                     bg-green-100
+                                     text-green-800">
+
+									Approved
+
+								</span>
+
+
+								<span th:case="'PENDING'" class="px-2.5 py-1
+                                     rounded-full
+                                     text-xs
+                                     font-medium
+                                     bg-yellow-100
+                                     text-yellow-800">
+
+									Pending
+
+								</span>
+
+								<span th:case="'NOT_SUBMITRD'" class="px-2.5 py-1
+                                     rounded-full
+                                     text-xs
+                                     font-medium
+                                     bg-red-100
+                                     text-red-800">
+
+									Not_Submited
+
+								</span>
+
+								<span th:case="*" th:text="${article.approvalStatus}">
+								</span>
+
+							</span>
+
+						</td>
+						
+					<!-- Reviewd By -->
+						<td class="px-6 py-4 whitespace-nowrap">
+							
+							</span>
+
+							<span th:text="${article.reviewedBy}">
+							Manager
+						</td>
+						
+						<!-- Artivle STATUS -->
 
 						<td class="px-6 py-4 whitespace-nowrap">
 
@@ -410,6 +478,14 @@
 
 						</td>
 
+						<!--Review Remark -->
+						<td class="px-6 py-4 whitespace-nowrap">
+							
+							</span>
+
+							<span th:text="${article.reviewRemarks}">
+							Manager
+						</td>
 
 						<!-- ACTIONS -->
 

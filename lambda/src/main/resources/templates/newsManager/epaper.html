@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>ePaper Management | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <h1 class="text-2xl font-bold mb-2">ePaper Management</h1>
+
+    <p class="text-gray-500 mb-6">
+        Monitor newspaper dates, sections and published articles.
+    </p>
+
+    <div class="bg-white border rounded-xl overflow-x-auto">
+
+		<a href="/newsManager/dashboard"
+		   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+		   <i class="fa-solid fa-arrow-left mr-1"></i>
+		   Back
+		</a>
+		
+        <table class="w-full text-sm text-left">
+
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="p-4">Date</th>
+                <th class="p-4">Day</th>
+                <th class="p-4">Sections</th>
+                <th class="p-4">Articles</th>
+                <th class="p-4">Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="category : ${categories}"
+                class="border-t">
+
+                <td class="p-4 font-semibold"
+                    th:text="${category.date}"></td>
+
+                <td class="p-4"
+                    th:text="${category.day}"></td>
+
+                <td class="p-4"
+                    th:text="${#lists.size(category.subCategories)}"></td>
+
+                <td class="p-4"
+                    th:text="${#aggregates.sum(category.subCategories.![#lists.size(articles)])}">
+                    0
+                </td>
+
+                <td class="p-4">
+                    <a th:href="@{/public/epaper/{id}(id=${category.id})}"
+                       target="_blank"
+                       class="bg-blue-50 text-blue-600 px-3 py-2 rounded-lg">
+                        View ePaper
+                    </a>
+                </td>
+
+            </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script></script>
+</body>
+</html>

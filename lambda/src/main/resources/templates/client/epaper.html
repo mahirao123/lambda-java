@@ -148,117 +148,149 @@
                         </div>
 
 
-                        <!-- ================================================= -->
-                        <!-- SUBCATEGORY TITLE -->
-                        <!-- ================================================= -->
+<!-- ================================================= -->
+<!-- SUBCATEGORY TITLE -->
+<!-- ================================================= -->
 
-                        <div class="relative border-b-2 border-gray-800">
+<div class="flex items-center justify-center w-full m-0 p-0 leading-none">
 
-                            <div class="absolute
-                                        left-1/2
-                                        top-0
-                                        -translate-x-1/2
-                                        -translate-y-1/2
-                                        bg-white
-                                        px-6
-                                        rounded-full
-                                        text-blue-500
-                                        font-bold
-                                        text-2xl
-                                        whitespace-nowrap">
+    <div class="flex-1 border-t border-gray-800"></div>
 
-                                <span th:text="${subCategory.name}">
-                                    National
-                                </span>
+    <div class="px-6 py-0 bg-white rounded-full
+                text-blue-500 font-bold text-xl
+                text-center whitespace-nowrap leading-none">
 
-                            </div>
+        <span th:text="${subCategory.name}">
+            National
+        </span>
 
-                        </div>
+    </div>
+
+    <div class="flex-1 border-t border-gray-800"></div>
+
+</div>
+						
 <!-- ================================================= -->
 <!-- BRAND & ADVERTISEMENTS -->
 <!-- ================================================= -->
 
 <div class="paper-top-ad">
 
-    <!-- LEFT ADVERTISEMENT -->
-    <div class="paper-ad-item"
-         th:if="${subCategory.sortFrameAdvertisement1 != null
-                  and !#strings.isEmpty(subCategory.sortFrameAdvertisement1)}">
+    <!-- ================================================= -->
+    <!-- LEFT ADVERTISEMENT SLOT -->
+    <!-- ================================================= -->
 
-        <!-- LEFT VIDEO -->
-        <div class="paper-ad-video-wrapper"
-             th:if="${#strings.contains(subCategory.sortFrameAdvertisement1, '/video/upload/')}">
+    <div class="paper-ad-slot">
 
-            <video class="paper-ad-media"
-                   autoplay muted loop playsinline preload="metadata">
-                <source th:src="${subCategory.sortFrameAdvertisement1}"
-                        type="video/mp4">
-            </video>
+        <div class="paper-ad-item"
+             th:if="${subCategory.sortFrameAdvertisement1 != null
+                      and !#strings.isEmpty(subCategory.sortFrameAdvertisement1)}">
 
-            <!-- LEFT UNMUTE BUTTON -->
-            <button type="button"
-                    class="other-video-mute"
-                    onclick="toggleAdSound(this)"
-                    aria-label="Unmute left advertisement">
-                <i class="fa-solid fa-volume-xmark"></i>
-            </button>
-			
+            <!-- LEFT VIDEO -->
+            <div class="paper-ad-video-wrapper"
+                 th:if="${#strings.contains(subCategory.sortFrameAdvertisement1, '/video/upload/')}">
 
-			
+                <video class="paper-ad-media"
+                       autoplay muted loop playsinline preload="metadata">
+
+                    <source th:src="${subCategory.sortFrameAdvertisement1}"
+                            type="video/mp4">
+
+                </video>
+
+                <!-- LEFT UNMUTE BUTTON -->
+                <button type="button"
+                        class="other-video-mute"
+                        onclick="toggleAdSound(this)"
+                        aria-label="Unmute left advertisement">
+
+                    <i class="fa-solid fa-volume-xmark"></i>
+
+                </button>
+
+                <p class="addsText">Adds</p>
+
+            </div>
+
+            <!-- LEFT IMAGE -->
+            <img th:unless="${#strings.contains(subCategory.sortFrameAdvertisement1, '/video/upload/')}"
+                 th:src="${subCategory.sortFrameAdvertisement1}"
+                 alt="Left Advertisement"
+                 class="paper-ad-media">
+
+            <p class="addsText"
+               th:unless="${#strings.contains(subCategory.sortFrameAdvertisement1, '/video/upload/')}">
+                Adds
+            </p>
+
         </div>
 
-		
-		<!--ADVERTISEMENT TEXT-->
-		<p class="addsText"> Adds </p>
-		
-        <!-- LEFT IMAGE -->
-        <img th:unless="${#strings.contains(subCategory.sortFrameAdvertisement1, '/video/upload/')}"
-             th:src="${subCategory.sortFrameAdvertisement1}"
-             alt="Left Advertisement"
-             class="paper-ad-media">
     </div>
 
 
-    <!-- BRAND -->
+    <!-- ================================================= -->
+    <!-- CENTER BRAND -->
+    <!-- ALWAYS CENTERED -->
+    <!-- ================================================= -->
+
     <div class="paper-brand">
-        <div class="paper-brand-main">Genz-CM</div>
+
+        <div class="paper-brand-main">
+            Genz-CM
+        </div>
+
     </div>
 
 
-    <!-- RIGHT ADVERTISEMENT -->
-    <div class="paper-ad-item"
-         th:if="${subCategory.sortFrameAdvertisement2 != null
-                  and !#strings.isEmpty(subCategory.sortFrameAdvertisement2)}">
+    <!-- ================================================= -->
+    <!-- RIGHT ADVERTISEMENT SLOT -->
+    <!-- ================================================= -->
 
-        <!-- RIGHT VIDEO -->
-        <div class="paper-ad-video-wrapper"
-             th:if="${#strings.contains(subCategory.sortFrameAdvertisement2, '/video/upload/')}">
+    <div class="paper-ad-slot">
 
-            <video class="paper-ad-media"
-                   autoplay muted loop playsinline preload="metadata">
-                <source th:src="${subCategory.sortFrameAdvertisement2}"
-                        type="video/mp4">
-            </video>
+        <div class="paper-ad-item"
+             th:if="${subCategory.sortFrameAdvertisement2 != null
+                      and !#strings.isEmpty(subCategory.sortFrameAdvertisement2)}">
 
-            <!-- RIGHT UNMUTE BUTTON -->
-            <button type="button"
-                    class="other-video-mute"
-                    onclick="toggleAdSound(this)"
-                    aria-label="Unmute right advertisement">
-                <i class="fa-solid fa-volume-xmark"></i>
-            </button>
-			
-			<!--ADVERTISEMENT TEXT-->
-			<p class="addsText"> Adds </p>
-			
+            <!-- RIGHT VIDEO -->
+            <div class="paper-ad-video-wrapper"
+                 th:if="${#strings.contains(subCategory.sortFrameAdvertisement2, '/video/upload/')}">
+
+                <video class="paper-ad-media"
+                       autoplay muted loop playsinline preload="metadata">
+
+                    <source th:src="${subCategory.sortFrameAdvertisement2}"
+                            type="video/mp4">
+
+                </video>
+
+                <!-- RIGHT UNMUTE BUTTON -->
+                <button type="button"
+                        class="other-video-mute"
+                        onclick="toggleAdSound(this)"
+                        aria-label="Unmute right advertisement">
+
+                    <i class="fa-solid fa-volume-xmark"></i>
+
+                </button>
+
+                <p class="addsText">Adds</p>
+
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <img th:unless="${#strings.contains(subCategory.sortFrameAdvertisement2, '/video/upload/')}"
+                 th:src="${subCategory.sortFrameAdvertisement2}"
+                 alt="Right Advertisement"
+                 class="paper-ad-media">
+
+            <p class="addsText"
+               th:unless="${#strings.contains(subCategory.sortFrameAdvertisement2, '/video/upload/')}">
+                Adds
+            </p>
+
         </div>
 
-		
-        <!-- RIGHT IMAGE -->
-        <img th:unless="${#strings.contains(subCategory.sortFrameAdvertisement2, '/video/upload/')}"
-             th:src="${subCategory.sortFrameAdvertisement2}"
-             alt="Right Advertisement"
-             class="paper-ad-media">
     </div>
 
 </div>

@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Manager | Notifications</title>
+</head>
+
+<body>
+
+<div id="content" class="min-h-screen bg-gray-50">
+
+    <div class="flex">
+
+        <!-- SIDEBAR -->
+        <div th:replace="~{newsManager/sidebar :: newsManagerSidebar}"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 min-w-0 p-4  md:ml-64">
+
+            <!-- HEADER -->
+            <div class="flex flex-col md:flex-row
+                        justify-between md:items-center gap-4 mb-8">
+
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+                        Notifications
+                    </h1>
+
+                    <p class="text-gray-500 mt-1">
+                        Stay updated with your newsroom activities.
+                    </p>
+                </div>
+
+                <div class="flex gap-3">
+
+                    <button type="button"
+                            onclick="markAllRead()"
+                            class="px-4 py-2 bg-blue-600 text-white
+                                   rounded-lg hover:bg-blue-700">
+                        Mark all as read
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+
+                <div class="bg-white p-5 rounded-xl shadow-sm border">
+                    <p class="text-gray-500 text-sm">Total Notifications</p>
+                    <h2 class="text-3xl font-bold text-gray-800 mt-2"
+                        th:text="${totalNotifications}">0</h2>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm border">
+                    <p class="text-gray-500 text-sm">Unread Notifications</p>
+                    <h2 class="text-3xl font-bold text-blue-600 mt-2"
+                        th:text="${unreadCount}">0</h2>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm border">
+                    <p class="text-gray-500 text-sm">Read Notifications</p>
+                    <h2 class="text-3xl font-bold text-green-600 mt-2"
+                        th:text="${totalNotifications - unreadCount}">0</h2>
+                </div>
+
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="bg-white rounded-xl shadow-sm border">
+
+                <div class="flex flex-wrap gap-2 p-4 border-b">
+
+                    <button onclick="filterNotifications('ALL')"
+                            class="filter-btn px-4 py-2 rounded-lg
+                                   bg-blue-600 text-white">
+                        All
+                    </button>
+
+                    <button onclick="filterNotifications('UNREAD')"
+                            class="filter-btn px-4 py-2 rounded-lg
+                                   bg-gray-100 text-gray-700">
+                        Unread
+                    </button>
+
+                    <button onclick="filterNotifications('ARTICLE')"
+                            class="filter-btn px-4 py-2 rounded-lg
+                                   bg-gray-100 text-gray-700">
+                        Articles
+                    </button>
+
+                    <button onclick="filterNotifications('APPROVAL')"
+                            class="filter-btn px-4 py-2 rounded-lg
+                                   bg-gray-100 text-gray-700">
+                        Approvals
+                    </button>
+
+                    <button onclick="filterNotifications('ASSIGNMENT')"
+                            class="filter-btn px-4 py-2 rounded-lg
+                                   bg-gray-100 text-gray-700">
+                        Assignments
+                    </button>
+
+                </div>
+
+                <!-- NOTIFICATION LIST -->
+                <div id="notificationList">
+
+                    <div th:each="notification : ${notifications}"
+                         class="notification-item flex gap-4 p-5
+                                border-b hover:bg-gray-50 transition"
+                         th:attr="data-type=${notification.type},
+                                  data-read=${notification.read}">
+
+                        <!-- ICON -->
+                        <div class="w-11 h-11 rounded-full
+                                    bg-blue-100 text-blue-600
+                                    flex items-center justify-center shrink-0">
+
+                            <i th:if="${notification.type == 'ARTICLE'}"
+                               class="fa-solid fa-newspaper"></i>
+
+                            <i th:if="${notification.type == 'APPROVAL'}"
+                               class="fa-solid fa-circle-check"></i>
+
+                            <i th:if="${notification.type == 'ASSIGNMENT'}"
+                               class="fa-solid fa-clipboard-list"></i>
+
+                        </div>
+
+                        <!-- DETAILS -->
+                        <div class="flex-1 min-w-0">
+
+                            <div class="flex flex-wrap
+                                        justify-between gap-2">
+
+                                <h3 class="font-semibold text-gray-800"
+                                    th:text="${notification.title}">
+                                    Notification title
+                                </h3>
+
+                                <span class="text-xs text-gray-400"
+                                      th:text="${notification.time}">
+                                    Recently
+                                </span>
+
+                            </div>
+
+                            <p class="text-sm text-gray-600 mt-1"
+                               th:text="${notification.message}">
+                                Notification message
+                            </p>
+
+                            <div class="flex items-center gap-3 mt-3">
+
+                                <span th:if="${!notification.read}"
+                                      class="text-xs font-semibold
+                                             text-blue-600">
+                                    ● Unread
+                                </span>
+
+                                <span th:if="${notification.read}"
+                                      class="text-xs text-gray-400">
+                                    Read
+                                </span>
+
+                                <button type="button"
+                                        onclick="markRead(this)"
+                                        th:if="${!notification.read}"
+                                        class="text-xs text-blue-600
+                                               hover:underline">
+                                    Mark as read
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+                    <div id="emptyNotifications"
+                         class="hidden text-center py-16">
+
+                        <i class="fa-regular fa-bell-slash
+                                  text-4xl text-gray-300"></i>
+
+                        <h3 class="font-semibold text-gray-700 mt-4">
+                            No notifications found
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            You are all caught up!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+
+    function filterNotifications(type) {
+
+        const items = document.querySelectorAll(".notification-item");
+
+        let visibleCount = 0;
+
+        items.forEach(item => {
+
+            const itemType = item.dataset.type;
+            const isRead = item.dataset.read === "true";
+
+            const show =
+                type === "ALL" ||
+                (type === "UNREAD" && !isRead) ||
+                itemType === type;
+
+            item.style.display = show ? "flex" : "none";
+
+            if (show) visibleCount++;
+        });
+
+        document.getElementById("emptyNotifications")
+            .classList.toggle("hidden", visibleCount !== 0);
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("bg-blue-600", "text-white");
+            btn.classList.add("bg-gray-100", "text-gray-700");
+        });
+
+        event.currentTarget.classList.remove("bg-gray-100", "text-gray-700");
+        event.currentTarget.classList.add("bg-blue-600", "text-white");
+    }
+
+    function markRead(button) {
+
+        const item = button.closest(".notification-item");
+
+        item.dataset.read = "true";
+
+        const status = item.querySelector(".text-blue-600");
+
+        if (status) {
+            status.textContent = "Read";
+            status.className = "text-xs text-gray-400";
+        }
+
+        button.remove();
+
+        updateCounts();
+    }
+
+    function markAllRead() {
+
+        document.querySelectorAll(".notification-item").forEach(item => {
+
+            item.dataset.read = "true";
+
+            const status = item.querySelector(".text-blue-600");
+
+            if (status) {
+                status.textContent = "Read";
+                status.className = "text-xs text-gray-400";
+            }
+
+            const button = item.querySelector("button");
+            if (button) button.remove();
+        });
+
+        updateCounts();
+    }
+
+    function updateCounts() {
+
+        const items = document.querySelectorAll(".notification-item");
+
+        let unread = 0;
+
+        items.forEach(item => {
+            if (item.dataset.read === "false") unread++;
+        });
+
+        document.querySelectorAll(".grid > div h2")[0].textContent = items.length;
+        document.querySelectorAll(".grid > div h2")[1].textContent = unread;
+        document.querySelectorAll(".grid > div h2")[2].textContent =
+            items.length - unread;
+    }
+
+</script>
+
+</body>
+</html>

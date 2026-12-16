@@ -139,11 +139,11 @@ public class SecurityConfig {
     
 
     // ==============================
-    // MANAGER SECURITY
+    // General MANAGER SECURITY
     // ==============================
     @Bean
     @Order(2)
-    SecurityFilterChain managerSecurity(
+    SecurityFilterChain newsManagerSecurity(
             HttpSecurity http)
             throws Exception {
 
@@ -154,7 +154,7 @@ public class SecurityConfig {
                 )
             )
             .securityMatcher(
-                    "/manager/**")
+                    "/newsManager/**")
 
             .authorizeHttpRequests(auth -> {
 
@@ -163,7 +163,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("MANAGER","TECH");
+                        .hasRole("NEWS MANAGER");
             })
 
             .formLogin(login -> {
@@ -228,7 +228,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("EDITOR","MANAGER","TECH","HR","ADMIN");
+                        .hasAnyRole("EDITOR","NEWS MANAGER","TECH","HR","ADMIN");
             })
 
             .formLogin(login -> {
@@ -504,7 +504,7 @@ public class SecurityConfig {
                                 "OTHER",
                                 "SALES",
                                 "FINANCE",
-                                "MANAGER",                             
+                                "NEWS MANAGER",                             
                                 "CUSTOMERCARE");
             })
 
@@ -694,7 +694,7 @@ public class SecurityConfig {
     		.permitAll();
     		
     		auth.anyRequest()
-    		.hasAnyRole("CUSTOMERCARE","TECH","HR","MANAGER","ADMIN","FINANCE");
+    		.hasAnyRole("CUSTOMERCARE","TECH","HR","NEWS MANAGER","ADMIN","FINANCE");
     	})
     	
     	.formLogin(login -> {

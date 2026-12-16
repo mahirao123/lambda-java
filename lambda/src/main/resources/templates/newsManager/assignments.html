@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>News Assignments | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">News Assignments</h1>
+
+        <a href="/newsManager/assignments/add"
+           class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+            + New Assignment
+        </a>
+		
+        <a href="/newsManager/dashboard"
+           class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+           <i class="fa-solid fa-arrow-left mr-1"></i>
+		   Back
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="bg-green-100 text-green-700 p-3 rounded-lg mb-4"
+         th:text="${successMessage}"></div>
+
+    <div class="bg-white border rounded-xl overflow-x-auto">
+
+        <table class="w-full text-sm text-left">
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="p-4">Title</th>
+                <th class="p-4">Reporter</th>
+                <th class="p-4">Location</th>
+                <th class="p-4">Assigned Date</th>
+                <th class="p-4">Deadline</th>
+                <th class="p-4">Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="assignment : ${assignments}" class="border-t">
+                <td class="p-4 font-semibold"
+                    th:text="${assignment.title}"></td>
+
+                <td class="p-4"
+                    th:text="${assignment.reporter.name}"></td>
+
+                <td class="p-4"
+                    th:text="${assignment.location}"></td>
+
+                <td class="p-4"
+                    th:text="${assignment.assignedAt}"></td>
+
+                <td class="p-4"
+                    th:text="${assignment.deadline}"></td>
+
+                <td class="p-4"
+                    th:text="${assignment.status}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(assignments)}">
+                <td colspan="6" class="p-8 text-center text-gray-400">
+                    No assignments created yet.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<script></script>
+</body>
+</html>

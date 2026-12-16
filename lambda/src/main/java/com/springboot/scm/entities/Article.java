@@ -3,9 +3,12 @@ package com.springboot.scm.entities;
 import java.time.LocalDateTime;
 
 import com.springboot.scm.employeeEntities.EmployeeDetails;
+import com.springboot.scm.enums.ArticleApprovalStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -167,6 +170,28 @@ public class Article {
     @Builder.Default
     private Long viewCount = 0L;
 
+    
+    
+
+    // =========================================================
+    // EDITORIAL APPROVAL
+    // =========================================================
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    @Column(length = 30)
+    private ArticleApprovalStatus approvalStatus =
+            ArticleApprovalStatus.NOT_SUBMITTED;
+
+    @Column(columnDefinition = "TEXT")
+    private String reviewRemarks;
+
+    private LocalDateTime reviewedAt;
+
+ 
+    private String reviewedBy;
+
+    
 
     // =========================================================
     // CATEGORY / SUBCATEGORY
