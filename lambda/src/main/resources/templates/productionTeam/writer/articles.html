@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>My Articles | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <div th:replace="~{productionTeam/writer/sidebar :: writerSidebar}"></div>
+
+    <main class="p-4 sm:ml-64 mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center
+                    justify-between gap-4 mb-7">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white"
+                    th:text="${pageTitle}">
+                    My Articles
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1"
+                   th:text="${pageDescription}">
+                    Manage your articles.
+                </p>
+            </div>
+
+
+        </div>
+
+        <!-- ARTICLE TABLE -->
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm
+                    border border-gray-200 dark:border-gray-800">
+
+            <div class="p-5 border-b border-gray-200 dark:border-gray-800
+                        flex justify-between items-center">
+
+                <h2 class="font-bold text-gray-900 dark:text-white">
+                    Article Records
+                </h2>
+
+                <span class="text-sm text-gray-500"
+                      th:text="${#lists.size(articles)} + ' Articles'">
+                    0 Articles
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left
+                              text-gray-600 dark:text-gray-300">
+
+                    <thead class="text-xs uppercase bg-gray-50
+                                  dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+
+                        <tr>
+                            <th class="px-5 py-4">#</th>
+                            <th class="px-5 py-4">Article Title</th>
+                            <th class="px-5 py-4">Article ID</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Approval Status</th>
+                            <th class="px-5 py-4">Manager Remarks</th>
+                            <th class="px-5 py-4">Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="article, iter : ${articles}"
+                            class="border-b dark:border-gray-800
+                                   hover:bg-gray-50 dark:hover:bg-gray-800">
+
+                            <td class="px-5 py-4"
+                                th:text="${iter.count}">
+                                1
+                            </td>
+
+                            <td class="px-5 py-4 font-semibold
+                                       text-gray-900 dark:text-white"
+                                th:text="${article.title}">
+                                Article title
+                            </td>
+
+                            <td class="px-5 py-4"
+                                th:text="${article.articleId}">
+                                Article ID
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <span th:text="${article.status}"
+                                      class="font-medium">
+                                    DRAFT
+                                </span>
+                            </td>
+
+                            <td class="px-5 py-4">
+
+                                <span th:if="${article.approvalStatus == null}"
+                                      class="px-2.5 py-1 rounded-full text-xs
+                                             bg-gray-100 text-gray-700">
+                                    NOT SUBMITTED
+                                </span>
+
+                                <span th:if="${article.approvalStatus != null}"
+                                      th:text="${article.approvalStatus}"
+                                      th:classappend="
+                                        ${article.approvalStatus.name() == 'APPROVED'
+                                            ? ' bg-green-100 text-green-700'
+                                            : article.approvalStatus.name() == 'PENDING'
+                                                ? ' bg-yellow-100 text-yellow-700'
+                                                : article.approvalStatus.name() == 'CHANGES_REQUESTED'
+                                                    ? ' bg-orange-100 text-orange-700'
+                                                    : article.approvalStatus.name() == 'REJECTED'
+                                                        ? ' bg-red-100 text-red-700'
+                                                        : ' bg-gray-100 text-gray-700'}"
+                                      class="px-2.5 py-1 rounded-full text-xs font-semibold">
+                                    PENDING
+                                </span>
+
+                            </td>
+
+                            <td class="px-5 py-4 max-w-xs">
+                                <span th:if="${article.reviewRemarks != null
+                                              and !#strings.isEmpty(article.reviewRemarks)}"
+                                      th:text="${article.reviewRemarks}"
+                                      class="text-xs text-gray-600 dark:text-gray-300">
+                                    Manager remarks
+                                </span>
+
+                                <span th:if="${article.reviewRemarks == null
+                                              or #strings.isEmpty(article.reviewRemarks)}"
+                                      class="text-gray-400 text-xs">
+                                    No remarks
+                                </span>
+                            </td>
+
+                            <td class="px-5 py-4">
+
+                                <a th:if="${article.status == 'DRAFT'
+                                           or (article.approvalStatus != null
+                                               and article.approvalStatus.name() == 'CHANGES_REQUESTED')}"
+                                   th:href="@{/editor/article/update/{id}(id=${article.id})}"
+                                   class="text-blue-600 hover:underline font-medium">
+                                    Edit
+                                </a>
+
+                                <span th:unless="${article.status == 'DRAFT'
+                                                  or (article.approvalStatus != null
+                                                      and article.approvalStatus.name() == 'CHANGES_REQUESTED')}"
+                                      class="text-gray-400">
+                                    —
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(articles)}">
+                            <td colspan="7"
+                                class="px-5 py-12 text-center">
+
+                                <div class="flex flex-col items-center gap-3">
+
+                                    <i class="fa-solid fa-newspaper
+                                              text-4xl text-gray-300"></i>
+
+                                    <p class="font-semibold text-gray-600 dark:text-gray-300">
+                                        No articles found
+                                    </p>
+
+                                    <p class="text-sm text-gray-400">
+                                        Your articles will appear here.
+                                    </p>
+
+
+                                </div>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Article list page scripts.
+</script>
+
+</body>
+</html>

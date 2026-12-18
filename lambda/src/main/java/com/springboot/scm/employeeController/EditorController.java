@@ -51,6 +51,8 @@ import com.springboot.scm.helpers.EmployeeHelper;
 import com.springboot.scm.helpers.Message;
 import com.springboot.scm.helpers.MessageType;
 import com.springboot.scm.helpers.ResourceNotFoundException;
+import com.springboot.scm.repositories.ArticleRepository;
+import com.springboot.scm.repositories.SocialMediaUrlsRepo;
 import com.springboot.scm.services.ArticleService;
 import com.springboot.scm.services.ComplainService;
 import com.springboot.scm.services.ContentCategoryService;
@@ -66,10 +68,12 @@ import com.springboot.scm.validator.UpdateGroup;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 
 @Controller
 @RequestMapping("/editor")
+@RequiredArgsConstructor
 public class EditorController<subCategoryService> {
 	
 	@Autowired
@@ -102,12 +106,136 @@ public class EditorController<subCategoryService> {
 	@Autowired
 	private ContentSubCategoryService subCategoryService;
 	
-	@RequestMapping("/dashboard")
-	public String editorDashboard(Model model) {
-		
-		return "editor/dashboard";
-	}
+	@Autowired
+    private  ArticleRepository articleRepository;
+
+	@Autowired
+    private  SocialMediaUrlsRepo socialMediaUrlsRepository;
 	
+  @GetMapping("/dashboard")
+    public String dashboard(Model model) {
+
+        // =====================================
+        // ARTICLE STATISTICS
+        // =====================================
+
+        model.addAttribute(
+            "totalArticles",
+            articleRepository.count()
+        );
+
+        model.addAttribute(
+            "pendingArticles",
+            articleRepository.countByApprovalStatus(
+                ArticleApprovalStatus.PENDING
+            )
+        );
+
+        model.addAttribute(
+            "approvedArticles",
+            articleRepository.countByApprovalStatus(
+                ArticleApprovalStatus.APPROVED
+            )
+        );
+
+        model.addAttribute(
+            "rejectedArticles",
+            articleRepository.countByApprovalStatus(
+                ArticleApprovalStatus.REJECTED
+            )
+        );
+
+        model.addAttribute(
+            "changesRequestedArticles",
+            articleRepository.countByApprovalStatus(
+                ArticleApprovalStatus.CHANGES_REQUESTED
+            )
+        );
+
+        model.addAttribute(
+            "draftArticles",
+            articleRepository.countByStatus("DRAFT")
+        );
+
+        model.addAttribute(
+            "publishedArticles",
+            articleRepository.countByStatus("PUBLISHED")
+        );
+
+        model.addAttribute(
+            "scheduledArticles",
+            articleRepository.countByStatus("SCHEDULED")
+        );
+
+        model.addAttribute(
+            "archivedArticles",
+            articleRepository.countByStatus("ARCHIVED")
+        );
+
+        model.addAttribute(
+            "totalArticleViews",
+            articleRepository.getTotalNewsViews()
+        );
+
+        // =====================================
+        // SOCIAL MEDIA STATISTICS
+        // =====================================
+
+        model.addAttribute(
+            "totalSocialPosts",
+            socialMediaUrlsRepository.count()
+        );
+
+        LocalDate today = LocalDate.now();
+
+        LocalDateTime startOfDay = today.atStartOfDay();
+
+        LocalDateTime endOfDay = today.plusDays(1).atStartOfDay();
+
+        model.addAttribute(
+            "todaySocialPosts",
+            socialMediaUrlsRepository.countByDateTimeBetween(
+                startOfDay,
+                endOfDay
+            )
+        );
+
+        model.addAttribute(
+            "recentSocialPosts",
+            socialMediaUrlsRepository
+                .findTop5ByOrderByDateTimeDesc()
+        );
+
+
+model.addAttribute("sortYoutubePosts",
+    socialMediaUrlsRepository.countByYoutubeSortLinkIsNotNullAndYoutubeSortLinkNot(""));
+
+model.addAttribute("youtubePosts",
+		socialMediaUrlsRepository
+		.countByYoutubeLinkIsNotNullAndYoutubeLinkNot(""));
+
+model.addAttribute("instagramPosts",
+    socialMediaUrlsRepository
+        .countByInstagramSortLinkIsNotNullAndInstagramSortLinkNot(""));
+
+model.addAttribute("facebookPosts",
+    socialMediaUrlsRepository
+        .countByFacebookSortLinkIsNotNullAndFacebookSortLinkNot(""));
+
+model.addAttribute("emergencyVideos",
+    socialMediaUrlsRepository
+        .countByEmergencyVideoIsNotNullAndEmergencyVideoNot(""));
+
+model.addAttribute("otherPosts",
+		socialMediaUrlsRepository.countByOtherLinkIsNotNullAndOtherLinkNot(""));
+
+        
+        // =====================================
+        // DASHBOARD PAGE
+        // =====================================
+
+        return "editor/dashboard";
+    }	
 	@RequestMapping("/advertisement/add")
 	public String advertisementsSave(Model model) {
 		
@@ -377,6 +505,7 @@ public class EditorController<subCategoryService> {
 	media.setInstagramSortLink(socialMediaUrlsForm.getInstagramSortLink());
 	media.setYoutubeSortLink(socialMediaUrlsForm.getYoutubeSortLink());
 	media.setYoutubeLink(socialMediaUrlsForm.getYoutubeLink());
+	media.setOtherLink(socialMediaUrlsForm.getOtherLink());
 	
 	
 	
@@ -496,6 +625,7 @@ public class EditorController<subCategoryService> {
 			socialUrlsForm.setYoutubeSortLink(oldUrl.getYoutubeSortLink());
 			socialUrlsForm.setInstagramSortLink(oldUrl.getInstagramSortLink());
 			socialUrlsForm.setFacebookSortLink(oldUrl.getFacebookSortLink());
+			socialUrlsForm.setOtherLink(oldUrl.getOtherLink());
 			
 		model.addAttribute("socialUrlsForm",socialUrlsForm);
 		model.addAttribute("id",id);
@@ -529,6 +659,8 @@ public class EditorController<subCategoryService> {
 		newUrl.setYoutubeSortLink(socialUrlsForm.getYoutubeSortLink());
 		newUrl.setInstagramSortLink(socialUrlsForm.getInstagramSortLink());
 		newUrl.setFacebookSortLink(socialUrlsForm.getFacebookSortLink());
+		newUrl.setOtherLink(socialUrlsForm.getOtherLink());
+		
 		
 		try {
 			
@@ -2014,10 +2146,7 @@ if (bindingResult.hasErrors()) {
                 .replaceAll("-+", "-");
     }
 
-
-
-
-
-
-
-}
+    
+    
+    
+    }

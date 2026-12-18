@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Editor Dashboard' : 'Editor Dashboard'}">
+        Editor Dashboard
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+		
+		
+		
+
+
+		<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 sm:p-6">
+
+		    <!-- =============================================== -->
+		    <!-- PAGE HEADER -->
+		    <!-- =============================================== -->
+
+		    <div class="flex flex-col md:flex-row md:items-center
+		                md:justify-between gap-4 mb-6">
+
+		        <div>
+		            <h1 class="text-2xl sm:text-3xl font-bold
+		                       text-gray-800 dark:text-white">
+		                Editor Dashboard
+		            </h1>
+
+		            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+		                Manage newsroom, review articles and monitor publishing activity.
+		            </p>
+		        </div>
+
+		        <div class="flex flex-wrap gap-2">
+
+		            <a th:href="@{/editor/article/add}"
+		               class="px-4 py-2 bg-blue-600 hover:bg-blue-700
+		                      text-white rounded-lg text-sm font-medium">
+		                <i class="fa-solid fa-pen-to-square mr-2"></i>
+		                Write Article
+		            </a>
+
+		            <a th:href="@{/editor/article/pending}"
+		               class="px-4 py-2 bg-white dark:bg-gray-800
+		                      border border-gray-300 dark:border-gray-700
+		                      text-gray-700 dark:text-gray-200
+		                      rounded-lg text-sm font-medium">
+		                <i class="fa-solid fa-clipboard-check mr-2"></i>
+		                Review Articles
+		            </a>
+
+		        </div>
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- ARTICLE OVERVIEW -->
+		    <!-- =============================================== -->
+
+		    <div class="mb-4">
+
+		        <h2 class="text-lg font-bold text-gray-800 dark:text-white">
+		            Article Overview
+		        </h2>
+
+		        <p class="text-xs text-gray-500 dark:text-gray-400">
+		            Overall newsroom article performance
+		        </p>
+
+		    </div>
+
+
+		    <div class="grid grid-cols-1 sm:grid-cols-2
+		                lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8">
+
+
+		        <!-- TOTAL ARTICLES -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-blue-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Total Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${totalArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        All newsroom articles
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-blue-100 text-blue-600">
+		                    <i class="fa-solid fa-newspaper text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- PENDING -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-yellow-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Pending Review
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-yellow-600 mt-2"
+		                        th:text="${pendingArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <a th:href="@{/editor/article/pending}"
+		                       class="text-xs text-blue-600 hover:underline mt-2 inline-block">
+		                        Review now →
+		                    </a>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-yellow-100 text-yellow-600">
+		                    <i class="fa-solid fa-clock text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- APPROVED -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-green-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Approved Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-green-600 mt-2"
+		                        th:text="${approvedArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        Approved by editor
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-green-100 text-green-600">
+		                    <i class="fa-solid fa-circle-check text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- REJECTED -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-red-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Rejected Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-red-600 mt-2"
+		                        th:text="${rejectedArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        Rejected submissions
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-red-100 text-red-600">
+		                    <i class="fa-solid fa-circle-xmark text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- CHANGES REQUESTED -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-purple-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Changes Requested
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-purple-600 mt-2"
+		                        th:text="${changesRequestedArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <a th:href="@{/editor/article/changes-requested}"
+		                       class="text-xs text-blue-600 hover:underline mt-2 inline-block">
+		                        View requests →
+		                    </a>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-purple-100 text-purple-600">
+		                    <i class="fa-solid fa-rotate text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- PUBLISHED -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-teal-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Published Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-teal-600 mt-2"
+		                        th:text="${publishedArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        Live on website
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-teal-100 text-teal-600">
+		                    <i class="fa-solid fa-globe text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- DRAFT -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-gray-400">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Draft Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-700
+		                               dark:text-white mt-2"
+		                        th:text="${draftArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        Unpublished content
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-gray-100 text-gray-600">
+		                    <i class="fa-solid fa-file-pen text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+
+		        <!-- SCHEDULED -->
+
+		        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl
+		                    shadow-sm border-l-4 border-indigo-500">
+
+		            <div class="flex justify-between items-center">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Scheduled Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-indigo-600 mt-2"
+		                        th:text="${scheduledArticles ?: 0}">
+		                        0
+		                    </h2>
+
+		                    <p class="text-xs text-gray-400 mt-2">
+		                        Upcoming publications
+		                    </p>
+		                </div>
+
+		                <div class="w-12 h-12 flex items-center justify-center
+		                            rounded-full bg-indigo-100 text-indigo-600">
+		                    <i class="fa-solid fa-calendar-days text-xl"></i>
+		                </div>
+
+		            </div>
+		        </div>
+
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- PERFORMANCE OVERVIEW -->
+		    <!-- =============================================== -->
+
+		    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Total Article Views
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${totalArticleViews ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <div class="bg-blue-100 text-blue-600 rounded-xl
+		                            p-4">
+		                    <i class="fa-solid fa-eye text-2xl"></i>
+		                </div>
+
+		            </div>
+
+		        </div>
+
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Archived Articles
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${archivedArticles ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <div class="bg-gray-100 dark:bg-gray-700
+		                            text-gray-600 dark:text-gray-300
+		                            rounded-xl p-4">
+		                    <i class="fa-solid fa-box-archive text-2xl"></i>
+		                </div>
+
+		            </div>
+
+		        </div>
+
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- SOCIAL MEDIA OVERVIEW -->
+		    <!-- =============================================== -->
+
+		    <div class="mb-4">
+
+		        <h2 class="text-lg font-bold text-gray-800 dark:text-white">
+		            Social Media Overview
+		        </h2>
+
+		        <p class="text-xs text-gray-500 dark:text-gray-400">
+		            Manage and monitor media content
+		        </p>
+
+		    </div>
+
+
+		    <div class="grid grid-cols-1 sm:grid-cols-2
+		                lg:grid-cols-3 gap-4 mb-8">
+
+
+		        <!-- TOTAL SOCIAL POSTS -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Total Social Posts
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${totalSocialPosts ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-solid fa-photo-film text-3xl text-blue-500"></i>
+
+		            </div>
+
+		        </div>
+
+
+		        <!-- TODAY POSTS -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Today's Posts
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${todaySocialPosts ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-solid fa-calendar-check text-3xl text-green-500"></i>
+
+		            </div>
+
+		        </div>
+
+
+		        <!-- YOUTUBE -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        YouTube Content
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${youtubePosts ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-brands fa-youtube text-3xl text-red-600"></i>
+
+		            </div>
+
+		        </div>
+
+
+		        <!-- INSTAGRAM -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Instagram Content
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${instagramPosts ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-brands fa-instagram text-3xl text-pink-500"></i>
+
+		            </div>
+
+		        </div>
+
+
+		        <!-- FACEBOOK -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Facebook Content
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${facebookPosts ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-brands fa-facebook text-3xl text-blue-600"></i>
+
+		            </div>
+
+		        </div>
+
+
+		        <!-- EMERGENCY VIDEOS -->
+
+		        <div class="bg-white dark:bg-gray-800 rounded-xl
+		                    shadow-sm p-5">
+
+		            <div class="flex items-center justify-between">
+
+		                <div>
+		                    <p class="text-sm text-gray-500 dark:text-gray-400">
+		                        Emergency Videos
+		                    </p>
+
+		                    <h2 class="text-3xl font-bold text-gray-800
+		                               dark:text-white mt-2"
+		                        th:text="${emergencyVideos ?: 0}">
+		                        0
+		                    </h2>
+		                </div>
+
+		                <i class="fa-solid fa-video text-3xl text-orange-500"></i>
+
+		            </div>
+
+		        </div>
+
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- QUICK ACTIONS -->
+		    <!-- =============================================== -->
+
+		    <div class="bg-white dark:bg-gray-800 rounded-xl
+		                shadow-sm p-5 mb-8">
+
+		        <h2 class="text-lg font-bold text-gray-800
+		                   dark:text-white mb-4">
+		            Quick Actions
+		        </h2>
+
+		        <div class="grid grid-cols-2 sm:grid-cols-3
+		                    lg:grid-cols-4 gap-3">
+
+
+		            <a th:href="@{/editor/category}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-blue-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-pen-to-square text-2xl text-blue-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Create Article
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/editor/article/pending}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-yellow-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-clipboard-check text-2xl text-yellow-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Review Articles
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/editor/category}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-green-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-newspaper text-2xl text-green-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Articles By Date
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/editor/category/}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-purple-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-layer-group text-2xl text-purple-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Categories
+		                </span>
+
+		            </a>
+
+
+		            <a 	data-th-href="@{'/editor/viewAllVideos'}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-pink-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-photo-film text-2xl text-pink-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Social Media
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/editor/article/changes-requested}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-orange-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-rotate text-2xl text-orange-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Change Requests
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/editor/article/scheduled}"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-indigo-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-calendar-days text-2xl text-indigo-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    Scheduled Posts
+		                </span>
+
+		            </a>
+
+
+		            <a th:href="@{/public/epaper}"
+		               target="_blank"
+		               class="flex flex-col items-center justify-center
+		                      p-4 rounded-lg border border-gray-200
+		                      dark:border-gray-700 hover:bg-teal-50
+		                      dark:hover:bg-gray-700 transition">
+
+		                <i class="fa-solid fa-book-open text-2xl text-teal-600 mb-2"></i>
+
+		                <span class="text-sm font-medium text-gray-700
+		                             dark:text-gray-200">
+		                    View ePaper
+		                </span>
+
+		            </a>
+
+		        </div>
+
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- RECENT SOCIAL MEDIA POSTS -->
+		    <!-- =============================================== -->
+
+		    <div class="bg-white dark:bg-gray-800 rounded-xl
+		                shadow-sm p-5 mb-8">
+
+		        <div class="flex justify-between items-center mb-4">
+
+		            <h2 class="text-lg font-bold text-gray-800 dark:text-white">
+		                Recent Social Media Posts
+		            </h2>
+
+		            <a th:href="@{/editor/social-media}"
+		               class="text-sm text-blue-600 hover:underline">
+		                View All
+		            </a>
+
+		        </div>
+
+
+		        <div class="overflow-x-auto">
+
+		            <table class="w-full text-sm text-left text-gray-600
+		                          dark:text-gray-300">
+
+		                <thead class="text-xs uppercase bg-gray-50
+		                              dark:bg-gray-700 dark:text-gray-300">
+
+		                    <tr>
+		                        <th class="px-4 py-3">Subject</th>
+		                        <th class="px-4 py-3">Media Type</th>
+		                        <th class="px-4 py-3">Posted By</th>
+		                        <th class="px-4 py-3">Date</th>
+		                        <th class="px-4 py-3">Platform</th>
+		                    </tr>
+
+		                </thead>
+
+
+		                <tbody>
+
+		                    <tr th:each="post : ${recentSocialPosts}"
+		                        class="border-b dark:border-gray-700
+		                               hover:bg-gray-50 dark:hover:bg-gray-700">
+
+		                        <td class="px-4 py-3 font-medium
+		                                   text-gray-800 dark:text-white"
+		                            th:text="${post.subject}">
+		                            News Update
+		                        </td>
+
+		                        <td class="px-4 py-3"
+		                            th:text="${post.mediaType}">
+		                            Video
+		                        </td>
+
+		                        <td class="px-4 py-3"
+		                            th:text="${post.postedBy}">
+		                            Editor
+		                        </td>
+
+		                        <td class="px-4 py-3"
+		                            th:text="${post.dateTime != null ?
+		                            #temporals.format(post.dateTime,'dd-MM-yyyy HH:mm') : '-'}">
+		                            Date
+		                        </td>
+
+		                        <td class="px-4 py-3">
+
+		                            <span th:if="${post.youtubeLink != null
+		                                          and !post.youtubeLink.isEmpty()}"
+		                                  class="text-red-600 font-medium">
+		                                YouTube
+		                            </span>
+
+		                            <span th:if="${post.instagramSortLink != null
+		                                          and !post.instagramSortLink.isEmpty()}"
+		                                  class="text-pink-600 font-medium">
+		                                Instagram
+		                            </span>
+
+		                            <span th:if="${post.facebookSortLink != null
+		                                          and !post.facebookSortLink.isEmpty()}"
+		                                  class="text-blue-600 font-medium">
+		                                Facebook
+		                            </span>
+
+		                            <span th:if="${post.youtubeLink == null
+		                                          and post.instagramSortLink == null
+		                                          and post.facebookSortLink == null}"
+		                                  class="text-gray-400">
+		                                Other
+		                            </span>
+
+		                        </td>
+
+		                    </tr>
+
+
+		                    <tr th:if="${#lists.isEmpty(recentSocialPosts)}">
+
+		                        <td colspan="5"
+		                            class="text-center py-8 text-gray-400">
+
+		                            <i class="fa-solid fa-photo-film text-3xl mb-2"></i>
+
+		                            <p>No social media posts available.</p>
+
+		                        </td>
+
+		                    </tr>
+
+		                </tbody>
+
+		            </table>
+
+		        </div>
+
+		    </div>
+
+
+		    <!-- =============================================== -->
+		    <!-- FOOTER -->
+		    <!-- =============================================== -->
+
+		    <div class="text-center text-xs text-gray-400 py-4">
+
+		        Gen-Z CM News Management System |
+		        Editor Dashboard
+
+		    </div>
+
+		</section>
+
+
+
+    </div>
+
+    <script>
+        console.log("HR Dashboard Loaded");
+    </script>
+
+</body>
+
+</html>

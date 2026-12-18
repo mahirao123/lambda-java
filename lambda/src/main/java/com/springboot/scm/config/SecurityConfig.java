@@ -163,7 +163,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasRole("NEWS MANAGER");
+                        .hasAnyRole("NEWS MANAGER","ADMIN");
             })
 
             .formLogin(login -> {
@@ -228,7 +228,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("EDITOR","NEWS MANAGER","TECH","HR","ADMIN");
+                        .hasAnyRole("EDITOR","NEWS MANAGER","TECH","HR","ADMIN","REPORTER","WRITER");
             })
 
             .formLogin(login -> {
@@ -268,11 +268,11 @@ public class SecurityConfig {
     }
     
     // ==============================
-    //  PODCASTER AND ANCHOR SECURITY
+    //  REPORTER SECURITY
     // ==============================
     @Bean
     @Order(4)
-    SecurityFilterChain productionTeamSecurity(
+    SecurityFilterChain productionTeamReporterSecurity(
             HttpSecurity http)
             throws Exception {
 
@@ -283,7 +283,7 @@ public class SecurityConfig {
                 )
             )
             .securityMatcher(
-                    "/production/**")
+                    "/writer/**")
 
             .authorizeHttpRequests(auth -> {
 
@@ -292,7 +292,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("PODCASTER","ANCHOR","MANAGER","HR","TECH","ADMIN");
+                        .hasAnyRole("PODCASTER","ANCHOR","NEWS MANAGER","HR","TECH","ADMIN","REPORTER","EDITOR","WRITER");
             })
 
             .formLogin(login -> {
@@ -330,12 +330,75 @@ public class SecurityConfig {
 
         return http.build();
     }
+    // ==============================
+    //  WRITER SECURITY
+    // ==============================
+    @Bean
+    @Order(5)
+    SecurityFilterChain productionTeamWriterSecurity(
+    		HttpSecurity http)
+    				throws Exception {
+    	
+    	http
+    	.csrf(csrf -> csrf
+    			.csrfTokenRepository(
+    					CookieCsrfTokenRepository.withHttpOnlyFalse()
+    					)
+    			)
+    	.securityMatcher(
+    			"/writer/**")
+    	
+    	.authorizeHttpRequests(auth -> {
+    		
+    		auth.requestMatchers(
+    				"/employee/login")
+    		.permitAll();
+    		
+    		auth.anyRequest()
+    		.hasAnyRole("PODCASTER","ANCHOR","NEWS MANAGER","HR","TECH","ADMIN","REPORTER","EDITOR","WRITER");
+    	})
+    	
+    	.formLogin(login -> {
+    		
+    		login.loginPage(
+    				"/employee/login");
+    		
+    		login.loginProcessingUrl(
+    				"/employee/authenticate");
+    		
+    		login.successHandler(
+    				successHandler);
+    		
+    		login.failureUrl(
+    				"/employee/login?error=true");
+    		
+    		login.usernameParameter(
+    				"email");
+    		
+    		login.passwordParameter(
+    				"password");
+    	})
+    	
+    	.logout(logout -> {
+    		
+    		logout.logoutUrl(
+    				"/employee/logout");
+    		
+    		logout.logoutSuccessUrl(
+    				"/employee/login?logout=true");
+    	})
+    	
+    	.csrf(
+    			AbstractHttpConfigurer::disable);
+    	
+    	return http.build();
+    }
     
     // ==============================
     //  FINANCE SECURITY
     // ==============================
     @Bean
-    @Order(5)
+    @Order(6)
     SecurityFilterChain financeSecurity(
             HttpSecurity http)
             throws Exception {
@@ -399,7 +462,7 @@ public class SecurityConfig {
     //  FINANCE SECURITY
     // ==============================
     @Bean
-    @Order(6)
+    @Order(7)
     SecurityFilterChain socialMeadiaSecurity(
             HttpSecurity http)
             throws Exception {
@@ -468,7 +531,7 @@ public class SecurityConfig {
     // EMPLOYEE SECURITY
     // ==============================
     @Bean
-    @Order(7)
+    @Order(8)
     SecurityFilterChain employeeSecurity(
             HttpSecurity http)
             throws Exception {
@@ -505,7 +568,9 @@ public class SecurityConfig {
                                 "SALES",
                                 "FINANCE",
                                 "NEWS MANAGER",                             
-                                "CUSTOMERCARE");
+                                "CUSTOMERCARE"
+                                ,"REPORTER",
+                                "WRITER");
             })
 
             .formLogin(login -> {
@@ -550,7 +615,7 @@ public class SecurityConfig {
     // HR SECURITY
     // ==============================
     @Bean
-    @Order(8)
+    @Order(9)
     SecurityFilterChain hrSecurity(
             HttpSecurity http)
             throws Exception {
@@ -612,7 +677,7 @@ public class SecurityConfig {
     // TECH SUPPORT SECURITY
     // ==============================
     @Bean
-    @Order(9)
+    @Order(10)
     SecurityFilterChain techSupportSecurity(
     		HttpSecurity http)
     				throws Exception {
@@ -674,7 +739,7 @@ public class SecurityConfig {
     // CUSTOMER CARE SECURITY
     // ==============================
     @Bean
-    @Order(10)
+    @Order(11)
     SecurityFilterChain customerCareSecurity(
     		HttpSecurity http)
     				throws Exception {
@@ -735,7 +800,7 @@ public class SecurityConfig {
 
     
 @Bean
-@Order(11)
+@Order(12)
 SecurityFilterChain commonSecurity(
         HttpSecurity http)
         throws Exception {

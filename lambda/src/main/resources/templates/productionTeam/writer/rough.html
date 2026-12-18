@@ -1,0 +1,138 @@
+<aside id="sidebar"
+       
+       class="fixed top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)]
+              bg-white border-r border-gray-200
+              dark:bg-gray-900 dark:border-gray-700
+              transition-transform">
+
+    <div class="h-full px-3 py-5 overflow-y-auto">
+
+        <!-- REPORTER PROFILE -->
+        <div class="flex items-center gap-3 p-3 mb-5
+                    bg-blue-50 dark:bg-gray-800 rounded-xl">
+
+            <img th:src="${loggedInEmployee.profilePic != null
+                         ? loggedInEmployee.profilePic
+                         : '/images/default-user.png'}"
+                 alt="Reporter"
+                 class="w-12 h-12 rounded-full object-cover">
+
+            <div class="min-w-0">
+                <p class="font-semibold text-gray-900 dark:text-white truncate"
+                   th:text="${loggedInEmployee.name}">
+                    Reporter Name
+                </p>
+
+                <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Reporter
+                </p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <ul class="space-y-2 font-medium">
+
+            <li>
+                <a th:href="@{/reporter/dashboard}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-gauge-high w-6"></i>
+                    <span class="ms-3">Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/editor/article/add}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-pen-to-square w-6"></i>
+                    <span class="ms-3">Create Article</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/articles}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-newspaper w-6"></i>
+                    <span class="ms-3">My Articles</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/drafts}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-file-lines w-6"></i>
+                    <span class="ms-3">Draft Articles</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/pending}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-clock w-6"></i>
+                    <span class="ms-3">Pending Approval</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/changes-requested}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-rotate w-6"></i>
+                    <span class="ms-3">Changes Requested</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/approved}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-circle-check w-6"></i>
+                    <span class="ms-3">Approved Articles</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/published}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-globe w-6"></i>
+                    <span class="ms-3">Published Articles</span>
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/reporter/rejected}"
+                   class="flex items-center p-3 rounded-lg
+                          text-gray-700 hover:bg-blue-50
+                          dark:text-gray-200 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-circle-xmark w-6"></i>
+                    <span class="ms-3">Rejected Articles</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="border-t border-gray-200 dark:border-gray-700 my-5"></div>
+
+        <a th:href="@{/logout}"
+           class="flex items-center p-3 rounded-lg
+                  text-red-600 hover:bg-red-50
+                  dark:hover:bg-gray-700">
+            <i class="fa-solid fa-right-from-bracket w-6"></i>
+            <span class="ms-3">Logout</span>
+        </a>
+
+    </div>
+</aside>

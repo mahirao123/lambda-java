@@ -30,8 +30,8 @@
 			</button>
 			
 			<div>
-				<h1 class="text-5xl text-center pb-2"> All Videos List</h1>
-				<form method="get" th:action="@{/editor/viewAllVideos}" class="flex gap-3 mb-6">
+				<h1 class="text-2xl md:text-5xl text-center pb-2">Social Media Posts</h1>
+				<form method="get" th:action="@{/editor/viewAllVideos}" class="flex gap-3 mb-6 p-10">
 
 					<input type="text" name="keyword" th:value="${keyword}" placeholder="Search videos..."
 						class="w-full rounded-lg border-gray-300" />

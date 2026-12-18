@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Editor Dashboard' : 'Editor Dashboard'}">
+        Editor Dashboard
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+		
+		
+		<!-- Only For Editor Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_EDITOR'}">
+		 <div th:replace="~{editor/sidebar :: editorSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_EDITOR'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+        <!-- Main Content -->
+        <main
+           class="flex-1 px-4 md:ml-64 transition-all duration-300">
+
+		   <!-- PAGE INTRO -->
+		   <section class="flex flex-col justify-between gap-4
+		                   rounded-2xl bg-blue-600 from-gray-900
+		                   to-gray-700 p-6 text-white md:flex-row
+		                   md:items-center mb-2">
+
+		       <div>
+		           <h3 class="text-xl font-bold md:text-2xl">
+		               Editor Dashboard
+		           </h3>
+
+		           <p class="mt-2 text-sm text-gray-300">
+		              Important add and view section for Editor department
+		           </p>
+		       </div>
+
+
+		   </section>
+
+			
+			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+			    <a 
+				data-th-href="@{'/editor/complainsResult'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Total Complain</h3>	
+					
+			    </a>
+				
+				<a 
+				 data-th-href="@{'/editor/advertisement/add'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Add Advertisement</h3>
+				    
+				</a>
+				<a 
+				 data-th-href="@{'/editor/advertisement/viewAdvertisement'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Advertisements</h3>
+				    
+				</a>
+
+
+				<a 
+				 data-th-href="@{'/editor/socialUrls/add'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+				    <h3 class="text-blue-500 text-2xl font-bold">Social Post</h3>
+				    
+				</a>
+				
+			    <a 
+				 data-th-href="@{'/editor/viewAllVideos'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+			        <h3 class="text-blue-500 text-2xl font-bold">All Posted Videos</h3>
+			        
+			    </a>
+				
+
+			    <a 
+				 data-th-href="@{'/editor/slidingText'}"
+				 class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
+			        <h3 class="text-blue-500 text-2xl font-bold">Add SlidingText</h3>
+			        
+			    </a>
+
+			    <a 
+				data-th-href="@{'/editor/viewSlidingText'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
+			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">View Sliding Text</h3>
+					<p 
+					
+					class="text-3xl font-bold"></p>
+			    </a>
+
+			    <a 
+				data-th-href="@{'/editor/viewLiveUrl'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
+			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">View Live Url</h3>
+			       
+			    </a>
+				
+			    <a 
+				data-th-href="@{'/editor/category'}"
+				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
+			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add/View category</h3>
+			       
+			    </a>
+
+
+			</div>
+
+        </main>
+
+    </div>
+
+    <script>
+        console.log("HR Dashboard Loaded");
+    </script>
+
+</body>
+
+</html>

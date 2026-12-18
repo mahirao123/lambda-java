@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.springboot.scm.employeeEntities.EmployeeDetails;
 import com.springboot.scm.entities.Article;
 
 import java.time.LocalDateTime;
@@ -164,16 +165,49 @@ Page<Article> findByStatusAndScheduledAtGreaterThanEqualOrderByScheduledAtAsc(
 Page<Article> findByBreakingNewsTrueOrderByUpdatedAtDesc(
         Pageable pageable);
 
+Page<Article> findByStatusNotIgnoreCase(
+        String status,
+        Pageable pageable
+);
+
+//All articles belonging to a reporter
+List<Article> findByAuthor(EmployeeDetails author);
+
+
+
+//Article lists
+List<Article> findByAuthorAndStatus(
+     EmployeeDetails author,
+     String status
+);
+
+List<Article> findByAuthorAndApprovalStatus(
+     EmployeeDetails author,
+     ArticleApprovalStatus approvalStatus
+);
 
 // =========================================================
 // ANALYTICS
 // =========================================================
 
+//Article counts
+long countByAuthor(EmployeeDetails author);
+
+long countByAuthorAndStatus(
+     EmployeeDetails author,
+     String status
+);
+
+long countByAuthorAndApprovalStatus(
+     EmployeeDetails author,
+     ArticleApprovalStatus approvalStatus
+);
 long countByStatus(String status);
 
 long countByApprovalStatus(ArticleApprovalStatus approvalStatus);
 
 long countByBreakingNewsTrue();
+
 
 long countByStatusAndPublishedAtBetween(
         String status,
@@ -204,10 +238,7 @@ int publishArticle(
         @Param("approvalStatus") ArticleApprovalStatus approvalStatus
 );
 
-Page<Article> findByStatusNotIgnoreCase(
-        String status,
-        Pageable pageable
-);
+
 
 }
 

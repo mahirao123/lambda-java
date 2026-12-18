@@ -28,7 +28,13 @@
 
             <div>
                 <h1 class="text-lg font-bold leading-tight">Gen-Z CM</h1>
-				<p class="text-xs text-gray-400">Editor</p>
+			
+				<div class="employee-role text-xs text-gray-400"
+				     th:text="${loggedInEmployee.role != null
+				         ? #strings.replace(loggedInEmployee.role, 'ROLE_', '')
+				         : 'Employee'}">
+				    Employee
+				</div>
             </div>
         </a>
 
@@ -63,6 +69,16 @@
             <span>ID Card</span>
         </a>
 
+		<a data-th-href="@{'/writer/dashboard'}" class="sidebar-link">
+		   <i class="fa-solid fa-pen-to-square  text-blue-600 mb-2"></i>
+		    <span>Manage Your ePaper</span>
+		</a>
+		
+		<a data-th-href="@{'/reporter/dashboard'}" class="sidebar-link">
+		   <i class="fa-solid fa-photo-film  text-pink-600 mb-2"></i>
+		    <span>Manage Your Social Media</span>
+		</a>
+		
     </nav>
 
     <p class="mb-3 mt-9 px-3 text-xs font-semibold uppercase

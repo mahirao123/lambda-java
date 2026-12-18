@@ -33,6 +33,8 @@ public class SocialMediaUrls {
 	
 	private String  youtubeEmbedLink;
 	
+	private String otherLink;
+	
 	private String  youtubeSortEmbedLink;
 	
 	private String youtubeThumbnailLink;

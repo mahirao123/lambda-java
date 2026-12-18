@@ -85,6 +85,22 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
                         "/editor/dashboard");
                 return;
             }
+            
+            // REPORTER Redirect
+            if (role.equals("ROLE_REPORTER")) {
+            	
+            	response.sendRedirect(
+            			"/reporter/dashboard");
+            	return;
+            }
+            
+            // Editor Redirect
+            if (role.equals("ROLE_WRITER")) {
+            	
+            	response.sendRedirect(
+            			"/writer/dashboard");
+            	return;
+            }
 
 
             // FINANCE Redirect

@@ -28,7 +28,12 @@
 
             <div>
                 <h1 class="text-lg font-bold leading-tight">Gen-Z CM</h1>
-				<p class="text-xs text-gray-400">Finance Department</p>
+				<div class="employee-role text-xs text-gray-400"
+				     th:text="${loggedInEmployee.role != null
+				         ? #strings.replace(loggedInEmployee.role, 'ROLE_', '')
+				         : 'Employee'}">
+				    Employee
+				</div>
             </div>
         </a>
 

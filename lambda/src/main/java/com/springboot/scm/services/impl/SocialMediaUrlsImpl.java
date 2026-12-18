@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -17,8 +18,9 @@ import com.springboot.scm.entities.SocialMediaUrls;
 import com.springboot.scm.repositories.SocialMediaUrlsRepo;
 import com.springboot.scm.services.SocialMediaUrlsService;
 import com.springboot.scm.util.SocialMediaUrlUtil;
-
-
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 @Service
 public class SocialMediaUrlsImpl implements SocialMediaUrlsService{
 	
@@ -104,5 +106,159 @@ public class SocialMediaUrlsImpl implements SocialMediaUrlsService{
 		
 	}
 
+  @Override
+  @Transactional(readOnly = true)
+  public long getEmployeePostCount(String employeeId) {
+     return socialRepo.countByEmployee_EmployeeId(employeeId);
+ }
+  
+  
+@Override
+@Transactional(readOnly = true)
+public SocialMediaUrls getByIdAndEmployee(
+        String id, String employeeId) {
 
+    return socialRepo.findByIdAndEmployee_EmployeeId(
+            id, employeeId
+    ).orElseThrow(() ->
+        new RuntimeException(
+            "Post not found or you are not authorized to access it."
+        ));
 }
+
+@Override
+@Transactional(readOnly = true)
+public List<SocialMediaUrls> getPostsByEmployee(
+        String employeeId) {
+
+    return socialRepo
+            .findByEmployee_EmployeeIdOrderByDateTimeDesc(
+                    employeeId);
+}
+
+@Override
+@Transactional(readOnly = true)
+public Page<SocialMediaUrls> getPostsByEmployee(
+        String employeeId, Pageable pageable) {
+
+    return socialRepo.findByEmployee_EmployeeId(
+            employeeId, pageable);
+}
+
+@Override
+@Transactional(readOnly = true)
+public Page<SocialMediaUrls> searchEmployeePosts(
+        String employeeId,
+        String keyword,
+        Pageable pageable) {
+
+    return socialRepo.searchEmployeePosts(
+            employeeId, keyword, pageable);
+}
+
+@Override
+@Transactional(readOnly = true)
+public Page<SocialMediaUrls> getAllPosts(Pageable pageable) {
+    return socialRepo.findAllByOrderByDateTimeDesc(pageable);
+}
+
+
+  
+	
+}
+
+
+//
+//package com.springboot.scm.services.impl;
+//
+//import java.util.List;
+//
+//import org.springframework.data.domain.Page;
+//import org.springframework.data.domain.Pageable;
+//import org.springframework.stereotype.Service;
+//
+//
+//import com.springboot.scm.entities.SocialMediaUrls;
+//import com.springboot.scm.repositories.SocialMediaUrlsRepo;
+//import com.springboot.scm.services.SocialMediaUrlsService;
+//
+//import lombok.RequiredArgsConstructor;
+//
+//@Service
+//@RequiredArgsConstructor
+//@Transactional
+//public class SocialMediaUrlsServiceImpl
+//        implements SocialMediaUrlsService {
+//
+//    private final SocialMediaUrlsRepo repository;
+//
+//    @Override
+//    public SocialMediaUrls save(SocialMediaUrls post) {
+//        return repository.save(post);
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public SocialMediaUrls getById(String id) {
+//        return repository.findById(id)
+//                .orElseThrow(() ->
+//                    new RuntimeException("Social media post not found"));
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public SocialMediaUrls getByIdAndEmployee(
+//            String id, String employeeId) {
+//
+//        return repository.findByIdAndEmployee_EmployeeId(
+//                id, employeeId
+//        ).orElseThrow(() ->
+//            new RuntimeException(
+//                "Post not found or you are not authorized to access it."
+//            ));
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public List<SocialMediaUrls> getPostsByEmployee(
+//            String employeeId) {
+//
+//        return repository
+//                .findByEmployee_EmployeeIdOrderByDateTimeDesc(
+//                        employeeId);
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public Page<SocialMediaUrls> getPostsByEmployee(
+//            String employeeId, Pageable pageable) {
+//
+//        return repository.findByEmployee_EmployeeId(
+//                employeeId, pageable);
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public Page<SocialMediaUrls> searchEmployeePosts(
+//            String employeeId,
+//            String keyword,
+//            Pageable pageable) {
+//
+//        return repository.searchEmployeePosts(
+//                employeeId, keyword, pageable);
+//    }
+//
+//    @Override
+//    @Transactional(readOnly = true)
+//    public Page<SocialMediaUrls> getAllPosts(Pageable pageable) {
+//        return repository.findAllByOrderByDateTimeDesc(pageable);
+//    }
+//
+//    @Override
+//    public void delete(String id) {
+//        repository.deleteById(id);
+//    }
+//
+
+//}
+

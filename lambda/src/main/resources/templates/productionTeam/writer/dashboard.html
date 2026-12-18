@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+	  <title
+	      data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Writer' : 'Writer'}">
+	      Writer
+	  </title>
+
+<body>
+
+<div id="content">
+
+    <div th:replace="~{productionTeam/writer/sidebar :: writerSidebar}"></div>
+
+    <main class="px-2 sm:ml-64  bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+		<!-- TOP NAVBAR -->
+		<header class="bg-white shadow-sm px-5 lg:px-8 py-4 mb-4
+		               flex justify-between items-center">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    Writer Dashboard
+                </h1>
+
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    Welcome,
+                    <span class="font-semibold"
+                          th:text="${loggedInEmployee.name}">Writer</span>.
+                    Manage your news articles and submissions.
+                </p>
+            </div>
+
+		    <div class="flex items-center gap-4">
+
+		        <div class="text-right hidden sm:block">
+		            <p class="font-semibold text-gray-800"
+		               th:text="${loggedInEmployee.name}">
+		                News Writer
+		            </p>
+					<div class="employee-role text-xs text-gray-400"
+					     th:text="${loggedInEmployee.role != null
+					         ? #strings.replace(loggedInEmployee.role, 'ROLE_', '')
+					         : 'Employee'}">
+					    Employee
+					</div>
+		        </div>
+
+		        <img th:src="${loggedInEmployee.profilePic}"
+		             onerror="this.src='/images/default-profile.png'"
+		             class="w-10 h-10 rounded-full object-cover border"
+		             alt="Profile">
+
+		    </div>
+		</header>
+
+
+
+        <!-- STATISTICS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-7">
+
+            <!-- TOTAL -->
+            <a th:href="@{/writer/articles}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl shadow-sm
+                      border border-gray-200 dark:border-gray-800
+                      hover:shadow-md transition">
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-gray-500">Total Articles</p>
+                        <h2 class="text-3xl font-bold mt-2 text-gray-900 dark:text-white"
+                            th:text="${totalArticles}">0</h2>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-xl bg-blue-100
+                                text-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-newspaper text-xl"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Add Category-> subCategory ->Article -->
+			
+			<a th:href="@{'/editor/category'}"
+			   class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+			          border-gray-200 dark:border-gray-800">
+			    <p class="text-gray-500  font-bold hover:text-blue-500">Add/View category</p>
+			    <p class="text-xs text-gray-400 mt-1">
+			       First add (Category->SubCategory->Articles)
+			    </p>
+			</a>
+			
+			<a data-th-href="@{'/editor/complainsResult'}"
+			   class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+			          border-gray-200 dark:border-gray-800">
+			    <p class="text-gray-500  font-bold hover:text-blue-500">View Complain/News</p>
+			    <p class="text-xs text-gray-400 mt-1">
+			      Complain as a news take if required
+			    </p>
+			</a>
+			
+			<a data-th-href="@{'/editor/viewAllVideos'}"
+			   class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+			          border-gray-200 dark:border-gray-800">
+			    <p class="text-gray-500  font-bold hover:text-blue-500">View Social Post</p>
+			    <p class="text-xs text-gray-400 mt-1">
+			       All social media videos link
+			    </p>
+			</a>
+			
+            <!-- DRAFT -->
+            <a th:href="@{/writer/drafts}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl shadow-sm
+                      border border-gray-200 dark:border-gray-800
+                      hover:shadow-md transition">
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-gray-500">Draft Articles</p>
+                        <h2 class="text-3xl font-bold mt-2 text-amber-500"
+                            th:text="${draftArticles}">0</h2>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-xl bg-amber-100
+                                text-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-file-pen text-xl"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- PENDING -->
+            <a th:href="@{/writer/pending}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl shadow-sm
+                      border border-gray-200 dark:border-gray-800
+                      hover:shadow-md transition">
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-gray-500">Pending Approval</p>
+                        <h2 class="text-3xl font-bold mt-2 text-purple-600"
+                            th:text="${pendingArticles}">0</h2>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-xl bg-purple-100
+                                text-purple-600 flex items-center justify-center">
+                        <i class="fa-solid fa-clock text-xl"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- PUBLISHED -->
+            <a th:href="@{/writer/published}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl shadow-sm
+                      border border-gray-200 dark:border-gray-800
+                      hover:shadow-md transition">
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-gray-500">Published Articles</p>
+                        <h2 class="text-3xl font-bold mt-2 text-green-600"
+                            th:text="${publishedArticles}">0</h2>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-xl bg-green-100
+                                text-green-600 flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-xl"></i>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- REVIEW STATUS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
+
+            <a th:href="@{/writer/approved}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+                      border-gray-200 dark:border-gray-800">
+
+                <p class="text-sm text-gray-500">Approved Articles</p>
+                <h3 class="text-2xl font-bold text-green-600 mt-2"
+                    th:text="${approvedArticles}">0</h3>
+                <p class="text-xs text-gray-400 mt-1">
+                    Approved by News Manager
+                </p>
+            </a>
+
+            <a th:href="@{/writer/changes-requested}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+                      border-gray-200 dark:border-gray-800">
+
+                <p class="text-sm text-gray-500">Changes Requested</p>
+                <h3 class="text-2xl font-bold text-amber-600 mt-2"
+                    th:text="${changesRequestedArticles}">0</h3>
+                <p class="text-xs text-gray-400 mt-1">
+                    Articles requiring correction
+                </p>
+            </a>
+
+            <a th:href="@{/writer/rejected}"
+               class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+                      border-gray-200 dark:border-gray-800">
+
+                <p class="text-sm text-gray-500">Rejected Articles</p>
+                <h3 class="text-2xl font-bold text-red-600 mt-2"
+                    th:text="${rejectedArticles}">0</h3>
+                <p class="text-xs text-gray-400 mt-1">
+                    View editorial decisions
+                </p>
+            </a>
+
+        </div>
+
+        <!-- RECENT ARTICLES -->
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm
+                    border border-gray-200 dark:border-gray-800">
+
+            <div class="flex items-center justify-between p-5
+                        border-b border-gray-200 dark:border-gray-800">
+
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900 dark:text-white">
+                        Recent Articles
+                    </h2>
+                    <p class="text-sm text-gray-500">
+                        Your latest article submissions
+                    </p>
+                </div>
+
+                <a th:href="@{/writer/articles}"
+                   class="text-sm text-blue-600 hover:underline">
+                    View All
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+
+                    <thead class="text-xs uppercase bg-gray-50
+                                  dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+
+                        <tr>
+                            <th class="px-5 py-4">Article</th>
+                            <th class="px-5 py-4">Article ID</th>
+                            <th class="px-5 py-4">Status</th>
+                            <th class="px-5 py-4">Approval</th>
+                            <th class="px-5 py-4">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="article : ${recentArticles}"
+                            class="border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800">
+
+                            <td class="px-5 py-4 font-medium text-gray-900 dark:text-white"
+                                th:text="${article.title}">
+                                Article title
+                            </td>
+
+                            <td class="px-5 py-4"
+                                th:text="${article.articleId}">
+                                Article ID
+                            </td>
+
+                            <td class="px-5 py-4"
+                                th:text="${article.status}">
+                                DRAFT
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <span th:if="${article.approvalStatus == null}"
+                                      class="text-gray-500">Not submitted</span>
+
+                                <span th:if="${article.approvalStatus != null}"
+                                      th:text="${article.approvalStatus}"
+                                      class="text-xs font-semibold">
+                                    PENDING
+                                </span>
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <a th:href="@{/reporter/articles}"
+                                   class="text-blue-600 hover:underline">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(recentArticles)}">
+                            <td colspan="5"
+                                class="px-5 py-10 text-center text-gray-500">
+                                No articles found. Start writing your first article.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Reporter dashboard page scripts can be added here.
+</script>
+
+</body>
+</html>
