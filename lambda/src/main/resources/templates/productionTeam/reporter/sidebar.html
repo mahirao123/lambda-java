@@ -74,6 +74,18 @@
 		    Assignments
 		</a>
 		
+		<a th:href="@{/editor/socialUrls/add}"
+		   class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800">
+		    <i class="fa-solid fa-plus text-xl"></i>
+		     Add New Social Post
+		</a>
+		
+		<a th:href="@{/reporter/employeePosts}"
+		   class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800">
+		    <i class="fa-solid fa-list-check"></i>
+		    Manage My Posts
+		</a>
+		
 		<!-- NAVIGATION -->
 		<ul class="space-y-2 font-medium">
 			
@@ -91,55 +103,7 @@
 		            <i class="fa-solid fa-newspaper w-6"></i>
 		            <span class="ms-3">My Articles</span>
 		        </a>
-		    </li>
 
-		    <li>
-		        <a th:href="@{/writer/drafts}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-file-lines w-6"></i>
-		            <span class="ms-3">Draft Articles</span>
-		        </a>
-		    </li>
-
-		    <li>
-		        <a th:href="@{/writer/pending}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-clock w-6"></i>
-		            <span class="ms-3">Pending Approval</span>
-		        </a>
-		    </li>
-
-		    <li>
-		        <a th:href="@{/writer/changes-requested}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-rotate w-6"></i>
-		            <span class="ms-3">Changes Requested</span>
-		        </a>
-		    </li>
-
-		    <li>
-		        <a th:href="@{/writer/approved}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-circle-check w-6"></i>
-		            <span class="ms-3">Approved Articles</span>
-		        </a>
-		    </li>
-
-		    <li>
-		        <a th:href="@{/writer/published}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-globe w-6"></i>
-		            <span class="ms-3">Published Articles</span>
-		        </a>
-		    </li>
-
-		    <li>
-		        <a th:href="@{/writer/rejected}"
-		           class="flex items-center p-3 rounded-lg sidebar-link">
-		            <i class="fa-solid fa-circle-xmark w-6"></i>
-		            <span class="ms-3">Rejected Articles</span>
-		        </a>
-		    </li>
 
 		</ul>
 		

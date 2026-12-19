@@ -7,6 +7,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.springboot.scm.employeeEntities.EmployeeDetails;
@@ -14,6 +15,7 @@ import com.springboot.scm.employeeServices.EmployeeService;
 import com.springboot.scm.entities.Article;
 import com.springboot.scm.enums.ArticleApprovalStatus;
 import com.springboot.scm.repositories.ArticleRepository;
+import com.springboot.scm.services.ArticleService;
 
 @Controller
 @RequestMapping("/writer")
@@ -22,11 +24,15 @@ public class WriterController {
 	
     private  ArticleRepository articleRepository;
     
+    private ArticleService articleService;
+    
     private  EmployeeService employeeService;
 
     public WriterController(
+    		ArticleService articleService,
             ArticleRepository articleRepository,
             EmployeeService employeeService) {
+    	this.articleService=articleService;
         this.articleRepository = articleRepository;
         this.employeeService = employeeService;
     }
@@ -107,7 +113,7 @@ public class WriterController {
     }
 
     // =====================================================
-    // ALL MY ARTICLES
+    // ALL MY ARTICLE
     // =====================================================
 
     @GetMapping("/articles")
@@ -127,7 +133,21 @@ public class WriterController {
         model.addAttribute("pageDescription",
                 "View and manage all your submitted articles.");
 
-        return "productionTeam/reporter/articles";
+        return "productionTeam/writer/articles";
+    }
+    
+    
+    // =====================================================
+    // Article ById ARTICLE
+    // =====================================================
+    @GetMapping("/article/{articleId}")
+    public String myArticlesById(
+    		@PathVariable("articleId")String articleId,
+    		Model model) {
+
+       model.addAttribute("article",articleService.getArticleByArticleId(articleId));
+    	
+    	return "productionTeam/writer/view-article";
     }
 
     // =====================================================

@@ -17,41 +17,164 @@
 	<div id="content" class="min-h-screen flex flex-col">
 
 
-
 		<!-- Main Content -->
 		<main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
 
 			
-			<button type="button"
-			        class="action-btn back-btn"
-			        onclick="history.back()">
-			<i class="fa-solid fa-arrow-left mr-1"></i>
-			    Back
-			</button>
+			<form method="get"
+			      th:action="@{/editor/viewAllVideos}"
+			      class="flex gap-3 py-10">
+
+			    <input type="text"
+			           name="keyword"
+			           th:value="${keyword}"
+			           placeholder="Search videos..."
+			           class="w-full rounded-lg border border-gray-300 px-4 py-2" />
+
+			    <button type="submit"
+			            class="bg-blue-600 text-white px-6 py-2 rounded-lg cursor-pointer">
+			        Search
+			    </button>
+
+			</form>
+
 			
 			<div>
-				<h1 class="text-2xl md:text-5xl text-center pb-2">Social Media Posts</h1>
-				<form method="get" th:action="@{/editor/viewAllVideos}" class="flex gap-3 mb-6 p-10">
+				
 
-					<input type="text" name="keyword" th:value="${keyword}" placeholder="Search videos..."
-						class="w-full rounded-lg border-gray-300" />
+				<div class="flex items-center justify-between w-full gap-2">
 
-					<button class="bg-blue-600 text-white px-6 rounded-lg cursor-pointer">
+				    <span class="text-2xl md:text-5xl pb-2">
 
-						Search
+				        Social Media Posts
 
-					</button>
+				        <span class="bg-blue-500 text-red-600 px-2 py-1 rounded"
+				              th:text="${socialMediaPage.totalElements}">0</span>
 
-				</form>
+				    </span>
 
-				<div class=" w-cover ">
-					<span class="bg-blue-500 text-red-600 px-2 py-1 rounded">
-						Total Video Posts:
-						<span th:text="${socialMediaPage.totalElements}">0</span>
-					</span>
+				    <button type="button"
+				            class="bg-gray-500 text-white px-4 md:px-6 py-2 rounded-lg cursor-pointer ml-auto shrink-0"
+				            onclick="history.back()">
+
+				        <i class="fa-solid fa-arrow-left mr-1"></i>
+				        Back
+
+				    </button>
+
 				</div>
 
+				<!-- VIDEO SEARCH FILTERS -->
+				<div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border
+				            border-gray-200 dark:border-gray-700 my-5">
 
+				    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">
+				        <i class="fa-solid fa-filter mr-2 text-blue-600"></i>
+				        Search Videos
+				    </h3>
+
+				    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+				        <!-- REGISTER DATE -->
+				        <div class="flex flex-col gap-2">
+				            <label for="postedDate"
+				                   class="font-semibold text-gray-700 dark:text-gray-200">
+				                Register Date
+				            </label>
+
+				            <input type="date"
+				                   id="postedDate"
+				                   class="w-full border border-gray-300 rounded-lg
+				                          px-4 py-2.5 bg-white dark:bg-gray-700
+				                          dark:text-white">
+				        </div>
+
+				        <!-- VIDEO TYPE -->
+				        <div class="flex flex-col gap-2">
+				            <label for="videoType"
+				                   class="font-semibold text-gray-700 dark:text-gray-200">
+				                Video Type
+				            </label>
+
+				            <select id="videoType"
+				                    class="w-full border border-gray-300 rounded-lg
+				                           px-4 py-2.5 bg-white dark:bg-gray-700
+				                           dark:text-white">
+
+				                <option value="">All Videos</option>
+				                <option value="emergencyVideo">Emergency Video</option>
+				                <option value="youtube">YouTube Video</option>
+				                <option value="instagram">Instagram Link</option>
+				                <option value="facebook">Facebook Link</option>
+				                <option value="noVideo">No Video</option>
+
+				            </select>
+				        </div>
+
+				        <!-- VIDEO STATUS -->
+				        <div class="flex flex-col gap-2">
+				            <label for="videoStatus"
+				                   class="font-semibold text-gray-700 dark:text-gray-200">
+				                Video Status
+				            </label>
+
+				            <select id="videoStatus"
+				                    class="w-full border border-gray-300 rounded-lg
+				                           px-4 py-2.5 bg-white dark:bg-gray-700
+				                           dark:text-white">
+
+				                <option value="">All Status</option>
+				                <option value="available">Video Available</option>
+				                <option value="unavailable">No Video Available</option>
+
+				            </select>
+				        </div>
+
+				        <!-- BUTTONS -->
+				        <div class="flex items-end gap-2">
+
+				            <button type="button"
+				                    onclick="searchVideos()"
+				                    class="flex-1 px-4 py-2.5 bg-blue-600
+				                           hover:bg-blue-700 text-white
+				                           rounded-lg font-semibold">
+
+				                <i class="fa-solid fa-search mr-1"></i>
+				                Search
+
+				            </button>
+
+				            <button type="button"
+				                    onclick="resetVideoSearch()"
+				                    class="px-4 py-2.5 bg-gray-500
+				                           hover:bg-gray-600 text-white
+				                           rounded-lg font-semibold">
+
+				                <i class="fa-solid fa-rotate-left"></i>
+
+				            </button>
+
+				        </div>
+
+				    </div>
+
+				    <!-- SEARCH RESULT -->
+				    <p id="searchResult"
+				       class="mt-4 text-sm font-medium text-gray-500 dark:text-gray-300">
+
+				        Showing all videos.
+
+				    </p>
+
+				    <!-- NO FILTER RESULTS -->
+				    <p id="filterNoResults"
+				       class="hidden mt-4 text-center text-red-500 font-semibold">
+
+				        No videos match your search criteria.
+
+				    </p>
+
+				</div>
 
 
 				<div class="contacts_container">
@@ -63,117 +186,7 @@
 						<div data-th-replace="~{message :: messagebox}"></div>
 
 						<!-- VIDEO  SEARCH FILTERS -->
-<!-- VIDEO SEARCH FILTERS -->
-<div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border
-            border-gray-200 dark:border-gray-700 my-5">
 
-    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">
-        <i class="fa-solid fa-filter mr-2 text-blue-600"></i>
-        Search Videos
-    </h3>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-        <!-- REGISTER DATE -->
-        <div class="flex flex-col gap-2">
-            <label for="postedDate"
-                   class="font-semibold text-gray-700 dark:text-gray-200">
-                Register Date
-            </label>
-
-            <input type="date"
-                   id="postedDate"
-                   class="w-full border border-gray-300 rounded-lg
-                          px-4 py-2.5 bg-white dark:bg-gray-700
-                          dark:text-white">
-        </div>
-
-        <!-- VIDEO TYPE -->
-        <div class="flex flex-col gap-2">
-            <label for="videoType"
-                   class="font-semibold text-gray-700 dark:text-gray-200">
-                Video Type
-            </label>
-
-            <select id="videoType"
-                    class="w-full border border-gray-300 rounded-lg
-                           px-4 py-2.5 bg-white dark:bg-gray-700
-                           dark:text-white">
-
-                <option value="">All Videos</option>
-                <option value="emergencyVideo">Emergency Video</option>
-                <option value="youtube">YouTube Video</option>
-                <option value="instagram">Instagram Link</option>
-                <option value="facebook">Facebook Link</option>
-                <option value="noVideo">No Video</option>
-
-            </select>
-        </div>
-
-        <!-- VIDEO STATUS -->
-        <div class="flex flex-col gap-2">
-            <label for="videoStatus"
-                   class="font-semibold text-gray-700 dark:text-gray-200">
-                Video Status
-            </label>
-
-            <select id="videoStatus"
-                    class="w-full border border-gray-300 rounded-lg
-                           px-4 py-2.5 bg-white dark:bg-gray-700
-                           dark:text-white">
-
-                <option value="">All Status</option>
-                <option value="available">Video Available</option>
-                <option value="unavailable">No Video Available</option>
-
-            </select>
-        </div>
-
-        <!-- BUTTONS -->
-        <div class="flex items-end gap-2">
-
-            <button type="button"
-                    onclick="searchVideos()"
-                    class="flex-1 px-4 py-2.5 bg-blue-600
-                           hover:bg-blue-700 text-white
-                           rounded-lg font-semibold">
-
-                <i class="fa-solid fa-search mr-1"></i>
-                Search
-
-            </button>
-
-            <button type="button"
-                    onclick="resetVideoSearch()"
-                    class="px-4 py-2.5 bg-gray-500
-                           hover:bg-gray-600 text-white
-                           rounded-lg font-semibold">
-
-                <i class="fa-solid fa-rotate-left"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- SEARCH RESULT -->
-    <p id="searchResult"
-       class="mt-4 text-sm font-medium text-gray-500 dark:text-gray-300">
-
-        Showing all videos.
-
-    </p>
-
-    <!-- NO FILTER RESULTS -->
-    <p id="filterNoResults"
-       class="hidden mt-4 text-center text-red-500 font-semibold">
-
-        No videos match your search criteria.
-
-    </p>
-
-</div>
 						<!-- table Start -->
 						<table id="videoTable"
 						data-th-unless="${socialMediaPage.empty}"

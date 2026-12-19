@@ -673,54 +673,15 @@ lang="en">
 
 			            </a>
 
-
-			            <a th:href="@{/editor/article/pending}"
-			               class="flex flex-col items-center justify-center
-			                      p-4 rounded-lg border border-gray-200
-			                      dark:border-gray-700 hover:bg-yellow-50
-			                      dark:hover:bg-gray-700 transition">
-
-			                <i class="fa-solid fa-clipboard-check text-2xl text-yellow-600 mb-2"></i>
-
-			                <span class="text-sm font-medium text-gray-700
-			                             dark:text-gray-200">
-			                    Review Articles
-			                </span>
-
-			            </a>
-
-
-			            <a th:href="@{/editor/category}"
-			               class="flex flex-col items-center justify-center
-			                      p-4 rounded-lg border border-gray-200
-			                      dark:border-gray-700 hover:bg-green-50
-			                      dark:hover:bg-gray-700 transition">
-
-			                <i class="fa-solid fa-newspaper text-2xl text-green-600 mb-2"></i>
-
-			                <span class="text-sm font-medium text-gray-700
-			                             dark:text-gray-200">
-			                    Articles By Date
-			                </span>
-
-			            </a>
-
-
-			            <a th:href="@{/editor/category/}"
-			               class="flex flex-col items-center justify-center
-			                      p-4 rounded-lg border border-gray-200
-			                      dark:border-gray-700 hover:bg-purple-50
-			                      dark:hover:bg-gray-700 transition">
-
-			                <i class="fa-solid fa-layer-group text-2xl text-purple-600 mb-2"></i>
-
-			                <span class="text-sm font-medium text-gray-700
-			                             dark:text-gray-200">
-			                    Categories
-			                </span>
-
-			            </a>
-
+						<a data-th-href="@{'/editor/complainsResult'}"
+						   class="bg-white dark:bg-gray-900 p-5 rounded-xl border
+						          border-gray-200 dark:border-gray-800">
+						    <p class="text-red-500  font-bold hover:text-blue-500">View Complain/News</p>
+						    <p class="text-xs text-gray-400 mt-1">
+						      Complain as a news take if required
+						    </p>
+						</a>
+						
 
 			            <a 	data-th-href="@{'/editor/viewAllVideos'}"
 			               class="flex flex-col items-center justify-center
@@ -732,39 +693,7 @@ lang="en">
 
 			                <span class="text-sm font-medium text-gray-700
 			                             dark:text-gray-200">
-			                  All Social Media
-			                </span>
-
-			            </a>
-
-
-			            <a th:href="@{/editor/article/changes-requested}"
-			               class="flex flex-col items-center justify-center
-			                      p-4 rounded-lg border border-gray-200
-			                      dark:border-gray-700 hover:bg-orange-50
-			                      dark:hover:bg-gray-700 transition">
-
-			                <i class="fa-solid fa-rotate text-2xl text-orange-600 mb-2"></i>
-
-			                <span class="text-sm font-medium text-gray-700
-			                             dark:text-gray-200">
-			                    Change Requests
-			                </span>
-
-			            </a>
-
-
-			            <a th:href="@{/editor/article/scheduled}"
-			               class="flex flex-col items-center justify-center
-			                      p-4 rounded-lg border border-gray-200
-			                      dark:border-gray-700 hover:bg-indigo-50
-			                      dark:hover:bg-gray-700 transition">
-
-			                <i class="fa-solid fa-calendar-days text-2xl text-indigo-600 mb-2"></i>
-
-			                <span class="text-sm font-medium text-gray-700
-			                             dark:text-gray-200">
-			                    Scheduled Posts
+			                  All Social Posts
 			                </span>
 
 			            </a>
@@ -859,34 +788,10 @@ lang="en">
 			                            Date
 			                        </td>
 
-			                        <td class="px-4 py-3">
 
-			                            <span th:if="${post.youtubeLink != null
-			                                          and !post.youtubeLink.isEmpty()}"
-			                                  class="text-red-600 font-medium">
-			                                YouTube
-			                            </span>
-
-			                            <span th:if="${post.instagramSortLink != null
-			                                          and !post.instagramSortLink.isEmpty()}"
-			                                  class="text-pink-600 font-medium">
-			                                Instagram
-			                            </span>
-
-			                            <span th:if="${post.facebookSortLink != null
-			                                          and !post.facebookSortLink.isEmpty()}"
-			                                  class="text-blue-600 font-medium">
-			                                Facebook
-			                            </span>
-
-			                            <span th:if="${post.youtubeLink == null
-			                                          and post.instagramSortLink == null
-			                                          and post.facebookSortLink == null}"
-			                                  class="text-gray-400">
-			                                Other
-			                            </span>
-
-			                        </td>
+									<td class="px-4 py-3">
+										Website Page
+									</td>
 
 			                    </tr>
 

@@ -51,10 +51,10 @@
                 </span>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="w-full overflow-x-auto">
 
                 <table class="w-full text-sm text-left
-                              text-gray-600 dark:text-gray-300">
+                              text-gray-600 dark:text-gray-300 ">
 
                     <thead class="text-xs uppercase bg-gray-50
                                   dark:bg-gray-800 text-gray-600 dark:text-gray-300">
@@ -63,6 +63,8 @@
                             <th class="px-5 py-4">#</th>
                             <th class="px-5 py-4">Article Title</th>
                             <th class="px-5 py-4">Article ID</th>
+                            <th class="px-5 py-4">Publiced Date</th>
+                            <th class="px-5 py-4">Reviewed By</th>
                             <th class="px-5 py-4">Status</th>
                             <th class="px-5 py-4">Approval Status</th>
                             <th class="px-5 py-4">Manager Remarks</th>
@@ -88,11 +90,22 @@
                                 Article title
                             </td>
 
+
                             <td class="px-5 py-4"
                                 th:text="${article.articleId}">
                                 Article ID
                             </td>
-
+							
+                            <td class="px-5 py-4"
+                                th:text="${article.publishedAt}">
+                                PublishedDate
+                            </td>
+							
+                            <td class="px-5 py-4"
+                                th:text="${article.reviewedBy}">
+                                Manager
+                            </td>
+							
                             <td class="px-5 py-4">
                                 <span th:text="${article.status}"
                                       class="font-medium">
@@ -157,6 +170,10 @@
                                       class="text-gray-400">
                                     —
                                 </span>
+								<a th:href="@{'/writer/article/'+${article.articleId}}"
+								   class="text-blue-600 hover:underline">
+								    View
+								</a>
 
                             </td>
 
