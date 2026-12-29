@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}" lang="en">
+
+<head>
+    <title>Edit Interview | HR</title>
+</head>
+
+<body>
+
+<div id="content" class="p-4 sm:p-6">
+
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">
+                    Edit Interview
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Update candidate and interview information.
+                </p>
+            </div>
+
+            <a th:href="@{/hr/interviews/list}"
+               class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
+
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                Back to Interviews
+
+            </a>
+
+        </div>
+
+        <!-- General Error -->
+        <div th:if="${error}"
+             class="mb-5 p-4 rounded-lg bg-red-100 text-red-700 border border-red-200"
+             th:text="${error}">
+        </div>
+
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-5 sm:p-7">
+
+            <form th:action="@{/hr/interviews/update/{id}(id=${interview.id})}"
+                  th:object="${interview}"
+                  method="post"
+                  class="space-y-6">
+
+                <!-- Candidate Information -->
+                <div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa-solid fa-user text-blue-600 mr-2"></i>
+                        Candidate Information
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <!-- Candidate Name -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Candidate Name *
+                            </label>
+
+                            <input type="text"
+                                   th:field="*{candidateName}"
+                                   required
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <p th:if="${#fields.hasErrors('candidateName')}"
+                               th:errors="*{candidateName}"
+                               class="text-red-600 text-sm mt-1">
+                            </p>
+
+                        </div>
+
+                        <!-- Candidate Email -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Candidate Email *
+                            </label>
+
+                            <input type="email"
+                                   th:field="*{candidateEmail}"
+                                   required
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <p th:if="${#fields.hasErrors('candidateEmail')}"
+                               th:errors="*{candidateEmail}"
+                               class="text-red-600 text-sm mt-1">
+                            </p>
+
+                        </div>
+
+                        <!-- Candidate Phone -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Candidate Phone*
+                            </label>
+
+                            <input type="tel"
+                                   th:field="*{candidatePhone}"
+								   required
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                        </div>
+
+                        <!-- Job Opening -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Job Opening *
+                            </label>
+
+                            <select name="openingId"
+                                    required
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option value="">Select Job Opening</option>
+
+                                <option th:each="opening : ${openingPage}"
+                                        th:value="${opening.id}"
+                                        th:text="${opening.role}"
+                                        th:selected="${opening.id == openingId}">
+                                </option>
+
+                            </select>
+
+                            <p th:if="${openingError}"
+                               th:text="${openingError}"
+                               class="text-red-600 text-sm mt-1">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-200"></div>
+
+                <!-- Interview Schedule -->
+                <div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa-solid fa-calendar-days text-blue-600 mr-2"></i>
+                        Interview Schedule
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <!-- Interview Round -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Round *
+                            </label>
+
+                            <select th:field="*{interviewRound}"
+                                    required
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option value="">Select Round</option>
+                                <option value="HR Round">HR Round</option>
+                                <option value="Technical Round">Technical Round</option>
+                                <option value="Practical Round">Practical Round</option>
+                                <option value="Managerial Round">Managerial Round</option>
+                                <option value="Final Round">Final Round</option>
+
+                            </select>
+
+                            <p th:if="${#fields.hasErrors('interviewRound')}"
+                               th:errors="*{interviewRound}"
+                               class="text-red-600 text-sm mt-1">
+                            </p>
+
+                        </div>
+
+                        <!-- Interview Mode -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Mode *
+                            </label>
+
+                            <select th:field="*{interviewMode}"
+                                    required
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option value="">Select Mode</option>
+
+                                <option th:each="mode : ${interviewModes}"
+                                        th:value="${mode}"
+                                        th:text="${mode}">
+                                </option>
+
+                            </select>
+
+                            <p th:if="${#fields.hasErrors('interviewMode')}"
+                               th:errors="*{interviewMode}"
+                               class="text-red-600 text-sm mt-1">
+                            </p>
+
+                        </div>
+
+                        <!-- Interview Date -->
+   <div>
+    <label class="block text-sm font-semibold text-gray-700 mb-2">
+        Interview Date *
+    </label>
+
+    <input type="date"
+	     
+           id="interviewDate"
+           name="interviewDate"		  
+           th:value="${interview.interviewDate != null ? #temporals.format(interview.interviewDate, 'yyyy-MM-dd') : ''}"
+           required
+           class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+    <p th:if="${#fields.hasErrors('interviewDate')}"
+       th:errors="*{interviewDate}"
+       class="text-red-600 text-sm mt-1">
+    </p>
+</div>
+
+                        <!-- Interview Time -->
+<div>
+    <label class="block text-sm font-semibold text-gray-700 mb-2">
+        Interview Time *
+    </label>
+
+    <input type="time"
+           id="interviewTime"
+           name="interviewTime"
+           th:value="${interview.interviewTime != null ? #temporals.format(interview.interviewTime, 'HH:mm') : ''}"
+           required
+           class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+    <p th:if="${#fields.hasErrors('interviewTime')}"
+       th:errors="*{interviewTime}"
+       class="text-red-600 text-sm mt-1">
+    </p>
+</div>
+
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-200"></div>
+
+                <!-- Interviewer Assignment -->
+                <div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa-solid fa-user-tie text-blue-600 mr-2"></i>
+                        Interviewer Assignment
+                    </h2>
+
+                    <div>
+
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Select Interviewer
+                        </label>
+
+                        <select name="interviewerId"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <option value="">Not Assigned</option>
+
+                            <option th:each="employee : ${employees}"
+                                    th:value="${employee.employeeId}"
+                                    th:text="${employee.name + ' (' + employee.employeeId + ')'+' '+employee.role}"
+                                    th:selected="${employee.employeeId == interviewerId}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-200"></div>
+
+                <!-- Meeting Details -->
+                <div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa-solid fa-video text-blue-600 mr-2"></i>
+                        Meeting Details
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <!-- Meeting Link -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Meeting Link
+                            </label>
+
+                            <input type="url"
+                                   th:field="*{meetingLink}"
+                                   placeholder="https://meet.google.com/..."
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                        </div>
+
+                        <!-- Interview Location -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Location
+                            </label>
+
+                            <input type="text"
+                                   th:field="*{interviewLocation}"
+                                   placeholder="Office address"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-200"></div>
+
+                <!-- Status and Result -->
+                <div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa-solid fa-clipboard-check text-blue-600 mr-2"></i>
+                        Interview Status and Result
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <!-- Interview Status -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Status
+                            </label>
+
+                            <select th:field="*{status}"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option th:each="status : ${interviewStatuses}"
+                                        th:value="${status}"
+                                        th:text="${status}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Interview Result -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Result
+                            </label>
+
+                            <select th:field="*{result}"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option th:each="result : ${interviewResults}"
+                                        th:value="${result}"
+                                        th:text="${result}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Interview Feedback -->
+                        <div class="md:col-span-2">
+
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Interview Feedback
+                            </label>
+
+                            <textarea th:field="*{feedback}"
+                                      rows="5"
+                                      placeholder="Enter interview feedback, candidate strengths, weaknesses and observations..."
+                                      class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 resize-y">
+                            </textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="border-t border-gray-200 pt-5 flex flex-col sm:flex-row justify-end gap-3">
+
+                    <a th:href="@{/hr/interviews/list}"
+                       class="px-6 py-3 text-center rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+
+                        <i class="fa-solid fa-floppy-disk mr-2"></i>
+                        Update Interview
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

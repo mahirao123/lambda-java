@@ -35,8 +35,7 @@ public class AdminController {
 	@Autowired
 	private ComplainService complainService;
 	
-	@Autowired
-	private PodcastService podcastService;  
+ 
 	
     @Autowired
     private PasswordEncoder passwordEncoder;

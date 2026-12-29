@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Anchor | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+			th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+	        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <main class="p-4  mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+		<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+		<div class="max-w-7xl mx-auto">
+		<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+		  <div><h1 class="text-2xl font-bold">My Assigned Scripts</h1><p class="text-sm text-gray-500">Gen-Z CM Anchor Workspace</p></div>
+		
+		</div>
+		<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 overflow-x-auto">
+		<table class="w-full text-sm text-left"><thead><tr class="border-b"><th class="p-3">Title</th><th class="p-3">Deadline</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead><tbody>
+		<tr th:each="a : ${assignments}" class="border-b"><td class="p-3 font-semibold" th:text="${a.title}"></td><td class="p-3" th:text="${a.deadline != null ? #temporals.format(a.deadline,'dd-MM-yyyy HH:mm') : '—'}"></td><td class="p-3" th:text="${a.status}"></td><td class="p-3"><a class="text-blue-600" th:href="@{/production/anchor/scripts/{id}(id=${a.id})}">Open script</a></td></tr>
+		<tr th:if="${#lists.isEmpty(assignments)}"><td colspan="4" class="p-5 text-center text-gray-500">No assigned scripts found.</td></tr>
+		</tbody></table></div>
+
+		</div>
+		</section>
+		
+
+    </main>
+</div>
+
+<script>
+   
+</script>
+
+</body>
+</html>

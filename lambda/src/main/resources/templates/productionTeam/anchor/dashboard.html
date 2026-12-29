@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+	  <title
+	      data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Anchor' : 'Anchor'}">
+	      Anchor
+	  </title>
+
+<body>
+
+<div id="content">
+
+	<div th:replace="~{productionTeam/anchor/sidebar :: anchorSidebar}"></div>
+
+    <main class="px-2 sm:ml-64  bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+		<!-- TOP NAVBAR -->
+		<header class="bg-white shadow-sm px-5 lg:px-8 py-4 mb-4
+		               flex justify-between items-center">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    Anchor Dashboard
+                </h1>
+
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    Welcome,
+                    <span class="font-semibold"
+                          th:text="${loggedInEmployee.name}">Anchor</span>.
+                    Manage your news videos podcast  and more..
+                </p>
+            </div>
+
+		    <div class="flex items-center gap-4">
+
+		        <div class="text-right hidden sm:block">
+		            <p class="font-semibold text-gray-800"
+		               th:text="${loggedInEmployee.name}">
+		                News Anchor
+		            </p>
+					<div class="employee-role text-xs text-gray-400"
+					     th:text="${loggedInEmployee.role != null
+					         ? #strings.replace(loggedInEmployee.role, 'ROLE_', '')
+					         : 'Employee'}">
+					    Employee
+					</div>
+		        </div>
+
+		        <img th:src="${loggedInEmployee.profilePic}"
+		             onerror="this.src='/images/default-profile.png'"
+		             class="w-10 h-10 rounded-full object-cover border"
+		             alt="Profile">
+
+		    </div>
+		</header>
+
+
+		<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+		<div class="max-w-7xl mx-auto">
+			
+		<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+			
+		 
+		</div>
+		<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+		<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
+			
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			
+			<p>Assigned scripts</p><p class="text-3xl font-bold" th:text="${assignedScripts}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>Pending scripts</p><p class="text-3xl font-bold" th:text="${pendingAssignments}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>Today's shows</p><p class="text-3xl font-bold" th:text="${todayShows}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>Approved recordings</p>
+			<p class="text-3xl font-bold" th:text="${completedRecordings}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>Pending recordings</p>
+			<p class="text-3xl font-bold" th:text="${pendingRecordings}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>My videos</p>
+			<p class="text-3xl font-bold" th:text="${totalVideos}">0</p>
+		</div>
+		
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>My Podcast</p>
+			<p class="text-3xl font-bold" th:text="${totalPodcasts}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>My Pending Podcast</p>
+			<p class="text-3xl font-bold" th:text="${pendingPodcasts}">0</p>
+		</div>
+		
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow">
+			<p>My Published Podcast</p>
+			<p class="text-3xl font-bold" th:text="${publishedPodcasts}">0</p>
+		</div>
+		
+		</div>
+		
+		<div class="grid md:grid-cols-2 gap-4 mb-6">
+			
+			<a th:href="@{/podcasts/dashboard}"
+			   class="p-5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white">
+			    <div class="flex items-center gap-3">
+			        <span class="text-3xl">🎙️</span>
+			        <div>
+			            <h3 class="font-bold text-lg">My Podcasts</h3>
+			            <p class="text-sm text-purple-100">
+			                Manage assigned podcast episodes
+			            </p>
+			        </div>
+			    </div>
+			</a>
+		<a th:href="@{/anchor/scripts}" class="p-5 rounded-xl bg-blue-600 text-white">My scripts →</a>
+		<a th:href="@{/anchor/scripts}" class="p-5 rounded-xl bg-purple-600 text-white">Teleprompter → Choose an assigned script</a>
+		<a th:href="@{/anchor/recordings}" class="p-5 rounded-xl bg-green-600 text-white">Submit recording →</a>
+		<a th:href="@{/anchor/schedule}" class="p-5 rounded-xl bg-orange-600 text-white">Show schedule →</a>
+		<a th:href="@{/anchor/live}" class="p-5 rounded-xl bg-red-600 text-white">Live shows →</a>
+		<a th:href="@{/anchor/performance}" class="p-5 rounded-xl bg-indigo-600 text-white">My performance →</a>
+		</div>
+		<div class="grid lg:grid-cols-2 gap-5">
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><h2 class="font-bold text-lg mb-3">Recent assignments</h2>
+		<p th:if="${#lists.isEmpty(recentAssignments)}" class="text-gray-500">No scripts assigned yet.</p>
+		<div th:each="a : ${recentAssignments}" class="border-b py-3"><a class="font-semibold text-blue-600" th:href="@{/anchor/scripts/{id}(id=${a.id})}" th:text="${a.title}">Script</a><p class="text-sm" th:text="${a.status}">ASSIGNED</p></div></div>
+		<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><h2 class="font-bold text-lg mb-3">Upcoming shows</h2>
+		<p th:if="${#lists.isEmpty(upcomingShows)}" class="text-gray-500">No upcoming shows.</p>
+		<div th:each="s : ${upcomingShows}" class="border-b py-3"><b th:text="${s.showTitle}">Show</b><p class="text-sm" th:text="${s.showDate + ' · ' + s.showTime}"></p></div></div>
+		</div>
+
+		</div>
+
+		</section>
+
+    </main>
+</div>
+
+<script>
+    // Reporter dashboard page scripts can be added here.
+</script>
+
+</body>
+</html>

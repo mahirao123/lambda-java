@@ -1,3 +1,4 @@
+
 package com.springboot.scm.employeeEntities;
 
 import java.time.LocalDate;
@@ -17,20 +18,21 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Builder
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class EmployeeDetails
-        implements UserDetails {
+public class EmployeeDetails implements UserDetails {
 
     @Id
     private String employeeId;
@@ -38,9 +40,7 @@ public class EmployeeDetails
     @Column(name = "employee_name")
     private String name;
 
-    @Column(
-            unique = true,
-            nullable = false)
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Getter(AccessLevel.NONE)
@@ -57,102 +57,96 @@ public class EmployeeDetails
     @Getter(AccessLevel.NONE)
     @Builder.Default
     private boolean enabled = false;
-    
+
     @Getter(AccessLevel.NONE)
     @Builder.Default
     private boolean idCard = false;
 
-    // Example:
-    // ROLE_EMPLOYEE
-    // ROLE_ADMIN
     private String role;
     
+    private String state;
+    
+    private String district;
+    
+    private String area;
+
     private String adharPdf;
-    
+
     private String degreePdf;
-    
+
     private String bankAccountPic;
-    
+
     private String experienceLetterPdf;
-    
+
     private String panPic;
-    
+
     private LocalDate joiningDate;
-    
-    //cloudinary
+
+    // Cloudinary IDs
     private String proCloudinaryId;
     private String adhCloudinaryId;
     private String degCloudinaryId;
     private String banCloudinaryId;
     private String expCloudinaryId;
     private String panCloudinaryId;
-    
-   
+
     private String mediaType;
-    
-    // Relation with SocialMediaUrls,socialMediaUrls still visible even if employee deleted
+
+    // Social media records
+    // Excluded from toString to prevent recursive calls.
+    @ToString.Exclude
     @OneToMany(
-    	    mappedBy = "employee",
-    	    fetch = FetchType.LAZY
-    	)
-    	@Builder.Default
-    	private List<SocialMediaUrls> socialMediaUrls = new ArrayList<>();
-    
-  //Article still visible even if employee deleted
-    @OneToMany(
-            mappedBy = "author",
-            fetch = FetchType.LAZY
+        mappedBy = "employee",
+        fetch = FetchType.LAZY
     )
     @Builder.Default
-    private List<Article> articles = new ArrayList<>();   
-    
-    
-    
-    
-    
-	@Override
-	public Collection<? extends GrantedAuthority> getAuthorities() {
+    private List<SocialMediaUrls> socialMediaUrls = new ArrayList<>();
 
-		return List.of(new SimpleGrantedAuthority(role));
-	}
+    // Articles
+    // Excluded from toString to prevent recursive calls.
+    @ToString.Exclude
+    @OneToMany(
+        mappedBy = "author",
+        fetch = FetchType.LAZY
+    )
+    @Builder.Default
+    private List<Article> articles = new ArrayList<>();
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(role));
+    }
 
     @Override
     public String getPassword() {
-
         return this.password;
     }
 
     @Override
     public String getUsername() {
-
         return this.email;
     }
 
     @Override
     public boolean isEnabled() {
-
         return this.enabled;
     }
 
     @Override
     public boolean isAccountNonExpired() {
-
         return true;
     }
 
     @Override
     public boolean isAccountNonLocked() {
-
         return true;
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-
         return true;
     }
 
-    
     public boolean isIdCard() {
         return idCard;
     }

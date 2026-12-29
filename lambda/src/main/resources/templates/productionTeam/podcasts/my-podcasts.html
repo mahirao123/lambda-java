@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>My Assigned Podcasts</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <main class="min-h-screen bg-gray-50 dark:bg-gray-950 p-4 md:p-7">
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                        My Assigned Podcasts
+                    </h1>
+                    <p class="text-sm text-gray-500">
+                        Manage your podcast assignments and recordings.
+                    </p>
+                </div>
+
+                <span class="text-sm text-gray-500"
+                      th:text="${loggedInEmployee.name}">
+                    Employee
+                </span>
+            </div>
+
+            <div th:if="${successMessage}"
+                 class="p-3 mb-5 bg-green-100 text-green-800 rounded-lg"
+                 th:text="${successMessage}">
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 mb-6">
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500">Total Assigned</p>
+                    <h2 class="text-3xl font-bold"
+                        th:text="${totalPodcasts}">0</h2>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500">Pending Review</p>
+                    <h2 class="text-3xl font-bold text-orange-600"
+                        th:text="${pendingPodcasts}">0</h2>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500">Published</p>
+                    <h2 class="text-3xl font-bold text-green-600"
+                        th:text="${publishedPodcasts}">0</h2>
+                </div>
+
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow overflow-hidden">
+
+                <div class="p-5 border-b dark:border-gray-700">
+                    <h2 class="font-bold text-lg">Podcast Assignments</h2>
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="bg-gray-100 dark:bg-gray-700">
+                            <tr>
+                                <th class="p-4">Podcast</th>
+                                <th class="p-4">Assigned By</th>
+                                <th class="p-4">Schedule</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:if="${#lists.isEmpty(podcasts)}">
+                                <td colspan="5"
+                                    class="p-8 text-center text-gray-500">
+                                    No podcast assignments available.
+                                </td>
+                            </tr>
+
+                            <tr th:each="p : ${podcasts}"
+                                class="border-b dark:border-gray-700">
+
+                                <td class="p-4">
+                                    <p class="font-semibold"
+                                       th:text="${p.title}">Podcast</p>
+                                    <p class="text-xs text-gray-500"
+                                       th:text="${p.topic}">Topic</p>
+                                </td>
+
+                                <td class="p-4"
+                                    th:text="${p.assignedBy.name}">
+                                    Manager
+                                </td>
+
+                                <td class="p-4">
+                                    <span th:text="${p.date ?: 'Not scheduled'}"></span>
+                                    <span th:if="${p.time != null}"
+                                          th:text="' · ' + ${p.time}"></span>
+                                </td>
+
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                                          th:text="${p.status}">
+                                        ASSIGNED
+                                    </span>
+                                </td>
+
+                                <td class="p-4">
+                                    <div class="flex gap-3">
+
+                                        <a th:href="@{/production/podcasts/{id}(id=${p.id})}"
+                                           class="text-blue-600 hover:underline">
+                                            View
+                                        </a>
+
+                                        <a th:if="${p.status == 'ASSIGNED'
+                                                   or p.status == 'IN_PROGRESS'
+                                                   or p.status == 'REJECTED'}"
+                                           th:href="@{/production/podcasts/edit/{id}(id=${p.id})}"
+                                           class="text-orange-600 hover:underline">
+                                            Work on it
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script></script>
+
+</body>
+</html>

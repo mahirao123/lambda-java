@@ -61,6 +61,14 @@ public class EmployeeForm {
 
     @NotBlank(message = "Role is required")
     private String role;
+    
+    @NotBlank(message = "State is required")
+    private String state;
+    @NotBlank(message = "distict is required")
+    private String district;
+    
+    @NotBlank(message = "area is required")
+    private String area;
 
     // Joining Date
     @NotNull(message = "Joining date is required",

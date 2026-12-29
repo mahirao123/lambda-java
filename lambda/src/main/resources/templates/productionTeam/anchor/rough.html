@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Anchor | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+			th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+	        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <main class="p-4 sm:ml-64 mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div><h1 class="text-2xl font-bold">My Videos</h1><p class="text-sm text-gray-500">Gen-Z CM Anchor Workspace</p></div>
+  <a th:href="@{/production/anchor/dashboard}" class="px-4 py-2 rounded-lg bg-gray-700 text-white">Dashboard</a>
+</div>
+<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+<div th:each="r : ${recordings}" class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow"><h2 class="font-bold" th:text="${r.title}"></h2><p class="text-sm text-gray-500 my-2" th:text="${r.recordedAt}"></p><span class="text-sm" th:text="${r.status}"></span><div class="mt-4"><a th:if="${r.videoUrl != null and !r.videoUrl.isBlank()}" th:href="${r.videoUrl}" target="_blank" rel="noopener" class="text-blue-600">Watch video</a><span th:if="${r.videoUrl == null or r.videoUrl.isBlank()}" class="text-gray-500">Video URL not added</span></div></div>
+</div><p th:if="${#lists.isEmpty(recordings)}" class="bg-white dark:bg-gray-800 rounded-xl p-8 text-center">No videos found.</p>
+
+</div></section>
+
+    </main>
+</div>
+
+<script>
+    // Article list page scripts.
+</script>
+
+</body>
+</html>

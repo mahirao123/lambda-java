@@ -139,7 +139,7 @@ public class SecurityConfig {
     
 
     // ==============================
-    // General MANAGER SECURITY
+    // NEWS MANAGER SECURITY
     // ==============================
     @Bean
     @Order(2)
@@ -201,13 +201,76 @@ public class SecurityConfig {
 
         return http.build();
     }
+    // ==============================
+    // MEDIA MANAGER SECURITY
+    // ==============================
+    @Bean
+    @Order(3)
+    SecurityFilterChain mediaManagerSecurity(
+    		HttpSecurity http)
+    				throws Exception {
+    	
+    	http
+    	.csrf(csrf -> csrf
+    			.csrfTokenRepository(
+    					CookieCsrfTokenRepository.withHttpOnlyFalse()
+    					)
+    			)
+    	.securityMatcher(
+    			"/mediaManager/**")
+    	
+    	.authorizeHttpRequests(auth -> {
+    		
+    		auth.requestMatchers(
+    				"/employee/login")
+    		.permitAll();
+    		
+    		auth.anyRequest()
+    		.hasAnyRole("MEDIA MANAGER","ADMIN");
+    	})
+    	
+    	.formLogin(login -> {
+    		
+    		login.loginPage(
+    				"/employee/login");
+    		
+    		login.loginProcessingUrl(
+    				"/employee/authenticate");
+    		
+    		login.successHandler(
+    				successHandler);
+    		
+    		login.failureUrl(
+    				"/employee/login?error=true");  
+    		
+    		login.usernameParameter(
+    				"email");
+    		
+    		login.passwordParameter(
+    				"password");
+    	})
+    	
+    	.logout(logout -> {
+    		
+    		logout.logoutUrl(
+    				"/employee/logout");
+    		
+    		logout.logoutSuccessUrl(
+    				"/employee/login?logout=true");
+    	})
+    	
+    	.csrf(
+    			AbstractHttpConfigurer::disable);
+    	
+    	return http.build();
+    }
     
     // ==============================
     //  EDITORS SECURITY
     // ==============================
      
     @Bean
-    @Order(3)
+    @Order(4)
     SecurityFilterChain editorSecurity(
             HttpSecurity http)
             throws Exception {
@@ -271,7 +334,7 @@ public class SecurityConfig {
     //  PRODUCTION TEAM SECURITY SECURITY
     // ==============================
     @Bean
-    @Order(4)
+    @Order(5)
     SecurityFilterChain productionTeamSecurity(
             HttpSecurity http)
             throws Exception {
@@ -283,7 +346,7 @@ public class SecurityConfig {
                 )
             )
             .securityMatcher(
-                    "/reporter/**","/writer/**","/anchor/**")
+                    "/reporter/**","/writer/**","/anchor/**","/podcast/**","/interviewer/**")
 
             .authorizeHttpRequests(auth -> {
 
@@ -292,7 +355,7 @@ public class SecurityConfig {
                         .permitAll();
 
                 auth.anyRequest()
-                        .hasAnyRole("PODCASTER","ANCHOR","NEWS MANAGER","HR","TECH","ADMIN","REPORTER","EDITOR","WRITER","GRAPHICS DESIGNER");
+                        .hasAnyRole("PODCASTER","ANCHOR","MEDIA MANAGER","NEWS MANAGER","HR","TECH","ADMIN","REPORTER","EDITOR","WRITER","GRAPHICS DESIGNER");
             })
 
             .formLogin(login -> {
@@ -335,7 +398,7 @@ public class SecurityConfig {
     //  FINANCE SECURITY
     // ==============================
     @Bean
-    @Order(5)
+    @Order(6)
     SecurityFilterChain financeSecurity(
             HttpSecurity http)
             throws Exception {
@@ -398,67 +461,7 @@ public class SecurityConfig {
     // ==============================
     //  FINANCE SECURITY
     // ==============================
-    @Bean
-    @Order(6)
-    SecurityFilterChain socialMeadiaSecurity(
-            HttpSecurity http)
-            throws Exception {
 
-        http
-        .csrf(csrf -> csrf
-                .csrfTokenRepository(
-                    CookieCsrfTokenRepository.withHttpOnlyFalse()
-                )
-            )
-            .securityMatcher(
-                    "/socialMeadia/**")
-
-            .authorizeHttpRequests(auth -> {
-
-                auth.requestMatchers(
-                        "/employee/login")
-                        .permitAll();
-
-                auth.anyRequest()
-                        .hasAnyRole("SOCIAL_MEADIA","TECH","ADMIN");
-            })
-
-            .formLogin(login -> {
-
-                login.loginPage(
-                        "/employee/login");
-
-                login.loginProcessingUrl(
-                        "/employee/authenticate");
-
-                login.successHandler(
-                        successHandler);
-
-                login.failureUrl(
-                        "/employee/login?error=true");
-
-                login.usernameParameter(
-                        "email");
-
-                login.passwordParameter(
-                        "password");
-            })
-
-            .logout(logout -> {
-
-                logout.logoutUrl(
-                        "/employee/logout");
-
-                logout.logoutSuccessUrl(
-                        "/employee/login?logout=true");
-            })
-
-            .csrf(
-                    AbstractHttpConfigurer::disable);
-
-        return http.build();
-    }
-    
     // ==============================
     // COMMON USER SECURITY
     // ==============================
@@ -504,7 +507,8 @@ public class SecurityConfig {
                                 "OTHER",
                                 "SALES",
                                 "FINANCE",
-                                "NEWS MANAGER",                             
+                                "NEWS MANAGER",
+                                "MEDIA MANAGER",
                                 "CUSTOMERCARE"
                                 ,"REPORTER",
                                 "WRITER"
@@ -565,7 +569,7 @@ public class SecurityConfig {
                     CookieCsrfTokenRepository.withHttpOnlyFalse()
                 )
             )
-            .securityMatcher("/hr/**")
+            .securityMatcher("/hr/**","/hr/interviews/**")
 
             .authorizeHttpRequests(auth -> {
 

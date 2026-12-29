@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Assignment | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+
+    <h1 class="text-2xl font-bold mb-6 text-center">All Assignments</h1>
+
+	<section class="p-4 md:p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+
+	    <div class="max-w-4xl mx-auto">
+
+	        <a th:href="@{/mediaManager/assignments}"
+	           class="text-blue-600">
+	            <i class="fa-solid fa-arrow-left mr-2"></i>Back
+	        </a>
+
+	        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-5">
+
+	            <div class="flex flex-wrap justify-between gap-3">
+
+	                <h1 class="text-2xl font-bold dark:text-white"
+	                    th:text="${assignment.title}">
+	                </h1>
+
+	                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full h-fit"
+	                      th:text="${assignment.status}">
+	                </span>
+
+	            </div>
+
+	            <div class="grid md:grid-cols-2 gap-5 mt-7">
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Reporter</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.reporter.name}"></p>
+	                </div>
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Assignment Type</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.assignmentType}"></p>
+	                </div>
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Location</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.location}"></p>
+	                </div>
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Deadline</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.deadline}"></p>
+	                </div>
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Priority</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.priority}"></p>
+	                </div>
+
+	                <div>
+	                    <p class="text-gray-500 text-sm">Assigned By</p>
+	                    <p class="font-semibold dark:text-white"
+	                       th:text="${assignment.assignedBy.name}"></p>
+	                </div>
+
+	            </div>
+
+	            <hr class="my-6 dark:border-gray-700"/>
+
+	            <h2 class="font-bold dark:text-white mb-2">
+	                Description
+	            </h2>
+
+	            <p class="text-gray-600 dark:text-gray-300 whitespace-pre-line"
+	               th:text="${assignment.description}"></p>
+
+	            <h2 class="font-bold dark:text-white mt-6 mb-2">
+	                Special Instructions
+	            </h2>
+
+	            <p class="text-gray-600 dark:text-gray-300 whitespace-pre-line"
+	               th:text="${assignment.instructions}">
+	            </p>
+
+	            <hr class="my-6 dark:border-gray-700"/>
+
+	            <h2 class="font-bold text-lg dark:text-white mb-4">
+	                Reporter Submission
+	            </h2>
+
+	            <p class="text-gray-600 dark:text-gray-300 whitespace-pre-line"
+	               th:text="${assignment.submittedContent}">
+	            </p>
+
+	            <div th:if="${assignment.submissionUrl != null}">
+	                <a th:href="${assignment.submissionUrl}"
+	                   target="_blank"
+	                   rel="noopener noreferrer"
+	                   class="text-blue-600 underline break-all">
+	                    Open Submitted Media / Document
+	                </a>
+	            </div>
+
+	            <div th:if="${assignment.status == 'SUBMITTED'}"
+	                 class="mt-7 border-t dark:border-gray-700 pt-5">
+
+	                <h3 class="font-bold dark:text-white mb-4">
+	                    Review Submission
+	                </h3>
+
+	                <form th:action="@{/mediaManager/assignments/review/{id}(id=${assignment.id})}"
+	                      method="post">
+
+	                    <label class="block mb-2 dark:text-white">
+	                        Manager Remarks
+	                    </label>
+
+	                    <textarea name="remarks"
+	                              rows="3"
+	                              class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white"
+	                              placeholder="Write your review..."></textarea>
+
+	                    <div class="flex flex-wrap gap-3 mt-4">
+
+	                        <button type="submit"
+	                                name="status"
+	                                value="APPROVED"
+	                                class="bg-green-600 text-white px-5 py-3 rounded-lg">
+	                            <i class="fa-solid fa-check mr-2"></i>Approve
+	                        </button>
+
+	                        <button type="submit"
+	                                name="status"
+	                                value="REJECTED"
+	                                class="bg-red-600 text-white px-5 py-3 rounded-lg">
+	                            <i class="fa-solid fa-xmark mr-2"></i>Reject
+	                        </button>
+
+	                    </div>
+
+	                </form>
+
+	            </div>
+
+	            <div th:if="${assignment.managerRemarks != null}"
+	                 class="mt-6 bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+
+	                <h3 class="font-bold dark:text-white">
+	                    Manager Review Remarks
+	                </h3>
+
+	                <p class="mt-2 text-gray-600 dark:text-gray-200"
+	                   th:text="${assignment.managerRemarks}">
+	                </p>
+
+	            </div>
+
+	            <div class="mt-6 flex flex-wrap gap-3"
+	                 th:if="${assignment.status == 'ASSIGNED' or assignment.status == 'REJECTED'}">
+
+	                <a th:href="@{/mediaManager/assignment/edit/{id}(id=${assignment.id})}"
+	                   class="bg-blue-600 text-white px-5 py-3 rounded-lg">
+	                    Edit Assignment
+	                </a>
+
+	                <form th:action="@{/mediaManager/assignment/delete/{id}(id=${assignment.id})}"
+	                      method="post"
+	                      onsubmit="return confirm('Delete this assignment?')">
+
+	                    <button type="submit"
+	                            class="bg-red-600 text-white px-5 py-3 rounded-lg">
+	                        Delete
+	                    </button>
+
+	                </form>
+
+	            </div>
+
+	        </div>
+	    </div>
+
+	</section>
+
+<script></script>
+</body>
+</html>

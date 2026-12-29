@@ -125,58 +125,85 @@ class="min-w-0 flex-1">
                 </div>
 
                 <!-- SEARCH AND FILTERS -->
-                <div class="mt-5 grid grid-cols-1 gap-3
-                            sm:grid-cols-2 xl:grid-cols-4">
 
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass
-                                  absolute left-3 top-3.5
-                                  text-gray-400"></i>
+<!-- SEARCH AND FILTERS -->
+<div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
 
-                        <input id="employeeSearch"
-                               type="search"
-                               class="filter-control pl-10"
-                               placeholder="Search name, ID or email..."
-                               aria-label="Search employees">
-                    </div>
+    <!-- Search Employee -->
+    <div class="relative">
+        <i class="fa-solid fa-magnifying-glass
+                  absolute left-3 top-3.5 text-gray-400"></i>
 
-                    <select id="roleFilter"
-                            class="filter-control"
-                            aria-label="Filter by role">
-                        <option value="">All Roles</option>
-                        <option value="ROLE_ADMIN">Admin</option>
-                        <option value="ROLE_USER">User</option>
-						<option value="ROLE_HR">HR Department</option>
-						<option value="ROLE_SALES">Sales Department</option>
-						<option value="ROLE_FINANCE">Finance Department</option>
-						<option value="ROLE_SOCIAL_MEDIA">Social Media Department</option>
-						<option value="ROLE_PODCASTER">Podcaster</option>
-						<option value="ROLE_EDITOR">Editor</option>
-						<option value="ROLE_ANCHOR">Anchor</option>
-						<option value="ROLE_MANAGER">Manager</option>
-						<option value="ROLE_MANAGEMENT">Management Department</option>
-                    </select>
+        <input id="employeeSearch"
+               type="search"
+               class="filter-control pl-10"
+               placeholder="Search name, ID or email..."
+               aria-label="Search employees">
+    </div>
 
-                    <select id="statusFilter"
-                            class="filter-control"
-                            aria-label="Filter by status">
-                        <option value="">All Statuses</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                    </select>
+    <!-- State Filter -->
+    <select id="state"
+            class="filter-control"
+            aria-label="Filter by state">
 
-                    <button id="resetFilters"
-                            type="button"
-                            class="flex min-h-[42px] items-center
-                                   justify-center gap-2 rounded-lg
-                                   border border-gray-300 px-4
-                                   text-sm font-semibold text-gray-700
-                                   hover:bg-gray-50">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        Reset Filters
-                    </button>
+        <option value="">All States</option>
+    </select>
 
-                </div>
+    <!-- District Filter -->
+    <select id="district"
+            class="filter-control"
+            aria-label="Filter by district"
+            disabled>
+
+        <option value="">All Districts</option>
+    </select>
+
+    <!-- Role Filter -->
+    <select id="roleFilter"
+            class="filter-control"
+            aria-label="Filter by role">
+
+        <option value="">All Roles</option>
+        <option value="ROLE_ADMIN">Admin</option>
+        <option value="ROLE_USER">User</option>
+        <option value="ROLE_HR">HR Department</option>
+        <option value="ROLE_SALES">Sales Department</option>
+        <option value="ROLE_FINANCE">Finance Department</option>
+        <option value="ROLE_SOCIAL_MEDIA">Social Media Department</option>
+        <option value="ROLE_PODCASTER">Podcaster</option>
+        <option value="ROLE_EDITOR">Editor</option>
+        <option value="ROLE_ANCHOR">Anchor</option>
+        <option value="ROLE_REPORTER">Reporter</option>
+        <option value="ROLE_MEDIA MANAGER">Media Manager</option>
+        <option value="ROLE_NEWS MANAGER">News Manager</option>
+        <option value="ROLE_MANAGEMENT">Management Department</option>
+    </select>
+
+    <!-- Status Filter -->
+    <select id="statusFilter"
+            class="filter-control"
+            aria-label="Filter by status">
+
+        <option value="">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+
+    <!-- Reset -->
+    <button id="resetFilters"
+            type="button"
+            class="flex min-h-[42px] items-center justify-center gap-2
+                   rounded-lg border border-gray-300 px-4
+                   text-sm font-semibold text-gray-700
+                   hover:bg-gray-50">
+
+        <i class="fa-solid fa-rotate-left"></i>
+        Reset Filters
+
+    </button>
+
+</div>
+
             </div>
 
             <!-- ////////////////   TABLE  FRAGMENT  /////////////

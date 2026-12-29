@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Update Podcast Recording</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <main class="min-h-screen bg-gray-50 dark:bg-gray-950 p-4 md:p-7">
+
+        <div class="max-w-4xl mx-auto">
+
+            <div class="mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    Podcast Production
+                </h1>
+                <p class="text-sm text-gray-500">
+                    Complete your assigned podcast episode.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-5 md:p-7">
+
+                <div class="mb-6 p-4 rounded-lg bg-purple-50 dark:bg-gray-700">
+                    <p class="text-sm text-gray-500">Assigned Podcast</p>
+                    <h2 class="text-xl font-bold"
+                        th:text="${podcast.title}">
+                        Podcast Title
+                    </h2>
+                    <p class="text-sm mt-1">
+                        Assigned by:
+                        <strong th:text="${podcast.assignedBy.name}"></strong>
+                    </p>
+                </div>
+
+                <form th:object="${podcast}"
+                      th:action="@{/production/podcasts/update/{id}(id=${podcast.id})}"
+                      method="post">
+
+                    <div class="grid md:grid-cols-2 gap-5">
+
+                        <div class="md:col-span-2">
+                            <label class="block mb-2 font-medium">
+                                Episode Title *
+                            </label>
+                            <input type="text" th:field="*{title}"
+                                   maxlength="200" required
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Guest Name
+                            </label>
+                            <input type="text" th:field="*{guestName}"
+                                   maxlength="200"
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Category
+                            </label>
+                            <select th:field="*{category}"
+                                    class="w-full border rounded-lg p-3 dark:bg-gray-700">
+                                <option value="">Select category</option>
+                                <option value="News">News</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Politics">Politics</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Business">Business</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block mb-2 font-medium">
+                                Topic
+                            </label>
+                            <input type="text" th:field="*{topic}"
+                                   maxlength="300"
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block mb-2 font-medium">
+                                Description
+                            </label>
+                            <textarea th:field="*{description}" rows="4"
+                                      maxlength="1000"
+                                      class="w-full border rounded-lg p-3 dark:bg-gray-700"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Recording Date
+                            </label>
+                            <input type="date" th:field="*{date}"
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Recording Time
+                            </label>
+                            <input type="time" th:field="*{time}"
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Duration
+                            </label>
+                            <input type="text" th:field="*{duration}"
+                                   maxlength="50"
+                                   placeholder="Example: 45 minutes"
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">
+                                Podcast Recording URL *
+                            </label>
+                            <input type="url" th:field="*{podcastUrl}"
+                                   maxlength="2000"
+                                   placeholder="https://..."
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block mb-2 font-medium">
+                                Thumbnail URL
+                            </label>
+                            <input type="url" th:field="*{thumbnailUrl}"
+                                   maxlength="1000"
+                                   placeholder="https://..."
+                                   class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block mb-2 font-medium">
+                                Production Remarks
+                            </label>
+                            <textarea th:field="*{remark}" rows="3"
+                                      maxlength="2000"
+                                      class="w-full border rounded-lg p-3 dark:bg-gray-700"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="flex flex-wrap justify-end gap-3 mt-7">
+
+                        <a th:href="@{/production/podcasts}"
+                           class="px-5 py-3 bg-gray-200 dark:bg-gray-600 rounded-lg">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="px-6 py-3 bg-purple-600 text-white rounded-lg">
+                            Save Progress
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <form th:action="@{/production/podcasts/submit/{id}(id=${podcast.id})}"
+                      method="post" class="mt-4 text-right">
+
+                    <button type="submit"
+                            class="px-6 py-3 bg-green-600 text-white rounded-lg">
+                        Submit Recording for Review
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script></script>
+
+</body>
+</html>

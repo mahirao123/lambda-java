@@ -38,105 +38,403 @@ lang="en">
         <main
             class="flex-1 px-4 md:ml-64 transition-all duration-300">
 			
-			<!-- PAGE INTRO -->
-			<section class="flex flex-col justify-between gap-4
-			                rounded-2xl bg-blue-600 from-gray-900
-			                to-gray-700 p-6 text-white md:flex-row
-			                md:items-center mb-2">
+			<div class="min-h-screen p-4 md:p-8">
 
-			    <div>
-			        <h3 class="text-xl font-bold md:text-2xl">
-			            Hr Dashboard
-			        </h3>
+			    <!-- Header -->
+			    <div class="flex flex-col md:flex-row md:items-center
+			                justify-between gap-4 mb-8">
 
-			        <p class="mt-2 text-sm text-gray-300">
-			           Important add and view section for Hr department
-			        </p>
+			        <div>
+			            <h1 class="text-2xl md:text-3xl font-bold">
+			                HR Dashboard
+			            </h1>
+
+			            <p class="text-gray-500 mt-1">
+			                Employee management and workforce overview
+			            </p>
+			        </div>
+
+			        <div class="flex flex-wrap gap-3">
+
+			            <a th:href="@{/hr/employeeList}"
+			               class="bg-blue-600 hover:bg-blue-700 text-white
+			                      px-4 py-2 rounded-lg font-semibold">
+			                <i class="fa-solid fa-users mr-2"></i>
+			                Employees
+			            </a>
+
+			            <a th:href="@{/hr/signup}"
+			               class="bg-green-600 hover:bg-green-700 text-white
+			                      px-4 py-2 rounded-lg font-semibold">
+			                <i class="fa-solid fa-user-plus mr-2"></i>
+			                Add Employee
+			            </a>
+
+			        </div>
 			    </div>
 
 
-			</section>
+			    <!-- Employee Statistics -->
+			    <div class="grid grid-cols-1 sm:grid-cols-2
+			                xl:grid-cols-4 gap-5 mb-8">
+
+			        <!-- Total Employees -->
+			        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-blue-500">
+
+			            <div class="flex justify-between items-center">
+
+			                <div>
+			                    <p class="text-gray-500 text-sm font-medium">
+			                        Total Employees
+			                    </p>
+
+			                    <h2 class="text-3xl font-bold mt-2"
+			                        th:text="${totalEmployees}">0</h2>
+			                </div>
+
+			                <div class="bg-blue-100 text-blue-600
+			                            rounded-full p-4">
+			                    <i class="fa-solid fa-users text-2xl"></i>
+			                </div>
+
+			            </div>
+
+			            <a th:href="@{/hr/employeeList}"
+			               class="text-blue-600 text-sm mt-4 inline-block">
+			                View employees →
+			            </a>
+
+			        </div>
 
 
-			<div class="grid grid-cols-1  lg:grid-cols-4 gap-6">
+			        <!-- Active Employees -->
+			        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-green-500">
 
-			    <a 
-				data-th-href="@{'/hr/employeeList'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Total Employees</h3>	
+			            <div class="flex justify-between items-center">
+
+			                <div>
+			                    <p class="text-gray-500 text-sm font-medium">
+			                        Active Employees
+			                    </p>
+
+			                    <h2 class="text-3xl font-bold text-green-600 mt-2"
+			                        th:text="${activeEmployees}">0</h2>
+			                </div>
+
+			                <div class="bg-green-100 text-green-600
+			                            rounded-full p-4">
+			                    <i class="fa-solid fa-user-check text-2xl"></i>
+			                </div>
+
+			            </div>
+
+			            <p class="text-gray-500 text-sm mt-4">
+			                Currently active employees
+			            </p>
+
+			        </div>
+
+
+			        <!-- Inactive Employees -->
+			        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-red-500">
+
+			            <div class="flex justify-between items-center">
+
+			                <div>
+			                    <p class="text-gray-500 text-sm font-medium">
+			                        Inactive Employees
+			                    </p>
+
+			                    <h2 class="text-3xl font-bold text-red-600 mt-2"
+			                        th:text="${inactiveEmployees}">0</h2>
+			                </div>
+
+			                <div class="bg-red-100 text-red-600
+			                            rounded-full p-4">
+			                    <i class="fa-solid fa-user-slash text-2xl"></i>
+			                </div>
+
+			            </div>
+
+			            <p class="text-gray-500 text-sm mt-4">
+			                Currently inactive employees
+			            </p>
+
+			        </div>
+
+
+			        <!-- Job Openings -->
+			        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-purple-500">
+
+			            <div class="flex justify-between items-center">
+
+			                <div>
+			                    <p class="text-gray-500 text-sm font-medium">
+			                        Job Openings
+			                    </p>
+
+			                    <h2 class="text-3xl font-bold text-purple-600 mt-2"
+			                        th:text="${openingCount}">0</h2>
+			                </div>
+
+			                <div class="bg-purple-100 text-purple-600
+			                            rounded-full p-4">
+			                    <i class="fa-solid fa-briefcase text-2xl"></i>
+			                </div>
+
+			            </div>
+
+			            <a th:href="@{/hr/viewOpening}"
+			               class="text-purple-600 text-sm mt-4 inline-block">
+			                Manage openings →
+			            </a>
+
+			        </div>
 					
-			    </a>
+			        <!-- Interview  -->
+			        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-yellow-500">
+
+			            <div class="flex justify-between items-center">
+
+			                <div>
+			                    <p class="text-gray-500 text-sm font-medium">
+			                        Job Interviews
+			                    </p>
+
+			                    <h2 class="text-3xl font-bold text-yellow-600 mt-2"
+			                        th:text="${totalInterviews}">0</h2>
+			                </div>
+
+			                <div class="bg-yellow-100 text-purple-600
+			                            rounded-full p-4">
+			                     <i class="fa-solid fa-calendar-days text-xl text-blue-600"></i>
+			                </div>
+
+			            </div>
+
+			            <a th:href="@{/hr/interviews/dashboard}"
+			               class="text-yellow-600 text-sm mt-4 inline-block">
+			                Manage Interview →
+			            </a>
+
+			        </div>
+
+			    </div>
 
 
-			    <a 
-				data-th-href="@{'/hr/viewOpening'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
-			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">All Openings</h3>
-					<p 
-					data-th-text="${openingPage.size()}"
-					class="text-3xl font-bold"></p>
-			    </a>
+			    <!-- ID Card Statistics -->
+			    <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
 
-			    <a 
-				data-th-href="@{'/hr/opening'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200">
-			        <h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add New Opening</h3>
-			       
-			    </a>
+			        <h2 class="text-lg font-bold mb-5">
+			            <i class="fa-solid fa-id-card text-blue-600 mr-2"></i>
+			            Employee ID Card Statistics
+			        </h2>
 
-				<a 
-				data-th-href="@{'/editor/dashboard'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">GoTo Editor Dashboard</h3>	
-					
-				</a>
-				
-				<a 
-				data-th-href="@{'/hr/podcast/save'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add Podcast</h3>	
-					
-				</a>
-				
-				<a 
-				data-th-href="@{'/hr/podcast/view'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Vew Podcast Details</h3>	
-					
-				</a>
-				
+			        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-				
-				<a 
-				data-th-href="@{'/tech/clientContact/save'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">Add ClientContact Url</h3>	
-					
-				</a>
-				
+			            <div class="bg-green-50 border border-green-200
+			                        rounded-lg p-5">
 
-				
-				<a 
-				data-th-href="@{'/tech/clientContact/view'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View ClientContact Urls</h3>	
-					
-				</a>
-				
-				<a 
-				data-th-href="@{'/tech/ourAims/save'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">add OurAims</h3>	
-					
-				</a>
-				
-				<a 
-				data-th-href="@{'/tech/ourAims/view'}"
-				class="bg-white p-6 rounded-xl shadow cursor-pointer hover:bg-blue-200 hover:text-white">
-					<h3 class="text-blue-500 text-2xl font-bold hover:text-white">View OurAims</h3>	
-					
-				</a>
-				
+			                <p class="text-green-700 font-medium">
+			                    ID Cards Enabled
+			                </p>
+
+			                <h3 class="text-3xl font-bold text-green-700 mt-2"
+			                    th:text="${idCardEnabled}">0</h3>
+
+			                <p class="text-sm text-gray-500 mt-1">
+			                    Active employees with ID-card access
+			                </p>
+
+			            </div>
+
+			            <div class="bg-orange-50 border border-orange-200
+			                        rounded-lg p-5">
+
+			                <p class="text-orange-700 font-medium">
+			                    ID Cards Disabled
+			                </p>
+
+			                <h3 class="text-3xl font-bold text-orange-700 mt-2"
+			                    th:text="${idCardDisabled}">0</h3>
+
+			                <p class="text-sm text-gray-500 mt-1">
+			                    Active employees without ID-card access
+			                </p>
+
+			            </div>
+
+			        </div>
+
+			    </div>
+
+
+			    <!-- Role-wise Employee Statistics -->
+			    <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+
+			        <h2 class="text-lg font-bold mb-6">
+			            <i class="fa-solid fa-chart-pie text-blue-600 mr-2"></i>
+			            Role-wise Employee Distribution
+			        </h2>
+
+			        <div th:if="${#lists.isEmpty(roleStatistics)}"
+			             class="text-center text-gray-500 py-8">
+			            No employee role statistics available.
+			        </div>
+
+			        <div th:each="stat : ${roleStatistics}"
+			             class="mb-5">
+
+			            <div class="flex justify-between mb-2">
+
+			                <span class="font-semibold"
+			                      th:text="${#strings.replace(stat.role, 'ROLE_', '')}">
+			                    Reporter
+			                </span>
+
+			                <span class="text-gray-600 text-sm">
+			                    <span th:text="${stat.total}">0</span>
+			                    employees
+			                    (<span th:text="${#numbers.formatDecimal(stat.percentage, 1, 1)}">0</span>%)
+			                </span>
+
+			            </div>
+
+			            <div class="w-full bg-gray-200 rounded-full h-3">
+
+			                <div class="bg-blue-600 h-3 rounded-full"
+			                     th:style="|width: ${stat.percentage}%;|">
+			                </div>
+
+			            </div>
+
+			        </div>
+
+			    </div>
+
+
+			    <!-- Recently Joined Employees -->
+			    <div class="bg-white rounded-xl shadow-sm p-6">
+
+			        <div class="flex flex-wrap justify-between
+			                    items-center gap-3 mb-5">
+
+			            <h2 class="text-lg font-bold">
+			                <i class="fa-solid fa-user-clock text-blue-600 mr-2"></i>
+			                Recently Joined Employees
+			            </h2>
+
+			            <a th:href="@{/hr/employeeList}"
+			               class="text-blue-600 hover:underline text-sm font-semibold">
+			                View All Employees →
+			            </a>
+
+			        </div>
+
+			        <div class="overflow-x-auto">
+
+			            <table class="w-full text-sm text-left">
+
+			                <thead class="bg-gray-100 text-gray-600 uppercase">
+			                <tr>
+			                    <th class="p-4">Employee</th>
+			                    <th class="p-4">Employee ID</th>
+			                    <th class="p-4">Role</th>
+			                    <th class="p-4">Joining Date</th>
+			                    <th class="p-4">Status</th>
+			                    <th class="p-4">Action</th>
+			                </tr>
+			                </thead>
+
+			                <tbody>
+
+			                <tr th:each="emp : ${recentEmployees}"
+			                    class="border-b hover:bg-gray-50">
+
+			                    <td class="p-4">
+
+			                        <div class="flex items-center gap-3">
+
+			                            <img th:if="${emp.profilePic != null
+			                                         and !#strings.isEmpty(emp.profilePic)}"
+			                                 th:src="${emp.profilePic}"
+			                                 class="w-10 h-10 rounded-full object-cover"
+			                                 alt="Employee">
+
+			                            <div th:unless="${emp.profilePic != null
+			                                             and !#strings.isEmpty(emp.profilePic)}"
+			                                 class="w-10 h-10 rounded-full bg-blue-100
+			                                        text-blue-600 flex items-center
+			                                        justify-center font-bold">
+			                                <span th:text="${#strings.substring(emp.name, 0, 1)}">E</span>
+			                            </div>
+
+			                            <div>
+			                                <p class="font-semibold"
+			                                   th:text="${emp.name}">Employee Name</p>
+
+			                                <p class="text-gray-500 text-xs"
+			                                   th:text="${emp.email}">email@example.com</p>
+			                            </div>
+
+			                        </div>
+
+			                    </td>
+
+			                    <td class="p-4"
+			                        th:text="${emp.employeeId}">EMP001</td>
+
+			                    <td class="p-4"
+			                        th:text="${emp.role != null
+			                                  ? #strings.replace(emp.role, 'ROLE_', '')
+			                                  : 'N/A'}">Reporter</td>
+
+			                    <td class="p-4"
+			                        th:text="${emp.joiningDate != null
+			                                  ? #temporals.format(emp.joiningDate, 'dd-MM-yyyy')
+			                                  : 'N/A'}">01-01-2026</td>
+
+			                    <td class="p-4">
+
+			                        <span th:if="${emp.enabled}"
+			                              class="bg-green-100 text-green-700
+			                                     px-3 py-1 rounded-full text-xs font-semibold">
+			                            Active
+			                        </span>
+
+			                        <span th:unless="${emp.enabled}"
+			                              class="bg-red-100 text-red-700
+			                                     px-3 py-1 rounded-full text-xs font-semibold">
+			                            Inactive
+			                        </span>
+
+			                    </td>
+
+			                    <td class="p-4">
+
+			                        <a th:href="@{/hr/view_employee/{id}(id=${emp.employeeId})}"
+			                           class="text-blue-600 hover:underline font-semibold">
+			                            View
+			                        </a>
+
+			                    </td>
+
+			                </tr>
+
+			                <tr th:if="${#lists.isEmpty(recentEmployees)}">
+			                    <td colspan="6"
+			                        class="text-center text-gray-500 p-8">
+			                        No recently joined employees found.
+			                    </td>
+			                </tr>
+
+			                </tbody>
+
+			            </table>
+
+			        </div>
+
+			    </div>
 
 			</div>
 

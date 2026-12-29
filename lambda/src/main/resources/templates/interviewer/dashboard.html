@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+      lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-th-text="${loggedInEmployee != null
+        ? loggedInEmployee.name + ' | Interviewer'
+        : 'Interviewer'}">
+        Interviewer
+    </title>
+</head>
+
+<body class="bg-gray-200">
+
+<div id="content" class="min-h-screen flex flex-col">
+
+    <main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
+
+        <div class="min-h-screen p-4 md:p-8">
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <div class="flex flex-col md:flex-row justify-between
+                        items-start md:items-center gap-4 mb-8">
+
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+                        Interviewer Dashboard
+                    </h1>
+
+                    <p class="text-gray-500 mt-1">
+                        Welcome,
+                        <span th:text="${employee.name}">Employee Name</span>
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        Employee ID:
+                        <span th:text="${employee.employeeId}"></span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+
+                    <span class="text-sm text-gray-500"
+                          th:text="${#temporals.format(
+                          T(java.time.LocalDate).now(), 'dd MMM yyyy')}">
+                    </span>
+
+                    <a th:href="@{/interviewer/interviews}"
+                       class="px-4 py-2 bg-indigo-600 text-white
+                              rounded-lg hover:bg-indigo-700 transition">
+
+                        <i class="fa-solid fa-calendar-days mr-1"></i>
+                        All Interviews
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- SUCCESS / ERROR MESSAGES -->
+            <!-- ================================================= -->
+
+            <div th:if="${successMessage}"
+                 class="bg-green-100 border border-green-300
+                        text-green-700 p-4 rounded-lg mb-5">
+
+                <span th:text="${successMessage}"></span>
+
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="bg-red-100 border border-red-300
+                        text-red-700 p-4 rounded-lg mb-5">
+
+                <span th:text="${errorMessage}"></span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- STATISTICS -->
+            <!-- ================================================= -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2
+                        xl:grid-cols-4 gap-5 mb-8">
+
+                <!-- Total Assigned -->
+
+                <div class="bg-white rounded-xl shadow-sm p-6
+                            border-l-4 border-blue-500">
+
+                    <p class="text-gray-500 text-sm font-medium">
+                        Total Assigned
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-gray-800 mt-2"
+                        th:text="${totalAssigned}">
+                        0
+                    </h2>
+
+                    <a th:href="@{/interviewer/interviews}"
+					class="text-xs text-blue-400 mt-2">
+                        All assigned interviews
+                    </a>
+
+                </div>
+
+
+                <!-- Upcoming -->
+
+                <div class="bg-white rounded-xl shadow-sm p-6
+                            border-l-4 border-indigo-500">
+
+                    <p class="text-gray-500 text-sm font-medium">
+                        Upcoming Interviews
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-indigo-600 mt-2"
+                        th:text="${upcomingCount}">
+                        0
+                    </h2>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Scheduled and rescheduled
+                    </p>
+
+                </div>
+
+
+                <!-- Completed -->
+
+                <div class="bg-white rounded-xl shadow-sm p-6
+                            border-l-4 border-green-500">
+
+                    <p class="text-gray-500 text-sm font-medium">
+                        Completed Interviews
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-green-600 mt-2"
+                        th:text="${completedCount}">
+                        0
+                    </h2>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Successfully completed
+                    </p>
+
+                </div>
+
+
+                <!-- Pending Feedback -->
+
+                <div class="bg-white rounded-xl shadow-sm p-6
+                            border-l-4 border-yellow-500">
+
+                    <p class="text-gray-500 text-sm font-medium">
+                        Pending Feedback
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-yellow-600 mt-2"
+                        th:text="${pendingFeedbackCount}">
+                        0
+                    </h2>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Feedback not submitted
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- QUICK NAVIGATION -->
+            <!-- ================================================= -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2
+                        lg:grid-cols-3 gap-5 mb-8">
+
+                <!-- All Interviews -->
+
+                <a th:href="@{/interviewer/interviews}"
+                   class="bg-white rounded-xl shadow-sm p-5
+                          hover:shadow-md transition border border-gray-100">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="bg-indigo-100 text-indigo-600
+                                    p-3 rounded-lg">
+
+                            <i class="fa-solid fa-calendar-days text-xl"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="font-bold text-gray-800">
+                                All Interviews
+                            </h3>
+
+                            <p class="text-sm text-gray-500">
+                                View and filter assignments
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Pending Feedback -->
+
+                <a th:href="@{/interviewer/dashboard}"
+                   class="bg-white rounded-xl shadow-sm p-5
+                          hover:shadow-md transition border border-gray-100">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="bg-yellow-100 text-yellow-600
+                                    p-3 rounded-lg">
+
+                            <i class="fa-solid fa-clipboard-list text-xl"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="font-bold text-gray-800">
+                                Pending Feedback
+                            </h3>
+
+                            <p class="text-sm text-gray-500">
+                                <span th:text="${pendingFeedbackCount}">0</span>
+                                feedback pending
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Completed Interviews -->
+
+                <a th:href="@{/interviewer/interviews(status='COMPLETED')}"
+                   class="bg-white rounded-xl shadow-sm p-5
+                          hover:shadow-md transition border border-gray-100">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="bg-green-100 text-green-600
+                                    p-3 rounded-lg">
+
+                            <i class="fa-solid fa-circle-check text-xl"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="font-bold text-gray-800">
+                                Completed Interviews
+                            </h3>
+
+                            <p class="text-sm text-gray-500">
+                                View completed assignments
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- UPCOMING INTERVIEWS -->
+            <!-- ================================================= -->
+
+            <div class="bg-white rounded-xl shadow-sm mb-8">
+
+                <div class="p-5 border-b flex flex-wrap
+                            justify-between items-center gap-3">
+
+                    <h2 class="text-lg font-bold text-gray-800">
+
+                        <i class="fa-solid fa-calendar-check
+                                  text-indigo-600 mr-2"></i>
+
+                        Upcoming Interviews
+
+                    </h2>
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="text-sm text-indigo-600 font-semibold"
+                              th:text="${upcomingInterviews.size()} + ' Interviews'">
+                        </span>
+
+                        <a th:href="@{/interviewer/interviews}"
+                           class="text-sm text-indigo-600
+                                  font-semibold hover:underline">
+
+                            View All →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full text-sm text-left">
+
+                        <thead class="bg-gray-50 text-gray-600">
+
+                            <tr>
+                                <th class="p-4">Candidate</th>
+                                <th class="p-4">Email</th>
+                                <th class="p-4">Opening</th>
+                                <th class="p-4">Round</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Time</th>
+                                <th class="p-4">Mode</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y">
+
+                            <tr th:each="interview : ${upcomingInterviews}"
+                                class="hover:bg-gray-50 transition">
+
+                                <!-- Candidate -->
+
+                                <td class="p-4 font-semibold text-gray-800"
+                                    th:text="${interview.candidateName}">
+                                </td>
+
+
+                                <!-- Email -->
+
+                                <td class="p-4 text-gray-600"
+                                    th:text="${interview.candidateEmail}">
+                                </td>
+
+
+                                <!-- Opening -->
+
+                                <td class="p-4">
+
+                                    <p class="font-semibold text-gray-800"
+                                       th:text="${interview.opening != null
+                                       ? interview.opening.role : '-'}">
+                                    </p>
+
+                                    <p class="text-xs text-gray-500"
+                                       th:text="${interview.opening != null
+                                       ? interview.opening.department : '-'}">
+                                    </p>
+
+                                </td>
+
+
+                                <!-- Round -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewRound}">
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewDate != null
+                                    ? #temporals.format(interview.interviewDate, 'dd MMM yyyy')
+                                    : '-'}">
+                                </td>
+
+
+                                <!-- Time -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewTime}">
+                                </td>
+
+
+                                <!-- Mode -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewMode}">
+                                </td>
+
+
+                                <!-- Status -->
+
+                                <td class="p-4">
+
+                                    <span class="px-3 py-1 rounded-full
+                                                 bg-blue-100 text-blue-700 text-xs"
+                                          th:text="${interview.status}">
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Action -->
+
+                                <td class="p-4 whitespace-nowrap">
+
+                                    <a th:href="@{/interviewer/interviews/{id}
+                                        (id=${interview.id})}"
+                                       class="text-indigo-600 font-semibold
+                                              hover:underline">
+
+                                        <i class="fa-solid fa-eye mr-1"></i>
+                                        View
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Empty State -->
+
+                            <tr th:if="${#lists.isEmpty(upcomingInterviews)}">
+
+                                <td colspan="9"
+                                    class="p-8 text-center text-gray-400">
+
+                                    <i class="fa-solid fa-calendar-xmark
+                                              text-3xl mb-3 block"></i>
+
+                                    No upcoming interviews assigned to you.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- PENDING INTERVIEW FEEDBACK -->
+            <!-- ================================================= -->
+
+            <div class="bg-white rounded-xl shadow-sm mb-8">
+
+                <div class="p-5 border-b flex flex-wrap
+                            justify-between items-center gap-3">
+
+                    <h2 class="text-lg font-bold text-gray-800">
+
+                        <i class="fa-solid fa-clipboard-list
+                                  text-yellow-600 mr-2"></i>
+
+                        Pending Interview Feedback
+
+                    </h2>
+
+                    <span class="text-yellow-600 text-sm font-semibold"
+                          th:text="${pendingFeedback.size()} + ' Pending'">
+                    </span>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full text-sm text-left">
+
+                        <thead class="bg-gray-50 text-gray-600">
+
+                            <tr>
+                                <th class="p-4">Candidate</th>
+                                <th class="p-4">Email</th>
+                                <th class="p-4">Round</th>
+                                <th class="p-4">Interview Date</th>
+                                <th class="p-4">Feedback</th>
+                                <th class="p-4">Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y">
+
+                            <tr th:each="interview : ${pendingFeedback}"
+                                class="hover:bg-gray-50 transition">
+
+                                <!-- Candidate -->
+
+                                <td class="p-4 font-semibold text-gray-800"
+                                    th:text="${interview.candidateName}">
+                                </td>
+
+
+                                <!-- Email -->
+
+                                <td class="p-4"
+                                    th:text="${interview.candidateEmail}">
+                                </td>
+
+
+                                <!-- Round -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewRound}">
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewDate != null
+                                    ? #temporals.format(interview.interviewDate, 'dd MMM yyyy')
+                                    : '-'}">
+                                </td>
+
+
+                                <!-- Feedback Status -->
+
+                                <td class="p-4">
+
+                                    <span class="bg-yellow-100 text-yellow-700
+                                                 px-3 py-1 rounded-full text-xs">
+
+                                        Not Submitted
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Actions -->
+
+                                <td class="p-4 whitespace-nowrap">
+
+                                    <div class="flex items-center gap-3">
+
+                                        <a th:href="@{/interviewer/interviews/{id}
+                                            (id=${interview.id})}"
+                                           class="text-indigo-600 font-semibold
+                                                  hover:underline">
+
+                                            View
+
+                                        </a>
+
+                                        <a th:href="@{/interviewer/interviews/feedback/{id}
+                                            (id=${interview.id})}"
+                                           class="text-green-600 font-semibold
+                                                  hover:underline">
+
+                                            Submit Feedback
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Empty State -->
+
+                            <tr th:if="${#lists.isEmpty(pendingFeedback)}">
+
+                                <td colspan="6"
+                                    class="p-8 text-center text-gray-400">
+
+                                    <i class="fa-solid fa-circle-check
+                                              text-3xl mb-3 block"></i>
+
+                                    No pending feedback.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- COMPLETED INTERVIEWS -->
+            <!-- ================================================= -->
+
+            <div class="bg-white rounded-xl shadow-sm">
+
+                <div class="p-5 border-b flex flex-wrap
+                            justify-between items-center gap-3">
+
+                    <h2 class="text-lg font-bold text-gray-800">
+
+                        <i class="fa-solid fa-circle-check
+                                  text-green-600 mr-2"></i>
+
+                        Completed Interviews
+
+                    </h2>
+
+                    <a th:href="@{/interviewer/interviews(status='COMPLETED')}"
+                       class="text-sm text-indigo-600
+                              font-semibold hover:underline">
+
+                        View All →
+
+                    </a>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full text-sm text-left">
+
+                        <thead class="bg-gray-50 text-gray-600">
+
+                            <tr>
+                                <th class="p-4">Candidate</th>
+                                <th class="p-4">Round</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Result</th>
+                                <th class="p-4">Feedback Status</th>
+                                <th class="p-4">Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y">
+
+                            <tr th:each="interview : ${completedInterviews}"
+                                class="hover:bg-gray-50 transition">
+
+                                <!-- Candidate -->
+
+                                <td class="p-4 font-semibold text-gray-800"
+                                    th:text="${interview.candidateName}">
+                                </td>
+
+
+                                <!-- Round -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewRound}">
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewDate != null
+                                    ? #temporals.format(interview.interviewDate, 'dd MMM yyyy')
+                                    : '-'}">
+                                </td>
+
+
+                                <!-- Result -->
+
+                                <td class="p-4">
+
+                                    <span class="px-3 py-1 rounded-full
+                                                 bg-blue-100 text-blue-700 text-xs"
+                                          th:text="${interview.result != null
+                                          ? interview.result : 'Pending'}">
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Feedback Status -->
+
+                                <td class="p-4">
+
+                                    <span th:if="${interview.feedback != null
+                                        and !#strings.isEmpty(
+                                            #strings.trim(interview.feedback))}"
+                                          class="bg-green-100 text-green-700
+                                                 px-3 py-1 rounded-full text-xs">
+
+                                        Submitted
+
+                                    </span>
+
+                                    <span th:unless="${interview.feedback != null
+                                        and !#strings.isEmpty(
+                                            #strings.trim(interview.feedback))}"
+                                          class="bg-yellow-100 text-yellow-700
+                                                 px-3 py-1 rounded-full text-xs">
+
+                                        Pending
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Action -->
+
+                                <td class="p-4 whitespace-nowrap">
+
+                                    <a th:href="@{/interviewer/interviews/{id}
+                                        (id=${interview.id})}"
+                                       class="text-indigo-600 font-semibold
+                                              hover:underline">
+
+                                        <i class="fa-solid fa-eye mr-1"></i>
+                                        View Details
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Empty State -->
+
+                            <tr th:if="${#lists.isEmpty(completedInterviews)}">
+
+                                <td colspan="6"
+                                    class="p-8 text-center text-gray-400">
+
+                                    <i class="fa-solid fa-folder-open
+                                              text-3xl mb-3 block"></i>
+
+                                    No completed interviews yet.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PAGE SCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Automatically hide flash messages
+        const messages = document.querySelectorAll(
+            '#content .bg-green-100, #content .bg-red-100'
+        );
+
+        messages.forEach(function (message) {
+
+            setTimeout(function () {
+
+                message.style.transition = "opacity 0.5s ease";
+                message.style.opacity = "0";
+
+                setTimeout(function () {
+                    message.style.display = "none";
+                }, 500);
+
+            }, 5000);
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

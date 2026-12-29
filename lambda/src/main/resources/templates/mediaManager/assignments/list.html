@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Assignment | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+	<a href="/mediaManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+    <h1 class="text-2xl font-bold mb-6 text-center">All Assignments</h1>
+
+	<section class="p-4 md:p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+
+	    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+
+	        <div>
+	            <h1 class="text-2xl md:text-3xl font-bold dark:text-white">
+	                Employee Assignments
+	            </h1>
+	            <p class="text-gray-500 mt-1">
+	                Manage and monitor all assigned reporting duties.
+	            </p>
+	        </div>
+
+	        <a th:href="@{/mediaManager/assignment/add}"
+	           class="bg-red-600 text-white px-5 py-3 rounded-lg">
+	            <i class="fa-solid fa-plus mr-2"></i>New Assignment
+	        </a>
+
+	    </div>
+
+	    <div th:if="${successMessage}"
+	         class="bg-green-100 text-green-800 p-3 rounded-lg mb-4"
+	         th:text="${successMessage}">
+	    </div>
+
+	    <div th:if="${errorMessage}"
+	         class="bg-red-100 text-red-800 p-3 rounded-lg mb-4"
+	         th:text="${errorMessage}">
+	    </div>
+
+	    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+
+	        <div class="overflow-x-auto">
+
+	            <table class="w-full text-sm text-left">
+
+	                <thead class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200">
+	                    <tr>
+	                        <th class="p-4">Title</th>
+	                        <th class="p-4">Reporter</th>
+	                        <th class="p-4">Type</th>
+	                        <th class="p-4">Location</th>
+	                        <th class="p-4">Deadline</th>
+	                        <th class="p-4">Priority</th>
+	                        <th class="p-4">Status</th>
+	                        <th class="p-4">Action</th>
+	                    </tr>
+	                </thead>
+
+	                <tbody>
+
+	                    <tr th:each="a : ${assignments}"
+	                        class="border-b dark:border-gray-700 dark:text-gray-200">
+
+	                        <td class="p-4 font-semibold"
+	                            th:text="${a.title}"></td>
+
+	                        <td class="p-4"
+	                            th:text="${a.reporter.name}"></td>
+
+	                        <td class="p-4"
+	                            th:text="${a.assignmentType}"></td>
+
+	                        <td class="p-4"
+	                            th:text="${a.location}"></td>
+
+	                        <td class="p-4"
+	                            th:text="${a.deadline}"></td>
+
+	                        <td class="p-4"
+	                            th:text="${a.priority}"></td>
+
+	                        <td class="p-4">
+	                            <span th:text="${a.status}"
+	                                  class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-700">
+	                            </span>
+	                        </td>
+
+							<td class="p-4">
+							    <div class="flex items-center gap-3">
+
+							        <a th:href="@{/mediaManager/assignment/{id}(id=${a.id})}"
+							           class="text-green-600 font-semibold">
+							            View
+							        </a>
+
+							        <a th:if="${a.assignmentType != null and a.assignmentType.equalsIgnoreCase('INTERVIEW')}"
+							           th:href="@{/mediaManager/podcasts/assign}"
+							           class="text-blue-600 font-semibold">
+							            Add Podcast/Interview
+							        </a>
+
+							    </div>
+							</td>
+
+	                    </tr>
+
+	                    <tr th:if="${#lists.isEmpty(assignments)}">
+	                        <td colspan="8" class="p-8 text-center text-gray-500">
+	                            No assignments available.
+	                        </td>
+	                    </tr>
+
+	                </tbody>
+
+	            </table>
+
+	        </div>
+	    </div>
+
+	</section>
+
+<script></script>
+</body>
+</html>

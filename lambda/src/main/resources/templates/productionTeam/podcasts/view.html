@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Podcast Details</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <main class="min-h-screen bg-gray-50 dark:bg-gray-950 p-4 md:p-7">
+
+        <div class="max-w-4xl mx-auto">
+
+            <a th:href="@{/production/podcasts}"
+               class="text-blue-600 hover:underline">
+                ← My Podcasts
+            </a>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 mt-5">
+
+                <div class="flex flex-wrap justify-between gap-3">
+                    <h1 class="text-2xl font-bold"
+                        th:text="${podcast.title}">
+                        Podcast
+                    </h1>
+
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800"
+                          th:text="${podcast.status}">
+                        ASSIGNED
+                    </span>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5 mt-6">
+
+                    <div>
+                        <p class="text-sm text-gray-500">Assigned By</p>
+                        <p class="font-semibold"
+                           th:text="${podcast.assignedBy.name}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Host</p>
+                        <p class="font-semibold"
+                           th:text="${podcast.assignedEmployee.name}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Guest</p>
+                        <p th:text="${podcast.guestName ?: '-'}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Category</p>
+                        <p th:text="${podcast.category ?: '-'}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Recording date</p>
+                        <p th:text="${podcast.date ?: '-'}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Duration</p>
+                        <p th:text="${podcast.duration ?: '-'}"></p>
+                    </div>
+
+                </div>
+
+                <div class="mt-6">
+                    <h2 class="font-bold">Topic</h2>
+                    <p th:text="${podcast.topic ?: '-'}"></p>
+                </div>
+
+                <div class="mt-5">
+                    <h2 class="font-bold">Assignment Instructions</h2>
+                    <p th:text="${podcast.description ?: '-'}"></p>
+                </div>
+
+                <div class="mt-5">
+                    <h2 class="font-bold">Manager Remarks</h2>
+                    <p th:text="${podcast.remark ?: '-'}"></p>
+                </div>
+
+                <div class="mt-6" th:if="${podcast.podcastUrl != null}">
+                    <a th:href="${podcast.podcastUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block px-5 py-3 bg-purple-600 text-white rounded-lg">
+                        Open My Recording
+                    </a>
+                </div>
+
+                <div class="mt-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-700"
+                     th:if="${podcast.reviewedBy != null}">
+                    <p class="text-sm text-gray-500">Reviewed By</p>
+                    <p class="font-semibold" th:text="${podcast.reviewedBy}"></p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mt-7"
+                     th:if="${podcast.status == 'ASSIGNED'
+                         or podcast.status == 'IN_PROGRESS'
+                         or podcast.status == 'REJECTED'}">
+
+                    <a th:href="@{/production/podcasts/edit/{id}(id=${podcast.id})}"
+                       class="px-5 py-3 bg-orange-500 text-white rounded-lg">
+                        Update Podcast
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script></script>
+
+</body>
+</html>

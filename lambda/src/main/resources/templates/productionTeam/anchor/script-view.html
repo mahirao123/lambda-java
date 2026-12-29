@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Anchor | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+			th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+	        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <main class="p-4  mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div><h1 class="text-2xl font-bold">News Script</h1><p class="text-sm text-gray-500">Gen-Z CM Anchor Workspace</p></div>
+
+</div>
+<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5">
+<h2 class="text-xl font-bold mb-2" th:text="${assignment.title}"></h2>
+<p class="text-sm text-gray-500 mb-4">Status: <span th:text="${assignment.status}"></span></p>
+<p class="whitespace-pre-wrap leading-8" th:text="${assignment.scriptContent}">Script content</p>
+<div class="flex flex-wrap gap-3 mt-6">
+<a th:href="@{/production/anchor/teleprompter/{id}(id=${assignment.id})}" class="px-4 py-2 bg-purple-600 text-white rounded-lg">Open teleprompter</a>
+<form th:action="@{/production/anchor/scripts/{id}/status(id=${assignment.id})}" method="post" class="flex gap-2">
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+<button name="status" value="IN_PROGRESS" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Start working</button>
+<button name="status" value="COMPLETED" class="px-4 py-2 bg-green-600 text-white rounded-lg">Mark completed</button>
+</form></div></div>
+
+</div></section>
+
+    </main>
+</div>
+
+<script>
+    // Article list page scripts.
+</script>
+
+</body>
+</html>

@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.springboot.scm.entities.Opening;
+import com.springboot.scm.enums.OpeningStatus;
 import com.springboot.scm.repositories.OpeningRepo;
 import com.springboot.scm.services.OpeningService;
 
@@ -22,6 +23,11 @@ public class OpeningServiceImpl implements OpeningService{
 		
 		String openingId=UUID.randomUUID().toString();
 		opening.setId(openingId);
+
+
+	    if (opening.getStatus() == null) {
+	        opening.setStatus(OpeningStatus.OPEN);
+	    }
 		
 		return openingRepo.save(opening);
 	}

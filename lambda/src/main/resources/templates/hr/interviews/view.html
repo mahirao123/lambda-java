@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}" lang="en">
+
+<head>
+    <title>Interview Details | HR</title>
+</head>
+
+<body>
+
+<div id="content" class="p-4 sm:p-6">
+
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">
+                    Interview Details
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Complete candidate interview information and feedback.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+
+				
+				<button type="button"
+				        class="px-5 py-2.5 rounded-lg bg-gray-600 hover:bg-gray-700 text-white font-semibold"
+				        onclick="history.back()">
+				    <i class="fa-solid fa-arrow-left mr-1"></i>
+				    Back
+				</button>
+
+                <a th:href="@{/hr/interviews/edit/{id}(id=${interview.id})}"
+                   class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                    <i class="fa-solid fa-pen-to-square mr-2"></i>
+                    Edit
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Status Summary -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 mb-6">
+
+            <div class="flex flex-col sm:flex-row justify-between gap-4">
+
+                <div>
+                    <p class="text-sm text-gray-500">
+                        Interview ID
+                    </p>
+
+                    <h2 class="text-xl font-bold text-gray-800 mt-1"
+                        th:text="|#${interview.id}|">
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2"
+                       th:text="${interview.interviewRound}">
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 items-start">
+
+                    <span th:text="${interview.status}"
+                          th:classappend="${interview.status != null and interview.status.name() == 'COMPLETED'} ? 'bg-green-100 text-green-700' :
+                                          (${interview.status != null and interview.status.name() == 'CANCELLED'} ? 'bg-red-100 text-red-700' :
+                                          'bg-blue-100 text-blue-700')"
+                          class="px-4 py-2 rounded-full text-sm font-semibold">
+                    </span>
+
+                    <span th:text="${interview.result}"
+                          th:classappend="${interview.result != null and interview.result.name() == 'SELECTED'} ? 'bg-green-100 text-green-700' :
+                                          (${interview.result != null and interview.result.name() == 'REJECTED'} ? 'bg-red-100 text-red-700' :
+                                          'bg-gray-100 text-gray-700')"
+                          class="px-4 py-2 rounded-full text-sm font-semibold">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Candidate Information -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 mb-6">
+
+            <h2 class="text-lg font-bold text-gray-800 mb-5">
+                <i class="fa-solid fa-user text-blue-600 mr-2"></i>
+                Candidate Information
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Candidate Name
+                    </p>
+
+                    <p class="text-sm font-semibold text-gray-800 mt-2"
+                       th:text="${interview.candidateName}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Email Address
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.candidateEmail}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Phone Number
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.candidatePhone != null ? interview.candidatePhone : 'Not Provided'}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Applied Job Role
+                    </p>
+
+                    <p class="text-sm font-semibold text-gray-800 mt-2"
+                       th:text="${interview.opening != null ? interview.opening.role : 'N/A'}">
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Interview Schedule -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 mb-6">
+
+            <h2 class="text-lg font-bold text-gray-800 mb-5">
+                <i class="fa-solid fa-calendar-days text-blue-600 mr-2"></i>
+                Interview Schedule
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interview Round
+                    </p>
+
+                    <p class="text-sm font-semibold text-gray-800 mt-2"
+                       th:text="${interview.interviewRound}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interview Mode
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewMode}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interview Date
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewDate != null ? #temporals.format(interview.interviewDate, 'dd-MM-yyyy') : 'N/A'}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interview Time
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewTime != null ? #temporals.format(interview.interviewTime, 'hh:mm a') : 'N/A'}">
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Interviewer -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 mb-6">
+
+            <h2 class="text-lg font-bold text-gray-800 mb-5">
+                <i class="fa-solid fa-user-tie text-blue-600 mr-2"></i>
+                Interviewer Information
+            </h2>
+
+            <div th:if="${interview.interviewer != null}"
+                 class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interviewer Name
+                    </p>
+
+                    <p class="text-sm font-semibold text-gray-800 mt-2"
+                       th:text="${interview.interviewer.name}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Employee ID
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewer.employeeId}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Employee Email
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewer.email}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Employee Role
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewer.role}">
+                    </p>
+                </div>
+
+            </div>
+
+            <div th:if="${interview.interviewer == null}"
+                 class="p-4 bg-yellow-50 text-yellow-700 rounded-lg text-sm">
+                No interviewer has been assigned yet.
+            </div>
+
+        </div>
+
+        <!-- Meeting Details -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 mb-6">
+
+            <h2 class="text-lg font-bold text-gray-800 mb-5">
+                <i class="fa-solid fa-video text-blue-600 mr-2"></i>
+                Meeting Details
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Meeting Link
+                    </p>
+
+                    <div class="mt-2">
+
+                        <a th:if="${interview.meetingLink != null and !interview.meetingLink.isBlank()}"
+                           th:href="${interview.meetingLink}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-blue-600 hover:underline break-all"
+                           th:text="${interview.meetingLink}">
+                        </a>
+
+                        <span th:if="${interview.meetingLink == null or interview.meetingLink.isBlank()}"
+                              class="text-sm text-gray-500">
+                            Not Provided
+                        </span>
+
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold uppercase">
+                        Interview Location
+                    </p>
+
+                    <p class="text-sm text-gray-800 mt-2"
+                       th:text="${interview.interviewLocation != null ? interview.interviewLocation : 'Not Provided'}">
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Feedback -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 mb-6">
+
+            <h2 class="text-lg font-bold text-gray-800 mb-5">
+                <i class="fa-solid fa-clipboard-check text-blue-600 mr-2"></i>
+                Interview Feedback and Decision
+            </h2>
+
+            <div class="mb-5">
+
+                <p class="text-xs text-gray-500 font-semibold uppercase">
+                    Interview Result
+                </p>
+
+                <p class="text-sm font-semibold text-gray-800 mt-2"
+                   th:text="${interview.result}">
+                </p>
+
+            </div>
+
+            <div>
+
+                <p class="text-xs text-gray-500 font-semibold uppercase">
+                    Interview Feedback
+                </p>
+
+                <div class="mt-2 p-4 bg-gray-50 rounded-lg border border-gray-100">
+
+                    <p class="text-sm text-gray-700 whitespace-pre-line"
+                       th:if="${interview.feedback != null and !interview.feedback.isBlank()}"
+                       th:text="${interview.feedback}">
+                    </p>
+
+                    <p th:if="${interview.feedback == null or interview.feedback.isBlank()}"
+                       class="text-sm text-gray-400 italic">
+                        No interview feedback has been recorded yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Record Dates -->
+        <div class="bg-gray-50 rounded-xl border border-gray-200 p-5">
+
+            <h2 class="text-sm font-bold text-gray-700 mb-3">
+                Record Information
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <p class="text-xs text-gray-500">
+                        Created At
+                    </p>
+
+                    <p class="text-sm text-gray-700 mt-1"
+                       th:text="${interview.createdAt != null ? #temporals.format(interview.createdAt, 'dd-MM-yyyy hh:mm a') : 'N/A'}">
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-500">
+                        Last Updated
+                    </p>
+
+                    <p class="text-sm text-gray-700 mt-1"
+                       th:text="${interview.updatedAt != null ? #temporals.format(interview.updatedAt, 'dd-MM-yyyy hh:mm a') : 'Not Updated'}">
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Action -->
+        <div class="flex justify-end mt-6">
+
+            <a th:href="@{/hr/interviews/edit/{id}(id=${interview.id})}"
+               class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                <i class="fa-solid fa-pen-to-square mr-2"></i>
+                Edit Interview
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

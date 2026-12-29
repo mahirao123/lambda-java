@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+      lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interviewer | All Interviews</title>
+</head>
+
+<body class="bg-gray-200">
+
+<div id="content" class="min-h-screen flex flex-col">
+
+    <main class="flex-1 px-4 sm:ml-4 transition-all duration-300">
+
+        <div class="min-h-screen p-4 md:p-8">
+
+            <!-- HEADER -->
+
+            <div class="flex flex-col md:flex-row justify-between
+                        md:items-center gap-4 mb-8">
+
+                <div>
+
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+                        All Interviews
+                    </h1>
+
+                    <p class="text-gray-500 mt-1">
+                        Manage your assigned candidate interviews.
+                    </p>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Interviewer:
+                        <span class="font-semibold"
+                              th:text="${employee.name}">
+                        </span>
+
+                        |
+                        Employee ID:
+                        <span th:text="${employee.employeeId}"></span>
+                    </p>
+
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+
+                    <a th:href="@{/interviewer/dashboard}"
+                       class="px-4 py-2 bg-white text-gray-700
+                              border border-gray-300 rounded-lg
+                              hover:bg-gray-100 transition">
+
+                        <i class="fa-solid fa-arrow-left mr-1"></i>
+                        Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS SUMMARY -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+
+                <div class="bg-white p-5 rounded-xl shadow-sm
+                            border-l-4 border-indigo-500">
+
+                    <p class="text-sm text-gray-500">
+                        Total Matching Interviews
+                    </p>
+
+                    <h2 class="text-2xl font-bold text-indigo-600 mt-2"
+                        th:text="${totalItems}">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm
+                            border-l-4 border-blue-500">
+
+                    <p class="text-sm text-gray-500">
+                        Current Page
+                    </p>
+
+                    <h2 class="text-2xl font-bold text-blue-600 mt-2">
+
+                        <span th:text="${currentPage}">1</span>
+                        /
+                        <span th:text="${totalPages}">1</span>
+
+                    </h2>
+
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm
+                            border-l-4 border-green-500">
+
+                    <p class="text-sm text-gray-500">
+                        Records Per Page
+                    </p>
+
+                    <h2 class="text-2xl font-bold text-green-600 mt-2"
+                        th:text="${pageSize}">
+                        10
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+
+                <div class="flex flex-col sm:flex-row
+                            justify-between gap-3 mb-5">
+
+                    <h2 class="text-lg font-bold text-gray-800">
+
+                        <i class="fa-solid fa-filter
+                                  text-indigo-600 mr-2"></i>
+
+                        Search & Filters
+
+                    </h2>
+
+                    <a th:href="@{/interviewer/interviews}"
+                       class="text-sm text-red-600 font-semibold
+                              hover:underline">
+
+                        <i class="fa-solid fa-rotate-left mr-1"></i>
+                        Clear Filters
+
+                    </a>
+
+                </div>
+
+
+                <form th:action="@{/interviewer/interviews}"
+                      method="get">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2
+                                lg:grid-cols-4 gap-4">
+
+                        <!-- Candidate Search -->
+
+                        <div>
+
+                            <label for="search"
+                                   class="block text-sm font-medium
+                                          text-gray-700 mb-2">
+
+                                Candidate Search
+
+                            </label>
+
+                            <div class="relative">
+
+                                <i class="fa-solid fa-magnifying-glass
+                                          absolute left-3 top-3.5
+                                          text-gray-400"></i>
+
+                                <input type="text"
+                                       id="search"
+                                       name="search"
+                                       th:value="${search}"
+                                       placeholder="Name, email or phone..."
+                                       class="w-full pl-10 pr-3 py-3
+                                              border border-gray-300
+                                              rounded-lg focus:ring-2
+                                              focus:ring-indigo-500
+                                              outline-none">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Status Filter -->
+
+                        <div>
+
+                            <label for="status"
+                                   class="block text-sm font-medium
+                                          text-gray-700 mb-2">
+
+                                Interview Status
+
+                            </label>
+
+                            <select id="status"
+                                    name="status"
+                                    class="w-full px-3 py-3 border
+                                           border-gray-300 rounded-lg
+                                           focus:ring-2 focus:ring-indigo-500">
+
+                                <option value=""
+                                        th:selected="${selectedStatus == null
+                                        or selectedStatus == ''}">
+                                    All Statuses
+                                </option>
+
+                                <option value="SCHEDULED"
+                                        th:selected="${selectedStatus == 'SCHEDULED'}">
+                                    Scheduled
+                                </option>
+
+                                <option value="RESCHEDULED"
+                                        th:selected="${selectedStatus == 'RESCHEDULED'}">
+                                    Rescheduled
+                                </option>
+
+                                <option value="COMPLETED"
+                                        th:selected="${selectedStatus == 'COMPLETED'}">
+                                    Completed
+                                </option>
+
+                                <option value="CANCELLED"
+                                        th:selected="${selectedStatus == 'CANCELLED'}">
+                                    Cancelled
+                                </option>
+
+                                <option value="NO_SHOW"
+                                        th:selected="${selectedStatus == 'NO_SHOW'}">
+                                    No Show
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Date Filter -->
+
+                        <div>
+
+                            <label for="date"
+                                   class="block text-sm font-medium
+                                          text-gray-700 mb-2">
+
+                                Interview Date
+
+                            </label>
+
+                            <input type="date"
+                                   id="date"
+                                   name="date"
+                                   th:value="${selectedDate}"
+                                   class="w-full px-3 py-3 border
+                                          border-gray-300 rounded-lg
+                                          focus:ring-2 focus:ring-indigo-500">
+
+                        </div>
+
+
+                        <!-- Page Size -->
+
+                        <div>
+
+                            <label for="size"
+                                   class="block text-sm font-medium
+                                          text-gray-700 mb-2">
+
+                                Records Per Page
+
+                            </label>
+
+                            <select id="size"
+                                    name="size"
+                                    class="w-full px-3 py-3 border
+                                           border-gray-300 rounded-lg
+                                           focus:ring-2 focus:ring-indigo-500">
+
+                                <option th:each="s : ${pageSizes}"
+                                        th:value="${s}"
+                                        th:text="${s} + ' Records'"
+                                        th:selected="${pageSize == s}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Preserve filters on submission -->
+
+                    <input type="hidden" name="page" value="1">
+
+                    <div class="flex flex-wrap gap-3 mt-5">
+
+                        <button type="submit"
+                                class="px-6 py-2.5 bg-indigo-600
+                                       text-white rounded-lg
+                                       hover:bg-indigo-700 transition">
+
+                            <i class="fa-solid fa-search mr-1"></i>
+                            Apply Filters
+
+                        </button>
+
+                        <a th:href="@{/interviewer/interviews}"
+                           class="px-6 py-2.5 bg-gray-100
+                                  text-gray-700 rounded-lg
+                                  hover:bg-gray-200 transition">
+
+                            Reset
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INTERVIEW TABLE -->
+
+            <div class="bg-white rounded-xl shadow-sm">
+
+                <div class="p-5 border-b flex flex-wrap
+                            justify-between items-center gap-3">
+
+                    <div>
+
+                        <h2 class="text-lg font-bold text-gray-800">
+
+                            <i class="fa-solid fa-users
+                                      text-indigo-600 mr-2"></i>
+
+                            Interview Records
+
+                        </h2>
+
+                        <p class="text-sm text-gray-500 mt-1">
+
+                            Showing
+                            <span th:text="${startRecord}">0</span>
+                            -
+                            <span th:text="${endRecord}">0</span>
+                            of
+                            <span th:text="${totalItems}">0</span>
+                            interviews
+
+                        </p>
+
+                    </div>
+
+                    <span class="text-sm text-gray-500">
+                        Page
+                        <span th:text="${currentPage}"></span>
+                        of
+                        <span th:text="${totalPages}"></span>
+                    </span>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full text-sm text-left">
+
+                        <thead class="bg-gray-50 text-gray-600">
+
+                            <tr>
+
+                                <th class="p-4">#</th>
+                                <th class="p-4">Candidate</th>
+                                <th class="p-4">Opening</th>
+                                <th class="p-4">Round</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Time</th>
+                                <th class="p-4">Mode</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Result</th>
+                                <th class="p-4">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y">
+
+                            <tr th:each="interview, iterStat : ${interviews}"
+                                class="hover:bg-gray-50 transition">
+
+                                <!-- Serial Number -->
+
+                                <td class="p-4 text-gray-500"
+                                    th:text="${(currentPage - 1) * pageSize
+                                    + iterStat.count}">
+                                </td>
+
+
+                                <!-- Candidate -->
+
+                                <td class="p-4">
+
+                                    <p class="font-semibold text-gray-800"
+                                       th:text="${interview.candidateName}">
+                                    </p>
+
+                                    <p class="text-xs text-gray-500"
+                                       th:text="${interview.candidateEmail}">
+                                    </p>
+
+                                    <p class="text-xs text-gray-500"
+                                       th:if="${interview.candidatePhone != null}"
+                                       th:text="${interview.candidatePhone}">
+                                    </p>
+
+                                </td>
+
+
+                                <!-- Opening -->
+
+                                <td class="p-4">
+
+                                    <p class="font-semibold text-gray-800"
+                                       th:text="${interview.opening != null
+                                       ? interview.opening.role : '-'}">
+                                    </p>
+
+                                    <p class="text-xs text-gray-500"
+                                       th:text="${interview.opening != null
+                                       ? interview.opening.department : '-'}">
+                                    </p>
+
+                                </td>
+
+
+                                <!-- Round -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewRound}">
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewDate != null
+                                    ? #temporals.format(interview.interviewDate,
+                                    'dd MMM yyyy') : '-'}">
+                                </td>
+
+
+                                <!-- Time -->
+
+                                <td class="p-4 whitespace-nowrap"
+                                    th:text="${interview.interviewTime != null
+                                    ? #temporals.format(interview.interviewTime,
+                                    'hh:mm a') : '-'}">
+                                </td>
+
+
+                                <!-- Mode -->
+
+                                <td class="p-4"
+                                    th:text="${interview.interviewMode}">
+                                </td>
+
+
+                                <!-- Status -->
+
+                                <td class="p-4">
+
+                                    <span class="px-3 py-1 rounded-full
+                                                 text-xs font-semibold"
+
+                                          th:classappend="${
+                                            interview.status != null
+                                            and interview.status.name() == 'COMPLETED'
+                                            ? ' bg-green-100 text-green-700'
+                                            : interview.status != null
+                                            and interview.status.name() == 'CANCELLED'
+                                            ? ' bg-red-100 text-red-700'
+                                            : interview.status != null
+                                            and interview.status.name() == 'NO_SHOW'
+                                            ? ' bg-gray-200 text-gray-700'
+                                            : interview.status != null
+                                            and interview.status.name() == 'RESCHEDULED'
+                                            ? ' bg-yellow-100 text-yellow-700'
+                                            : ' bg-blue-100 text-blue-700'
+                                          }"
+
+                                          th:text="${interview.status}">
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Result -->
+
+                                <td class="p-4"
+                                    th:text="${interview.result != null
+                                    ? interview.result : '-'}">
+                                </td>
+
+
+                                <!-- Action -->
+
+                                <td class="p-4 whitespace-nowrap">
+
+                                    <a th:href="@{/interviewer/interviews/{id}
+                                        (id=${interview.id})}"
+                                       class="text-indigo-600 font-semibold
+                                              hover:underline">
+
+                                        <i class="fa-solid fa-eye mr-1"></i>
+                                        View
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- EMPTY STATE -->
+
+                            <tr th:if="${#lists.isEmpty(interviews)}">
+
+                                <td colspan="10"
+                                    class="p-12 text-center">
+
+                                    <i class="fa-solid fa-folder-open
+                                              text-4xl text-gray-300 mb-4">
+                                    </i>
+
+                                    <h3 class="text-lg font-semibold
+                                               text-gray-600">
+
+                                        No Interviews Found
+
+                                    </h3>
+
+                                    <p class="text-sm text-gray-400 mt-2">
+
+                                        No interviews match your search
+                                        or selected filters.
+
+                                    </p>
+
+                                    <a th:href="@{/interviewer/interviews}"
+                                       class="inline-block mt-4 px-5 py-2
+                                              bg-indigo-600 text-white
+                                              rounded-lg hover:bg-indigo-700">
+
+                                        Clear Filters
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- PAGINATION -->
+                <!-- ================================================= -->
+
+                <div th:if="${totalPages > 0}"
+                     class="p-5 border-t flex flex-col sm:flex-row
+                            justify-between items-center gap-4">
+
+                    <p class="text-sm text-gray-500">
+
+                        Page
+                        <span th:text="${currentPage}"></span>
+                        of
+                        <span th:text="${totalPages}"></span>
+
+                    </p>
+
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <!-- Previous -->
+
+                        <a th:if="${currentPage > 1}"
+                           th:href="@{/interviewer/interviews(
+                               page=${currentPage - 1},
+                               size=${pageSize},
+                               status=${selectedStatus},
+                               date=${selectedDate},
+                               search=${search})}"
+
+                           class="px-3 py-2 border rounded-lg
+                                  text-gray-700 hover:bg-gray-100">
+
+                            <i class="fa-solid fa-chevron-left"></i>
+                            Previous
+
+                        </a>
+
+                        <span th:unless="${currentPage > 1}"
+                              class="px-3 py-2 border rounded-lg
+                                     text-gray-300 cursor-not-allowed">
+
+                            <i class="fa-solid fa-chevron-left"></i>
+                            Previous
+
+                        </span>
+
+
+                        <!-- Page Numbers -->
+
+                        <a th:each="p : ${#numbers.sequence(1, totalPages)}"
+                           th:href="@{/interviewer/interviews(
+                               page=${p},
+                               size=${pageSize},
+                               status=${selectedStatus},
+                               date=${selectedDate},
+                               search=${search})}"
+
+                           th:text="${p}"
+
+                           th:classappend="${currentPage == p}
+                               ? ' bg-indigo-600 text-white border-indigo-600'
+                               : ' bg-white text-gray-700 border-gray-300 hover:bg-gray-100'"
+
+                           class="min-w-10 text-center px-3 py-2
+                                  border rounded-lg font-semibold">
+
+                        </a>
+
+
+                        <!-- Next -->
+
+                        <a th:if="${currentPage < totalPages}"
+                           th:href="@{/interviewer/interviews(
+                               page=${currentPage + 1},
+                               size=${pageSize},
+                               status=${selectedStatus},
+                               date=${selectedDate},
+                               search=${search})}"
+
+                           class="px-3 py-2 border rounded-lg
+                                  text-gray-700 hover:bg-gray-100">
+
+                            Next
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                        <span th:unless="${currentPage < totalPages}"
+                              class="px-3 py-2 border rounded-lg
+                                     text-gray-300 cursor-not-allowed">
+
+                            Next
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- PAGE SCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Automatically submit when page size changes
+    const sizeSelect = document.getElementById("size");
+
+    if (sizeSelect) {
+
+        sizeSelect.addEventListener("change", function () {
+
+            const form = this.closest("form");
+
+            if (form) {
+                form.submit();
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

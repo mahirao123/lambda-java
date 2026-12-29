@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Anchor | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+			th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+	        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <main class="p-4  mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+		<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+		<div class="max-w-7xl mx-auto">
+		<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+		  <div><h1 class="text-2xl font-bold">My Recordings</h1><p class="text-sm text-gray-500">Gen-Z CM Anchor Workspace</p></div>
+		 
+		</div>
+		<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+		<div class="grid lg:grid-cols-3 gap-5">
+		<div class="lg:col-span-1 bg-white dark:bg-gray-800 rounded-xl p-5"><h2 class="font-bold text-lg mb-4">Submit recording</h2>
+		<form th:action="@{/production/anchor/recordings}" method="post" class="space-y-3">
+		<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+		<label class="block text-sm">Recording title<input name="title" required maxlength="200" class="w-full mt-1 p-2 rounded border text-gray-900"></label>
+		<label class="block text-sm">Related script<select name="assignmentId" class="w-full mt-1 p-2 rounded border text-gray-900"><option value="">Select script (optional)</option><option th:each="a : ${assignments}" th:value="${a.id}" th:text="${a.title}"></option></select></label>
+		<label class="block text-sm">Video URL<input name="videoUrl" type="url" class="w-full mt-1 p-2 rounded border text-gray-900" placeholder="https://..."></label>
+		<label class="block text-sm">Remarks<textarea name="remarks" rows="3" class="w-full mt-1 p-2 rounded border text-gray-900"></textarea></label>
+		<button class="w-full bg-blue-600 text-white rounded-lg p-2">Submit to Editor</button></form>
+		<p class="text-xs text-gray-500 mt-3">This form stores a recording URL and metadata. File upload/Cloudinary integration is not included yet.</p></div>
+		<div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl p-5 overflow-x-auto"><h2 class="font-bold text-lg mb-4">Recording history</h2>
+		<table class="w-full text-sm"><thead><tr class="border-b"><th class="p-2 text-left">Title</th><th class="p-2">Date</th><th class="p-2">Status</th><th class="p-2">Video</th></tr></thead><tbody>
+		<tr th:each="r : ${recordings}" class="border-b"><td class="p-2" th:text="${r.title}"></td><td class="p-2" th:text="${r.recordedAt}"></td><td class="p-2" th:text="${r.status}"></td><td class="p-2"><a th:if="${r.videoUrl != null and !r.videoUrl.isBlank()}" th:href="${r.videoUrl}" target="_blank" rel="noopener" class="text-blue-600">Open</a><span th:if="${r.videoUrl == null or r.videoUrl.isBlank()}">—</span></td></tr>
+		<tr th:if="${#lists.isEmpty(recordings)}"><td colspan="4" class="p-4 text-center">No recordings submitted.</td></tr>
+		</tbody></table></div></div>
+
+		</div></section>
+
+    </main>
+</div>
+
+<script>
+    // Article list page scripts.
+</script>
+
+</body>
+</html>

@@ -1,175 +1,332 @@
+
 <!DOCTYPE html>
 <html
-data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
-lang="en">
+    data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+    lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title
-        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Dashboard' : 'Dashboard'}">
-        HrPage
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | Create Opening' : 'Create Opening'}">
+        Create Opening
     </title>
 </head>
 
 <body class="bg-gray-200">
 
-    <div id="content" class="min-h-screen flex flex-col">
+<div id="content" class="min-h-screen flex flex-col">
 
+    <main class="flex-1 px-4 sm:ml-64 transition-all duration-300">
 
-        <!-- Main Content -->
-        <main
-            class="flex-1 px-4 sm:ml-64 transition-all duration-300">
-			
-			<!-- BACK BUTTON -->
+        <button type="button"
+                class="action-btn back-btn font-semibold"
+                onclick="history.back()">
+            <i class="fa-solid fa-arrow-left mr-1"></i>
+            Back
+        </button>
 
-			<button type="button"
-			        class="action-btn back-btn  font-semibold  "
-			        onclick="history.back()">
-			<i class="fa-solid fa-arrow-left mr-1"></i>		
-			    Back
-			</button>
-			
-			<div class="container mx-auto px-4 py-8">
+        <div class="container mx-auto px-4 py-8">
 
-			    <div class="max-w-xl mx-auto">
+            <div class="max-w-3xl mx-auto">
 
-			        <div class="bg-white rounded-xl shadow-lg">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
 
-			            <!-- Header -->
-			            <div class="border-b px-6 py-4">
-			                <h2 class="text-2xl font-bold text-gray-800">
-			                    Create Job Opening
-			                </h2>
-			                <p class="text-gray-500 mt-1">
-			                    Fill the details below to create a new opening.
-			                </p>
-			            </div>
-						<div data-th-replace="~{message::messagebox}"></div>
-			            <!-- Form -->
-			            <form th:action="@{/hr/openings/save}"
-			                  th:object="${openingForm}"
-			                  method="post"
-			                  class="p-6 space-y-6">
+                    <!-- Header -->
+                    <div class="border-b px-6 py-5">
+                        <h2 class="text-2xl font-bold text-gray-800">
+                            <i class="fa-solid fa-briefcase text-blue-600 mr-2"></i>
+                            Create Job Opening
+                        </h2>
 
-			                <!-- Role -->
-			                <div>
-			                    <label
-			                        class="block mb-2 text-sm font-medium text-gray-900">
-			                        Role <span class="text-red-500">*</span>
-			                    </label>
+                        <p class="text-gray-500 mt-1">
+                            Enter the job details to publish a new recruitment opportunity.
+                        </p>
+                    </div>
 
-			                    <input type="text"
-			                           th:field="*{role}"
-			                           placeholder="Enter role name"
-			                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+                    <div data-th-replace="~{message::messagebox}"></div>
 
-			                    <p class="mt-1 text-sm text-red-600"
-			                       th:if="${#fields.hasErrors('role')}"
-			                       th:errors="*{role}">
-			                    </p>
-			                </div>
+                    <div th:if="${error}"
+                         class="mx-6 mt-4 p-3 rounded-lg bg-red-100 text-red-700"
+                         th:text="${error}">
+                    </div>
 
-			                <!-- Registration Link -->
-			                <div>
-			                    <label
-			                        class="block mb-2 text-sm font-medium text-gray-900">
-			                        Registration Link
-			                        <span class="text-red-500">*</span>
-			                    </label>
+                    <!-- Form -->
+                    <form th:action="@{/hr/openings/save}"
+                          th:object="${openingForm}"
+                          method="post"
+                          class="p-6 space-y-6">
 
-			                    <input type="url"
-			                           th:field="*{link}"
-			                           placeholder="https://example.com"
-			                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+                        <!-- Job Information -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fa-solid fa-circle-info text-blue-600 mr-2"></i>
+                                Job Information
+                            </h3>
 
-			                    <p class="mt-1 text-sm text-red-600"
-			                       th:if="${#fields.hasErrors('link')}"
-			                       th:errors="*{link}">
-			                    </p>
-			                </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-			                <!-- Dates -->
-			                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Role -->
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Job Role <span class="text-red-500">*</span>
+                                    </label>
 
-			                    <!-- Start Date -->
-			                    <div>
-			                        <label
-			                            class="block mb-2 text-sm font-medium text-gray-900">
-			                            Start Date
-			                            <span class="text-red-500">*</span>
-			                        </label>
+                                    <input type="text"
+                                           th:field="*{role}"
+                                           placeholder="e.g. Java Developer"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
 
-			                        <input type="date"
-			                               th:field="*{startDate}"
-			                               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('role')}"
+                                       th:errors="*{role}"></p>
+                                </div>
 
-			                        <p class="mt-1 text-sm text-red-600"
-			                           th:if="${#fields.hasErrors('startDate')}"
-			                           th:errors="*{startDate}">
-			                        </p>
-			                    </div>
+                                <!-- Department -->
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Department
+                                    </label>
 
-			                    <!-- End Date -->
-			                    <div>
-			                        <label
-			                            class="block mb-2 text-sm font-medium text-gray-900">
-			                            End Date
-			                        </label>
+                                    <input type="text"
+                                           th:field="*{department}"
+                                           placeholder="e.g. Technology / News / Media"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+                                </div>
 
-			                        <input type="date"
-			                               th:field="*{endDate}"
-			                               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
-			                    </div>
+                                <!-- Vacancies -->
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Number of Vacancies
+                                    </label>
 
-			                </div>
+                                    <input type="number"
+                                           min="1"
+                                           th:field="*{vacancies}"
+                                           placeholder="e.g. 3"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
 
-			                <!-- About -->
-			                <div>
-			                    <label
-			                        class="block mb-2 text-sm font-medium text-gray-900">
-			                        About Opening
-			                    </label>
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('vacancies')}"
+                                       th:errors="*{vacancies}"></p>
+                                </div>
 
-			                    <textarea rows="5"
-			                              th:field="*{about}"
-			                              placeholder="Write something about this opening..."
-			                              class="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"></textarea>
-			                </div>
+                                <!-- Location -->
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Job Location
+                                    </label>
 
-			                <!-- Buttons -->
-			                <div class="flex  sm:flex-row gap-3 justify-center">
-			                    <button type="submit"
-			                            class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-3">
-			                        Save Opening
-			                    </button>
-								<!-- BACK BUTTON -->
+                                    <input type="text"
+                                           th:field="*{location}"
+                                           placeholder="e.g. Amethi, Uttar Pradesh / Remote"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+                                </div>
 
-								<button type="button"
-								        class="text-white bg-gray-700 hover:bg-gray-800 font-medium rounded-lg text-sm px-5 py-3 "
-								        onclick="history.back()">
-									
-								   X Cancel
-								</button>
-			                </div>
+                            </div>
+                        </div>
 
-			            </form>
+                        <hr>
 
-			        </div>
+                        <!-- Experience -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fa-solid fa-user-tie text-blue-600 mr-2"></i>
+                                Experience Requirements
+                            </h3>
 
-			    </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-			</div>
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Minimum Experience (Years)
+                                    </label>
 
-        </main>
+                                    <input type="number"
+                                           min="0"
+                                           th:field="*{minExperienceYears}"
+                                           placeholder="e.g. 0"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
 
-    </div>
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('minExperienceYears')}"
+                                       th:errors="*{minExperienceYears}"></p>
+                                </div>
 
-    <script>
-        console.log("HR Dashboard Loaded");
-    </script>
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Maximum Experience (Years)
+                                    </label>
+
+                                    <input type="number"
+                                           min="0"
+                                           th:field="*{maxExperienceYears}"
+                                           placeholder="e.g. 5"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('maxExperienceYears')}"
+                                       th:errors="*{maxExperienceYears}"></p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Salary -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fa-solid fa-indian-rupee-sign text-blue-600 mr-2"></i>
+                                Salary Range
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Minimum Salary (₹)
+                                    </label>
+
+                                    <input type="number"
+                                           min="0"
+                                           step="0.01"
+                                           th:field="*{minSalary}"
+                                           placeholder="e.g. 15000"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('minSalary')}"
+                                       th:errors="*{minSalary}"></p>
+                                </div>
+
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Maximum Salary (₹)
+                                    </label>
+
+                                    <input type="number"
+                                           min="0"
+                                           step="0.01"
+                                           th:field="*{maxSalary}"
+                                           placeholder="e.g. 30000"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('maxSalary')}"
+                                       th:errors="*{maxSalary}"></p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Registration -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fa-solid fa-link text-blue-600 mr-2"></i>
+                                Application Information
+                            </h3>
+
+                            <div>
+                                <label class="block mb-2 text-sm font-medium text-gray-900">
+                                    Registration Link <span class="text-red-500">*</span>
+                                </label>
+
+                                <input type="url"
+                                       th:field="*{link}"
+                                       placeholder="https://example.com/apply"
+                                       class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                <p class="mt-1 text-sm text-red-600"
+                                   th:if="${#fields.hasErrors('link')}"
+                                   th:errors="*{link}"></p>
+                            </div>
+                        </div>
+
+                        <!-- Dates -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fa-solid fa-calendar-days text-blue-600 mr-2"></i>
+                                Recruitment Dates
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Start Date <span class="text-red-500">*</span>
+                                    </label>
+
+                                    <input type="date"
+                                           th:field="*{startDate}"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('startDate')}"
+                                       th:errors="*{startDate}"></p>
+                                </div>
+
+                                <div>
+                                    <label class="block mb-2 text-sm font-medium text-gray-900">
+                                        Application Deadline
+                                    </label>
+
+                                    <input type="date"
+                                           th:field="*{endDate}"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3">
+
+                                    <p class="mt-1 text-sm text-red-600"
+                                       th:if="${#fields.hasErrors('endDate')}"
+                                       th:errors="*{endDate}"></p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Description -->
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-gray-900">
+                                Job Description / About Opening
+                            </label>
+
+                            <textarea rows="5"
+                                      th:field="*{about}"
+                                      placeholder="Describe job responsibilities, qualifications, skills and other requirements..."
+                                      class="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300"></textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-3">
+
+                            <button type="submit"
+                                    class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-6 py-3">
+                                <i class="fa-solid fa-floppy-disk mr-2"></i>
+                                Save Opening
+                            </button>
+
+                            <a th:href="@{/hr/viewOpening}"
+                               class="text-center text-white bg-gray-700 hover:bg-gray-800 font-medium rounded-lg text-sm px-6 py-3">
+                                <i class="fa-solid fa-xmark mr-2"></i>
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    console.log("HR Create Opening Page Loaded");
+</script>
 
 </body>
-
 </html>

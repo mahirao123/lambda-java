@@ -58,7 +58,7 @@
             <span>Profile</span>
         </a>
 
-        <a data-th-href="@{'/employee/signup'}" class="sidebar-link">
+        <a data-th-href="@{'/hr/signup'}" class="sidebar-link">
            <i class="fa-solid fa-address-book"></i>
             <span>Register Employee</span>
         </a>
@@ -69,6 +69,14 @@
         <a  data-th-href="@{'/hr/employeeList'}" class="sidebar-link">
             <i class="fa-solid fa-users"></i>
             <span>Employees</span>
+			
+        <a  data-th-href="@{'/hr/interviews/dashboard'}" class="sidebar-link">
+           <i class="fa-solid fa-calendar-days text-xl "></i>
+            <span>Manage Interview</span>
+			
+        <a  data-th-href="@{'/interviewer/dashboard'}" class="sidebar-link">
+          <i class="fa-solid fa-calendar text-xl"></i>
+            <span>Take Interview</span>
         </a>
         <a th:href="@{'/employee/id-card/'+${loggedInEmployee.employeeId}}" class="sidebar-link">
             <i class="fa-solid fa-newspaper"></i>

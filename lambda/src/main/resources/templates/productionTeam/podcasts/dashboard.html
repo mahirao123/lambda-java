@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>My Podcasts </title>
+</head>
+
+<body>
+
+<div id="content">
+
+
+
+    <main class="px-3 sm:ml-4 min-h-screen bg-gray-50 dark:bg-gray-950">
+		
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <header class="bg-white dark:bg-gray-800 shadow-sm p-5 mb-5
+                       flex justify-between items-center gap-3">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    Podcast Studio
+                </h1>
+                <p class="text-sm text-gray-500">
+                    Create, manage and submit your podcast episodes.
+                </p>
+            </div>
+
+            <a th:href="@{/podcasts/add}"
+               class="bg-purple-600 hover:bg-purple-700 text-white
+                      px-4 py-2 rounded-lg font-semibold">
+                + Create Podcast
+            </a>
+
+        </header>
+
+        <section class="p-4 md:p-6">
+
+            <div th:if="${successMessage}"
+                 class="p-3 mb-5 rounded-lg bg-green-100 text-green-800"
+                 th:text="${successMessage}">
+            </div>
+
+            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500 text-sm">Total Podcasts</p>
+                    <h2 class="text-3xl font-bold"
+                        th:text="${totalPodcasts}">0</h2>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500 text-sm">Drafts</p>
+                    <h2 class="text-3xl font-bold text-yellow-600"
+                        th:text="${draftPodcasts}">0</h2>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500 text-sm">Pending Review</p>
+                    <h2 class="text-3xl font-bold text-blue-600"
+                        th:text="${pendingPodcasts}">0</h2>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow">
+                    <p class="text-gray-500 text-sm">Published</p>
+                    <h2 class="text-3xl font-bold text-green-600"
+                        th:text="${publishedPodcasts}">0</h2>
+                </div>
+
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow overflow-hidden">
+
+                <div class="p-5 border-b dark:border-gray-700">
+                    <h2 class="text-lg font-bold">My Podcast Episodes</h2>
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="bg-gray-100 dark:bg-gray-700">
+                            <tr>
+                                <th class="p-4">Episode</th>
+                                <th class="p-4">Guest</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Duration</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:if="${#lists.isEmpty(podcasts)}">
+                                <td colspan="6"
+                                    class="text-center p-8 text-gray-500">
+                                    No podcast episodes created yet.
+                                </td>
+                            </tr>
+
+                            <tr th:each="p : ${podcasts}"
+                                class="border-b dark:border-gray-700">
+
+                                <td class="p-4">
+                                    <p class="font-semibold"
+                                       th:text="${p.title}">Episode title</p>
+                                    <p class="text-xs text-gray-500"
+                                       th:text="${p.topic}">Topic</p>
+                                </td>
+
+                                <td class="p-4"
+                                    th:text="${p.guestName ?: 'Solo episode'}">
+                                    Guest
+                                </td>
+
+                                <td class="p-4"
+                                    th:text="${p.date != null ? p.date : 'Not scheduled'}">
+                                    Date
+                                </td>
+
+                                <td class="p-4"
+                                    th:text="${p.duration ?: '-'}">
+                                    30 min
+                                </td>
+
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                                          th:text="${p.status}"
+                                          th:classappend="${
+                                            p.status == 'PUBLISHED'
+                                            ? ' bg-green-100 text-green-800'
+                                            : p.status == 'SUBMITTED'
+                                            ? ' bg-blue-100 text-blue-800'
+                                            : p.status == 'REJECTED'
+                                            ? ' bg-red-100 text-red-800'
+                                            : p.status == 'APPROVED'
+                                            ? ' bg-indigo-100 text-indigo-800'
+                                            : ' bg-yellow-100 text-yellow-800'
+                                          }">
+                                        DRAFT
+                                    </span>
+                                </td>
+
+                                <td class="p-4">
+                                    <div class="flex flex-wrap gap-2">
+
+                                        <a th:href="@{/podcasts/{id}(id=${p.id})}"
+                                           class="text-blue-600 hover:underline">
+                                            View
+                                        </a>
+
+                                        <a th:if="${p.status == 'DRAFT' or p.status == 'REJECTED'}"
+                                           th:href="@{/podcasts/edit/{id}(id=${p.id})}"
+                                           class="text-orange-600 hover:underline">
+                                            Edit
+                                        </a>
+
+                                        <form th:if="${p.status == 'DRAFT' or p.status == 'REJECTED'}"
+                                              th:action="@{/podcasts/submit/{id}(id=${p.id})}"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="text-green-600 hover:underline">
+                                                Submit
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script></script>
+
+</body>
+</html>

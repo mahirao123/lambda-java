@@ -15,110 +15,246 @@ lang="en">
 
 <body>
 
-    <div id="content" class="min-h-screen flex flex-col">
+<div id="content" class="p-4 sm:p-6">
 
+    <div class=" mx-auto">
 
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
 
-        <!-- Main Content -->
-		
-<main class=" px-4 sm:ml-4 transition-all duration-300">
-	
-	<!-- BACK BUTTON -->
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">
+                    Manage Job Openings
+                </h1>
+                <p class="text-sm text-gray-500 mt-1">
+                    View and manage all available job openings.
+                </p>
+            </div>
 
-	<button type="button"
-	        class="action-btn back-btn  font-semibold  "
-	        onclick="history.back()">
-	<i class="fa-solid fa-arrow-left mr-1"></i>		
-	    Back
-	</button>
+            <a th:href="@{/hr/opening}"
+               class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
+                + Add New Opening
+            </a>
 
-    <h2 class="text-2xl font-bold mb-4 text-center">All Openings</h2>
+        </div>
 
-	<h3>
-	    <a
-	        data-th-href="@{'/hr/opening'}"
-	        class="text-blue-500 text-2xl font-bold hover:text-blue-700 inline"
-	    >
-	        Add New Opening
-	    </a>
-	</h3> 
-	
-    <div data-th-replace="~{message :: messagebox}"></div>
+        <!-- Message -->
+        <div data-th-replace="~{message :: messagebox}"></div>
 
-    <!-- Horizontal Scroll Container -->
-    <div class="overflow-x-auto rounded-lg shadow border">
+        <!-- Table -->
+        <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
 
-        <table
-            data-th-unless="${openingPage.empty}"
-            class="min-w-[900px] w-full bg-white">
+            <div class="overflow-x-auto">
 
-            <thead>
-                <tr class="text-sm bg-gray-100 border-b">
-                    <th class="p-3 text-left">Role</th>
-                    <th class="p-3 text-left">Start Date</th>
-                    <th class="p-3 text-left">End Date</th>
-                    <th class="p-3 text-left">About</th>
-                    <th class="p-3 text-center">Action</th>
-                </tr>
-            </thead>
+                <table class="min-w-full divide-y divide-gray-200">
 
-            <tbody>
-                <tr
-                    data-th-each="obj : ${openingPage}"
-                    data-th-object="${obj}"
-                    class="border-b hover:bg-gray-50 text-sm">
+                    <thead class="bg-gray-100">
 
-                    <td class="p-3" data-th-text="*{role}"></td>
+                        <tr>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                #
+                            </th>
 
-                    <td class="p-3" data-th-text="*{startDate}"></td>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Job Role
+                            </th>
 
-                    <td class="p-3" data-th-text="*{endDate}"></td>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Department
+                            </th>
 
-                    <td class="p-3 max-w-xs break-words"
-                        data-th-text="*{about}">
-                    </td>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Location
+                            </th>
 
-                    <td class="p-3">
-                        <div class="flex flex-wrap gap-2 justify-center">
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Vacancies
+                            </th>
 
-                            <a
-                                data-th-href="${obj.link}"
-                                target="_blank"
-                                class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-xs sm:text-sm">
-                                Apply Now
-                            </a>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Experience
+                            </th>
 
-                            <a
-                                th:href="@{/hr/opening/update/{id}(id=${obj.id})}"
-                                class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded text-xs sm:text-sm">
-                                Update
-                            </a>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Salary Range
+                            </th>
 
-                            <button
-                                th:onclick="deleteOpening([[${obj.id}]])"
-                                class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded cursor-pointer text-xs sm:text-sm">
-                                Delete
-                            </button>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Start Date
+                            </th>
 
-                        </div>
-                    </td>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                End Date
+                            </th>
 
-                </tr>
-            </tbody>
+                            <th class="px-4 py-4 text-left text-xs font-bold text-gray-600 uppercase">
+                                Status
+                            </th>
 
-        </table>
+                            <th class="px-4 py-4 text-center text-xs font-bold text-gray-600 uppercase">
+                                Actions
+                            </th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-200 bg-white">
+
+                        <tr th:each="obj, stat : ${openingPage}"
+                            class="hover:bg-gray-50 transition">
+
+                            <!-- Serial Number -->
+                            <td class="px-4 py-4 text-sm text-gray-600"
+                                th:text="${stat.count}">
+                            </td>
+
+                            <!-- Role -->
+                            <td class="px-4 py-4">
+                                <div class="text-sm font-semibold text-gray-800"
+                                     th:text="${obj.role}">
+                                </div>
+
+                                <div class="text-xs text-gray-500 mt-1"
+                                     th:text="${obj.about}">
+                                </div>
+                            </td>
+
+                            <!-- Department -->
+                            <td class="px-4 py-4 text-sm text-gray-700"
+                                th:text="${obj.department != null ? obj.department : 'N/A'}">
+                            </td>
+
+                            <!-- Location -->
+                            <td class="px-4 py-4 text-sm text-gray-700"
+                                th:text="${obj.location != null ? obj.location : 'N/A'}">
+                            </td>
+
+                            <!-- Vacancies -->
+                            <td class="px-4 py-4 text-sm text-gray-700"
+                                th:text="${obj.vacancies != null ? obj.vacancies : 'N/A'}">
+                            </td>
+
+                            <!-- Experience -->
+                            <td class="px-4 py-4 text-sm text-gray-700">
+                                <span th:if="${obj.minExperienceYears != null or obj.maxExperienceYears != null}">
+                                    <span th:text="${obj.minExperienceYears != null ? obj.minExperienceYears : 0}"></span>
+                                    -
+                                    <span th:text="${obj.maxExperienceYears != null ? obj.maxExperienceYears : 'Any'}"></span>
+                                    Years
+                                </span>
+
+                                <span th:if="${obj.minExperienceYears == null and obj.maxExperienceYears == null}">
+                                    N/A
+                                </span>
+                            </td>
+
+                            <!-- Salary -->
+                            <td class="px-4 py-4 text-sm text-gray-700 whitespace-nowrap">
+
+                                <span th:if="${obj.minSalary != null or obj.maxSalary != null}">
+                                    ₹<span th:text="${obj.minSalary != null ? #numbers.formatDecimal(obj.minSalary, 1, 2) : '0'}"></span>
+                                    -
+                                    ₹<span th:text="${obj.maxSalary != null ? #numbers.formatDecimal(obj.maxSalary, 1, 2) : 'Negotiable'}"></span>
+                                </span>
+
+                                <span th:if="${obj.minSalary == null and obj.maxSalary == null}">
+                                    Negotiable
+                                </span>
+
+                            </td>
+
+                            <!-- Start Date -->
+                            <td class="px-4 py-4 text-sm text-gray-700 whitespace-nowrap"
+                                th:text="${obj.startDate != null ? #temporals.format(obj.startDate, 'dd-MM-yyyy') : 'N/A'}">
+                            </td>
+
+                            <!-- End Date -->
+                            <td class="px-4 py-4 text-sm text-gray-700 whitespace-nowrap"
+                                th:text="${obj.endDate != null ? #temporals.format(obj.endDate, 'dd-MM-yyyy') : 'N/A'}">
+                            </td>
+
+                            <!-- Status -->
+                            <td class="px-4 py-4 whitespace-nowrap">
+
+                                <span th:if="${obj.status != null}"
+                                      th:text="${obj.status}"
+                                      th:classappend="${obj.status.name() == 'OPEN'} ? 'bg-green-100 text-green-700' :
+                                                      (${obj.status.name() == 'CLOSED'} ? 'bg-red-100 text-red-700' :
+                                                      'bg-yellow-100 text-yellow-700')"
+                                      class="px-3 py-1 rounded-full text-xs font-semibold">
+                                </span>
+
+                                <span th:if="${obj.status == null}"
+                                      class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
+                                    N/A
+                                </span>
+
+                            </td>
+
+                            <!-- Actions: unchanged -->
+                            <td class="px-4 py-4">
+
+                                <div class="flex items-center justify-center gap-3 whitespace-nowrap">
+
+                                    <a th:href="${obj.link}"
+                                       target="_blank"
+                                       class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                                        Apply Now
+                                    </a>
+
+                                    <a th:href="@{/hr/opening/update/{id}(id=${obj.id})}"
+                                       class="text-green-600 hover:text-green-800 font-semibold text-sm">
+                                        Update
+                                    </a>
+
+									<!-- Delete -->
+									<a th:href="@{'/hr/opening/delete/' + ${obj.id}}"
+									   onclick="return confirm('Are you sure you want to delete this podcast?');"
+									   class="px-4 py-2.5 text-sm font-medium text-white
+									          bg-red-600 rounded-lg
+									          hover:bg-red-700
+									          focus:ring-4 focus:ring-red-300
+									          whitespace-nowrap">
+
+									    <i class="fa-solid fa-trash mr-1"></i>
+									    Delete
+
+									</a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Empty State -->
+                        <tr th:if="${#lists.isEmpty(openingPage)}">
+                            <td colspan="11"
+                                class="px-6 py-12 text-center text-gray-500">
+
+                                <div class="text-lg font-semibold">
+                                    No Job Openings Found
+                                </div>
+
+                                <p class="text-sm mt-2">
+                                    Click Add New Opening to create your first job opening.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <h1
-        data-th-if="${openingPage.empty}"
-        class="text-center text-2xl sm:text-5xl bg-white p-6 mt-4">
-        No Result Found
-    </h1>
+</div>
 
-</main>
-
-    </div>
 
     <script>
         console.log("HR Dashboard Loaded");

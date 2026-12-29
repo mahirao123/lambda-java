@@ -154,13 +154,7 @@ public class ImageServiceImpl implements ImageService {
 
             String fileUrl = secureUrl.toString();
 
-            System.out.println("------------------------------------");
-            System.out.println("Cloudinary Upload Successful");
-            System.out.println("Public ID     : " + uploadResult.get("public_id"));
-            System.out.println("Resource Type : " + uploadResult.get("resource_type"));
-            System.out.println("Format        : " + uploadResult.get("format"));
-            System.out.println("Secure URL    : " + fileUrl);
-            System.out.println("------------------------------------");
+
 
             return fileUrl;
 
@@ -370,11 +364,5 @@ public class ImageServiceImpl implements ImageService {
                         options
                 );
 
-        System.out.println("------------------------------------");
-        System.out.println("Cloudinary Delete");
-        System.out.println("Public ID     : " + cloudinaryId);
-        System.out.println("Resource Type : " + resourceType);
-        System.out.println("Result        : " + result);
-        System.out.println("------------------------------------");
     }
 }

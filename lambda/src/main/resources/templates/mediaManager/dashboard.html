@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html
+data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}"
+lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title
+        data-th-text="${loggedInEmployee != null ? loggedInEmployee.name + ' | MediaManager' : 'MediaManager'}">
+        MediaManager
+    </title>
+</head>
+
+<body>
+
+    <div id="content" class="min-h-screen flex flex-col">
+
+	
+		
+		<!-- Only For HR Login -->
+		<div th:if="${loggedInEmployee.role=='ROLE_MEDIA MANAGER'}"> 
+		<div th:replace="~{mediaManager/sidebar :: mediaManagerSidebar}"></div>
+		</div>    
+
+		<!-- BACK BUTTON -->   
+
+		<button type="button"
+				th:unless="${loggedInEmployee.role=='ROLE_MEDIA MANAGER'}"
+		        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+		        onclick="history.back()">
+		<i class="fa-solid fa-arrow-left mr-1"></i>		
+		    Back
+		</button>
+
+        <!-- Main Content -->
+        <main
+            class="flex-1 md:px-4 md:ml-64 transition-all duration-300">
+            <!-- TOP NAVBAR -->
+            <header class="bg-white shadow-sm px-5 lg:px-8 py-4
+                           flex justify-between items-center">
+
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800">
+                        Media Manager Dashboard
+                    </h1>
+                    <p class="text-sm text-gray-500">
+                        Manage your newsroom and Podcasts operations
+                    </p>
+                </div>
+				
+				<div class="flex items-center gap-4">
+
+
+				    <div class="text-right hidden sm:block">
+				        <p class="font-semibold text-gray-800"
+				           th:text="${loggedInEmployee.name}">
+				            Media Manager
+				        </p>
+				        <p class="text-xs text-gray-500">
+				            Media Manager
+				        </p>
+				    </div>
+
+				    <img th:src="${loggedInEmployee.profilePic}"
+				         onerror="this.src='/images/default-profile.png'"
+				         class="w-10 h-10 rounded-full object-cover border"
+				         alt="Profile">
+
+				</div>
+
+            </header>
+
+
+            <!-- DASHBOARD BODY -->
+
+			<section class="p-4 md:p-6 bg-gray-250 dark:bg-gray-900 min-h-screen">
+
+			    <!-- FLASH MESSAGES -->
+			    <div th:if="${successMessage}"
+			         class="bg-green-100 text-green-800 p-3 rounded-lg mb-4"
+			         th:text="${successMessage}">
+			    </div>
+
+			    <div th:if="${errorMessage}"
+			         class="bg-red-100 text-red-800 p-3 rounded-lg mb-4"
+			         th:text="${errorMessage}">
+			    </div>
+
+			    <!-- STATISTICS -->
+			    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-7">
+
+			        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm">
+			            <div class="flex justify-between items-center">
+			                <p class="text-gray-500">Total Reporters</p>
+			                <i class="fa-solid fa-users text-blue-500 text-2xl"></i>
+			            </div>
+			            <h2 class="text-3xl font-bold mt-3 dark:text-white"
+			                th:text="${totalReporters}">0</h2>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm">
+			            <div class="flex justify-between items-center">
+			                <p class="text-gray-500">Total Assignments</p>
+			                <i class="fa-solid fa-clipboard-list text-purple-500 text-2xl"></i>
+			            </div>
+			            <h2 class="text-3xl font-bold mt-3 dark:text-white"
+			                th:text="${totalAssignments}">0</h2>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm">
+			            <div class="flex justify-between items-center">
+			                <p class="text-gray-500">In Progress</p>
+			                <i class="fa-solid fa-spinner text-yellow-500 text-2xl"></i>
+			            </div>
+			            <h2 class="text-3xl font-bold mt-3 dark:text-white"
+			                th:text="${inProgressCount}">0</h2>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm">
+			            <div class="flex justify-between items-center">
+			                <p class="text-gray-500">Pending Review</p>
+			                <i class="fa-solid fa-clock text-orange-500 text-2xl"></i>
+			            </div>
+			            <h2 class="text-3xl font-bold mt-3 dark:text-white"
+			                th:text="${submittedCount}">0</h2>
+			        </div>
+
+			    </div>
+
+			    <!-- STATUS OVERVIEW -->
+			    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
+
+			        <div class="bg-white dark:bg-gray-800 p-4 rounded-xl">
+			            <p class="text-gray-500 text-sm">Assigned</p>
+			            <h3 class="text-2xl font-bold text-blue-600"
+			                th:text="${assignedCount}">0</h3>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-4 rounded-xl">
+			            <p class="text-gray-500 text-sm">Submitted</p>
+			            <h3 class="text-2xl font-bold text-orange-500"
+			                th:text="${submittedCount}">0</h3>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-4 rounded-xl">
+			            <p class="text-gray-500 text-sm">Approved</p>
+			            <h3 class="text-2xl font-bold text-green-600"
+			                th:text="${approvedCount}">0</h3>
+			        </div>
+
+			        <div class="bg-white dark:bg-gray-800 p-4 rounded-xl">
+			            <p class="text-gray-500 text-sm">Rejected</p>
+			            <h3 class="text-2xl font-bold text-red-600"
+			                th:text="${rejectedCount}">0</h3>
+			        </div>
+
+			    </div>
+
+			    <!-- QUICK ACTIONS -->
+			    <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm mb-7">
+
+			        <h2 class="text-lg font-bold dark:text-white mb-5">
+			            Quick Actions
+			        </h2>
+
+			        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+			            <a th:href="@{/mediaManager/assignment/add}"
+			               class="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+			                <i class="fa-solid fa-clipboard-check text-red-600 text-2xl"></i>
+			                <p class="font-semibold mt-3 dark:text-white">
+			                    Assign Duty
+			                </p>
+			            </a>
+
+			            <a th:href="@{/mediaManager/assignments}"
+			               class="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+			                <i class="fa-solid fa-list-check text-blue-600 text-2xl"></i>
+			                <p class="font-semibold mt-3 dark:text-white">
+			                    Manage Assignments
+			                </p>
+			            </a>
+
+			            <a th:href="@{/mediaManager/reporters}"
+			               class="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+			                <i class="fa-solid fa-users text-green-600 text-2xl"></i>
+			                <p class="font-semibold mt-3 dark:text-white">
+			                    Manage Reporters
+			                </p>
+			            </a>
+
+			            <a th:href="@{/mediaManager/podcasts}"
+			               class="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+			                <i class="fa-solid fa-microphone text-purple-600 text-2xl"></i>
+			                <p class="font-semibold mt-3 dark:text-white">
+			                    Manage Podcasts
+			                </p>
+			            </a>
+
+			        </div>
+			    </div>
+
+			    <!-- RECENT ASSIGNMENTS -->
+			    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+
+			        <div class="p-5 flex justify-between items-center">
+			            <h2 class="text-lg font-bold dark:text-white">
+			                Recent Reporter Assignments
+			            </h2>
+
+			            <a th:href="@{/mediaManager/assignments}"
+			               class="text-blue-600 font-semibold">
+			                View All
+			            </a>
+			        </div>
+
+			        <div class="overflow-x-auto">
+
+			            <table class="w-full text-sm text-left">
+
+			                <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+			                    <tr>
+			                        <th class="p-4">Assignment</th>
+			                        <th class="p-4">Reporter</th>
+			                        <th class="p-4">Deadline</th>
+			                        <th class="p-4">Priority</th>
+			                        <th class="p-4">Status</th>
+			                        <th class="p-4">Action</th>
+			                    </tr>
+			                </thead>
+
+			                <tbody>
+
+			                    <tr th:each="a : ${assignments}"
+			                        class="border-b dark:border-gray-700">
+
+			                        <td class="p-4 font-semibold dark:text-white"
+			                            th:text="${a.title}">
+			                        </td>
+
+			                        <td class="p-4 dark:text-gray-300"
+			                            th:text="${a.reporter.name}">
+			                        </td>
+
+			                        <td class="p-4 dark:text-gray-300"
+			                            th:text="${a.deadline}">
+			                        </td>
+
+			                        <td class="p-4"
+			                            th:text="${a.priority}">
+			                        </td>
+
+			                        <td class="p-4">
+			                            <span class="px-3 py-1 rounded-full text-xs font-semibold"
+			                                  th:text="${a.status}"
+			                                  th:classappend="${a.status == 'APPROVED'} ? 'bg-green-100 text-green-700' :
+			                                  (${a.status == 'REJECTED'} ? 'bg-red-100 text-red-700' :
+			                                  (${a.status == 'SUBMITTED'} ? 'bg-orange-100 text-orange-700' :
+			                                  'bg-blue-100 text-blue-700'))">
+			                            </span>
+			                        </td>
+
+			                        <td class="p-4">
+			                            <a th:href="@{/mediaManager/assignments/{id}(id=${a.id})}"
+			                               class="text-blue-600 font-semibold">
+			                                View
+			                            </a>
+			                        </td>
+
+			                    </tr>
+
+			                    <tr th:if="${#lists.isEmpty(assignments)}">
+			                        <td colspan="6"
+			                            class="text-center p-8 text-gray-500">
+			                            No reporter assignments found.
+			                        </td>
+			                    </tr>
+
+			                </tbody>
+
+			            </table>
+
+			        </div>
+			    </div>
+
+			</section>
+
+            <!-- FOOTER -->
+            <footer class="bg-white border-t p-5 text-center text-sm text-gray-500">
+                © 2026 Gen-Z CM. All Rights Reserved.
+                <span class="text-blue-600 font-semibold">
+                    Newsroom Management
+                </span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script>
+  
+    </script>
+
+</body>
+
+</html>

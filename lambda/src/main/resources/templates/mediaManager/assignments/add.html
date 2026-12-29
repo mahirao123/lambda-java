@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>News Assignment | Gen-Z CM</title>
+</head>
+<body>
+
+<div id="content" class="p-5 lg:p-8 bg-gray-50 min-h-screen">
+	<a href="/mediaManager/dashboard"
+	   class="bg-gray-600 text-white px-4 py-2 rounded-lg">
+	   <i class="fa-solid fa-arrow-left mr-1"></i>
+	   Back
+	</a>
+    <h1 class="text-2xl font-bold mb-6 text-center">Give Assignment</h1>
+
+	<section class="p-4 md:p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+
+	    <div class="max-w-4xl mx-auto">
+
+	        <div class="mb-6">
+	            <a th:href="@{/mediaManager/assignments}"
+	               class="text-blue-600">
+	                <i class="fa-solid fa-arrow-left mr-2"></i>Back to Assignments
+	            </a>
+
+	            <h1 class="text-2xl md:text-3xl font-bold mt-4 dark:text-white">
+	                Create Reporter Assignment
+	            </h1>
+	        </div>
+
+	        <div th:if="${errorMessage}"
+	             class="bg-red-100 text-red-700 p-3 rounded-lg mb-4"
+	             th:text="${errorMessage}">
+	        </div>
+
+	        <form th:action="@{/mediaManager/assignment/save}"
+	              th:object="${assignment}"
+	              method="post"
+	              class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 md:p-7 space-y-5">
+
+	            <div>
+	                <label class="block mb-2 font-semibold dark:text-white">
+	                    Assignment Title *
+	                </label>
+
+	                <input type="text"
+	                       th:field="*{title}"
+	                       required maxlength="200"
+	                       placeholder="Example: Cover district election news"
+	                       class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white dark:border-gray-600"/>
+	            </div>
+
+	            <div class="grid md:grid-cols-2 gap-5">
+
+	                <div>
+	                    <label class="block mb-2 font-semibold dark:text-white">
+	                        Select Reporter *
+	                    </label>
+
+	                    <select name="reporterId" required
+	                            class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white dark:border-gray-600">
+
+	                        <option value="">Choose Reporter</option>
+
+	                        <option th:each="reporter : ${reporters}"
+	                                th:value="${reporter.employeeId}"
+	                                th:text="${reporter.name + '  ' + reporter.employeeId}"
+	                        </option>
+
+	                    </select>
+	                </div>
+
+	                <div>
+	                    <label class="block mb-2 font-semibold dark:text-white">
+	                        Assignment Type *
+	                    </label>
+
+	                    <select th:field="*{assignmentType}" required
+	                            class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white">
+	                        <option value="">Select Type</option>
+	                        <option value="NEWS_COVERAGE">News Coverage</option>
+	                        <option value="BREAKING_NEWS">Breaking News</option>
+	                        <option value="FIELD_REPORTING">Field Reporting</option>
+	                        <option value="INTERVIEW">Interview/Podcast</option>
+	                        <option value="INVESTIGATION">Investigation</option>
+	                        <option value="SPECIAL_REPORT">Special Report</option>
+	                        <option value="EVENT_COVERAGE">Event Coverage</option>
+	                        <option value="OTHER">Other</option>
+	                    </select>
+	                </div>
+
+	            </div>
+
+	            <div>
+	                <label class="block mb-2 font-semibold dark:text-white">
+	                    Assignment Description *
+	                </label>
+
+	                <textarea th:field="*{description}"
+	                          rows="4" required
+	                          placeholder="Explain the reporting task..."
+	                          class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white dark:border-gray-600"></textarea>
+	            </div>
+
+	            <div class="grid md:grid-cols-2 gap-5">
+
+	                <div>
+	                    <label class="block mb-2 font-semibold dark:text-white">
+	                        Reporting Location
+	                    </label>
+
+	                    <input type="text"
+	                           th:field="*{location}"
+	                           placeholder="District / City / Area"
+	                           class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white"/>
+	                </div>
+
+	                <div>
+	                    <label class="block mb-2 font-semibold dark:text-white">
+	                        Deadline *
+	                    </label>
+
+	                    <input type="date"
+	                           th:field="*{deadline}"
+	                           required
+	                           class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white"/>
+	                </div>
+
+	            </div>
+
+	            <div>
+	                <label class="block mb-2 font-semibold dark:text-white">
+	                    Priority *
+	                </label>
+
+	                <select th:field="*{priority}" required
+	                        class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white">
+	                    <option value="LOW">Low</option>
+	                    <option value="MEDIUM">Medium</option>
+	                    <option value="HIGH">High</option>
+	                    <option value="URGENT">Urgent</option>
+	                </select>
+	            </div>
+
+	            <div>
+	                <label class="block mb-2 font-semibold dark:text-white">
+	                    Special Instructions
+	                </label>
+
+	                <textarea th:field="*{instructions}"
+	                          rows="4"
+	                          placeholder="Add instructions, interview details, sources, etc."
+	                          class="w-full border rounded-lg p-3 dark:bg-gray-700 dark:text-white"></textarea>
+	            </div>
+
+	            <div class="flex flex-wrap justify-end gap-3">
+
+	                <a th:href="@{/mediaManager/assignments}"
+	                   class="px-5 py-3 border rounded-lg dark:text-white">
+	                    Cancel
+	                </a>
+
+	                <button type="submit"
+	                        class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold">
+	                    <i class="fa-solid fa-paper-plane mr-2"></i>
+	                    Assign Reporter
+	                </button>
+
+	            </div>
+
+	        </form>
+
+	    </div>
+
+	</section>
+
+<script></script>
+</body>
+</html>

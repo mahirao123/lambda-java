@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}" lang="en">
+
+<head>
+    <title>Interview Calendar | HR</title>
+</head>
+
+<body>
+
+<div id="content" class="p-4 sm:p-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">
+                    <i class="fa-solid fa-calendar-days text-blue-600 mr-2"></i>
+                    Interview Calendar
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    View and manage scheduled interviews month by month.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+
+                <a th:href="@{/hr/interviews/dashboard}"
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2.5 rounded-lg font-semibold">
+                    Dashboard
+                </a>
+
+                <a th:href="@{/hr/interviews/list}"
+                   class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-lg font-semibold">
+                    Interview List
+                </a>
+
+                <a th:href="@{/hr/interviews/schedule}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">
+                    <i class="fa-solid fa-plus mr-1"></i>
+                    Schedule Interview
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Calendar Card -->
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-4 sm:p-6">
+
+            <!-- Month Navigation -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+
+                <a th:href="@{/hr/interviews/calendar(month=${previousMonth})}"
+                   class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-gray-700">
+
+                    <i class="fa-solid fa-chevron-left mr-2"></i>
+                    Previous
+
+                </a>
+
+                <div class="text-center">
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800"
+                        th:text="${monthLabel}">
+                        December 2026
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Monthly Interview Schedule
+                    </p>
+
+                </div>
+
+                <div class="flex gap-2">
+
+                    <a th:href="@{/hr/interviews/calendar}"
+                       class="px-4 py-2 border border-blue-300 text-blue-600 rounded-lg hover:bg-blue-50">
+                        Today
+                    </a>
+
+                    <a th:href="@{/hr/interviews/calendar(month=${nextMonth})}"
+                       class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-gray-700">
+
+                        Next
+                        <i class="fa-solid fa-chevron-right ml-2"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 border-l border-t border-gray-200">
+
+                <!-- Week Days -->
+                <div th:each="weekday : ${ {'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'} }"
+                     class="p-2 sm:p-3 text-center font-bold text-xs sm:text-sm text-gray-600 bg-gray-100 border-r border-b border-gray-200"
+                     th:text="${weekday}">
+                    Monday
+                </div>
+
+
+                <!-- Calendar Dates -->
+<div th:each="day : ${calendarDays}"
+     th:with="dayInterviews=${interviewsByDate.get(day)}"
+     class="min-h-32 p-2 border border-gray-200">
+ 
+
+    <!-- Day number -->
+    <div class="font-bold">
+		 <span class="text-xs sm:text-sm font-semibold"
+
+		       th:classappend="${day.equals(today)} ?
+		       'bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center' :
+		       (${day.monthValue != selectedMonth.monthValue} ?
+		       'text-gray-400' : 'text-gray-700')"
+
+		       th:text="${day.dayOfMonth}">
+		     1
+		 </span>
+    </div>
+
+    <!-- Interview cards -->
+    <div th:if="${dayInterviews != null}"
+         th:each="interview : ${dayInterviews}"
+         class="mt-2 p-2 bg-blue-100 rounded">
+		 
+		<a th:href="@{/hr/interviews/view/{id}(id=${interview.id})}"
+		   class="block overflow-hidden text-blue-700 font-semibold">
+
+		    <p class="truncate"
+		       th:text="${interview.candidateName}"></p>
+			   <p class="truncate"
+			    th:text="${interview.candidateEmail}"></p>
+		    <p class="truncate"
+		       th:text="${interview.interviewTime}"></p>
+
+		    <p class="truncate"
+		       th:text="${interview.interviewRound}"></p>
+
+		</a>
+    </div>
+
+    <p th:if="${dayInterviews == null or dayInterviews.isEmpty()}"
+       class="text-gray-400 text-xs">
+        -
+    </p>
+
+</div>
+
+            </div>
+
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-4 mt-5 text-sm text-gray-600">
+
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded bg-blue-500"></span>
+                    Interview
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                    Today
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

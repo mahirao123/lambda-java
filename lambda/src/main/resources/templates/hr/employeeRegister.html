@@ -44,7 +44,7 @@ lang="en">
 						    <span th:text="${error}" class="bg-red-100 mb-3"></span>
 
 						</div>
-<form th:action="@{/employee/do-employeeRegister}"
+<form th:action="@{/hr/do-employeeRegister}"
       method="post"
       enctype="multipart/form-data"
       th:object="${employee}"
@@ -96,6 +96,71 @@ lang="en">
             <p th:errors="*{phoneNumber}"
                class="text-red-600 text-sm mt-1"></p>
         </div>
+		
+		
+		<!-- Other employee fields -->
+
+		<!-- State -->
+		<div>
+		    <label for="state" class="block text-sm font-semibold text-gray-700 mb-2">
+		        State <span class="text-red-500">*</span>
+		    </label>
+
+		    <select id="state"
+		            th:field="*{state}"
+		            th:attr="data-current-state=*{state}"
+		            required
+		            class="w-full rounded-lg border border-gray-300 px-4 py-3
+		                   focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+		        <option value="">Select State</option>
+		    </select>
+
+		    <p th:if="${#fields.hasErrors('state')}"
+		       th:errors="*{state}"
+		       class="text-red-500 text-sm mt-1"></p>
+		</div>
+
+		<!-- District -->
+		<div>
+		    <label for="district" class="block text-sm font-semibold text-gray-700 mb-2">
+		        District <span class="text-red-500">*</span>
+		    </label>
+
+		    <select id="district"
+		            th:field="*{district}"
+		            th:attr="data-current-district=*{district}"
+		            required
+		            disabled
+		            class="w-full rounded-lg border border-gray-300 px-4 py-3
+		                   focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+		        <option value="">Select District</option>
+		    </select>
+
+		    <p th:if="${#fields.hasErrors('district')}"
+		       th:errors="*{district}"
+		       class="text-red-500 text-sm mt-1"></p>
+		</div>
+
+		<!-- Area -->
+		<div class="">
+		    <label for="area" class="block text-sm font-semibold text-gray-700 mb-2">
+		        Area / Village / Locality <span class="text-red-500">*</span>
+		    </label>
+
+		    <input type="text"
+		           id="area"
+		           th:field="*{area}"
+		           placeholder="Enter village, town or locality"
+		           required
+		           class="w-full rounded-lg border border-gray-300 px-4 py-3
+		                  focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+
+		    <p th:if="${#fields.hasErrors('area')}"
+		       th:errors="*{area}"
+		       class="text-red-500 text-sm mt-1"></p>
+		</div>
 
 <!-- Password -->
 <div>

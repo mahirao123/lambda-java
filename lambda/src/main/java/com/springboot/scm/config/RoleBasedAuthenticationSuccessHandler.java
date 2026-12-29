@@ -70,12 +70,20 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
                 return;
             }
             
-            // MANAGER Redirect
+            // NEWS MANAGER Redirect
             if (role.equals("ROLE_NEWS MANAGER")) {
 
                 response.sendRedirect(
                         "/newsManager/dashboard");
                 return;
+            }
+            
+            //MEDIA MANAGER Redirect
+            if (role.equals("ROLE_MEDIA MANAGER")) {
+            	
+            	response.sendRedirect(
+            			"/mediaManager/dashboard");
+            	return;
             }
             
             // Editor Redirect
@@ -94,11 +102,19 @@ public class RoleBasedAuthenticationSuccessHandler implements AuthenticationSucc
             	return;
             }
             
-            // Editor Redirect
+            // WRITER Redirect
             if (role.equals("ROLE_WRITER")) {
             	
             	response.sendRedirect(
             			"/writer/dashboard");
+            	return;
+            }
+            
+            // ANCHOR Redirect
+            if (role.equals("ROLE_ANCHOR")) {
+            	
+            	response.sendRedirect(
+            			"/anchor/dashboard");
             	return;
             }
 

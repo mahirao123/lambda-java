@@ -3,6 +3,7 @@ package com.springboot.scm.services.impl;
 
 import java.time.LocalDateTime;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,8 @@ import lombok.RequiredArgsConstructor;
 @Transactional
 public class NewsManagerServiceImpl implements NewsManagerService {
 
-    private final ArticleRepository articleRepository;
+	@Autowired
+    private  ArticleRepository articleRepository;
 
     private Article findArticle(Long id) {
         return articleRepository.findById(id)

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Anchor | Gen-Z CM</title>
+</head>
+
+<body>
+
+<div id="content">
+
+	<!-- BACK BUTTON -->   
+
+	<button type="button"
+			th:unless="${loggedInEmployee.role=='ROLE_FINANCE'}"
+	        class="action-btn back-btn  font-semibold  px-4 sm:ml-4"
+	        onclick="history.back()">
+	<i class="fa-solid fa-arrow-left mr-1"></i>		
+	    Back
+	</button>
+
+    <main class="p-4  mt-1 bg-gray-50 dark:bg-gray-950 min-h-screen">
+	<section class="min-h-screen bg-gray-100 dark:bg-gray-900 p-4 md:p-6 text-gray-800 dark:text-gray-100">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div><h1 class="text-2xl font-bold">My Performance</h1><p class="text-sm text-gray-500">Gen-Z CM Anchor Workspace</p></div>
+ 
+</div>
+<div th:if="${successMessage}" class="p-3 mb-4 rounded bg-green-100 text-green-800" th:text="${successMessage}"></div>
+
+<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><p>Total assignments</p><p class="text-3xl font-bold" th:text="${totalAssignments}">0</p></div>
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><p>Completed assignments</p><p class="text-3xl font-bold" th:text="${completedAssignments}">0</p></div>
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><p>Total recordings</p><p class="text-3xl font-bold" th:text="${totalRecordings}">0</p></div>
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5"><p>Approved recordings</p><p class="text-3xl font-bold" th:text="${approvedRecordings}">0</p></div>
+</div>
+
+</div>
+</section>
+
+    </main>
+</div>
+
+<script>
+    // Article list page scripts.
+</script>
+
+</body>
+</html>

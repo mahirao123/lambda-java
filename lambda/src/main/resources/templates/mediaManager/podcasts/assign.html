@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{base :: parent(~{:: #content},~{::title},~{::script})}">
+
+<head>
+    <title>Assign Podcast | Manager</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <main class="min-h-screen bg-gray-50 dark:bg-gray-950 p-4 md:p-7">
+
+        <div class="max-w-4xl mx-auto">
+
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold">Assign Podcast</h1>
+                    <p class="text-sm text-gray-500">
+                        Assign a podcast episode to an employee.
+                    </p>
+                </div>
+
+				<button type="button"
+						
+				        class="px-4 py-2 bg-gray-600 text-white rounded-lg"
+				        onclick="history.back()">
+				<i class="fa-solid fa-arrow-left mr-1"></i>		
+				    Back
+				</button>
+				
+            </div>
+
+            <form th:object="${podcast}"
+                  th:action="@{/mediaManager/podcasts/assign}"
+                  method="post"
+                  class="bg-white dark:bg-gray-800 rounded-xl shadow p-6">
+
+                <h2 class="text-lg font-bold mb-5">
+                    Host Assignment
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">
+                            Employee Email *
+                        </label>
+                        <input type="email" name="employeeEmail"
+                               required
+                               placeholder="employee@genzcm.com"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Enter the email of the employee who will host this episode.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">
+                            Podcast Episode Title *
+                        </label>
+                        <input type="text" th:field="*{title}"
+                               maxlength="200" required
+                               placeholder="Enter episode title"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-medium">
+                            Category
+                        </label>
+                        <select th:field="*{category}"
+                                class="w-full border rounded-lg p-3 dark:bg-gray-700">
+                            <option value="">Select category</option>
+                            <option value="News">News</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Politics">Politics</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Business">Business</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-medium">
+                            Guest Name
+                        </label>
+                        <input type="text" th:field="*{guestName}"
+                               maxlength="200"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">
+                            Episode Topic
+                        </label>
+                        <input type="text" th:field="*{topic}"
+                               maxlength="300"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">
+                            Assignment Instructions
+                        </label>
+                        <textarea th:field="*{description}"
+                                  rows="4" maxlength="1000"
+                                  placeholder="Explain the episode requirements and preparation instructions..."
+                                  class="w-full border rounded-lg p-3 dark:bg-gray-700"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-medium">
+                            Scheduled Date
+                        </label>
+                        <input type="date" th:field="*{date}"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-medium">
+                            Scheduled Time
+                        </label>
+                        <input type="time" th:field="*{time}"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-medium">
+                            Expected Duration
+                        </label>
+                        <input type="text" th:field="*{duration}"
+                               maxlength="50"
+                               placeholder="Example: 30 minutes"
+                               class="w-full border rounded-lg p-3 dark:bg-gray-700"/>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">
+                            Additional Remarks
+                        </label>
+                        <textarea th:field="*{remark}"
+                                  rows="3" maxlength="2000"
+                                  class="w-full border rounded-lg p-3 dark:bg-gray-700"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-end gap-3 mt-7">
+
+                    <a th:href="@{/mediaManager/podcasts}"
+                       class="px-5 py-3 bg-gray-200 dark:bg-gray-600 rounded-lg">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg">
+                        Assign to Employee
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+</div>
+
+<script></script>
+
+</body>
+</html>
